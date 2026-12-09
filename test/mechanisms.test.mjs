@@ -8,12 +8,14 @@ import {reactions} from '../data/reactions.mjs';
 test('mechanism cards have pictures, text and valid reactions', () => {
   assert.deepEqual(mechanisms.map(({id}) => id).sort(), Object.keys(mechanismText).sort());
   const reactionIds = new Set(reactions.map(({id}) => id));
-  for (const {id, approved, reactions: ids, relatedReactions = [], reference} of mechanisms) {
+  for (const {id, approved, reactions: ids, relatedReactions = [], reference, additionalReferences = []} of mechanisms) {
     assert.equal(typeof approved, 'boolean', `Set approved for ${id}`);
     const mappings = [...ids, ...relatedReactions];
     assert(mappings.length && mappings.every(reaction => reactionIds.has(reaction)), `Unknown reaction in ${id}`);
     assert.equal(new Set(mappings).size, mappings.length, `Duplicate reaction in ${id}`);
-    if (reference) assert.equal(new URL(reference[1]).protocol, 'https:');
+    for (const [, url] of [reference, ...additionalReferences].filter(Boolean)) {
+      assert.equal(new URL(url).protocol, 'https:');
+    }
     assert(mechanismText[id].steps.length, `No text steps for ${id}`);
     for (const theme of ['light', 'dark']) {
       assert(existsSync(new URL(`../data/mechanisms/${id}-${theme}.webp`, import.meta.url)), `Missing ${theme} picture for ${id}`);
@@ -36,6 +38,9 @@ test('the public site displays approved cards under their mapped reactions', asy
     const bromination = publicSite.mechanismMarkup({id: 3});
     assert.match(bromination, /data-mechanism="br2-addition"><summary>Mechanism/);
     assert.match(bromination, /data-mechanism="neighbouring-br"><summary>Related mechanism/);
+    const nitration = publicSite.mechanismMarkup({id: 349});
+    assert.match(nitration, /anilinium ion.*47% meta product/);
+    assert(nitration.includes('https://ncert.nic.in/textbook/pdf/lech204.pdf#page=15'));
   } finally {
     delete globalThis.location;
   }

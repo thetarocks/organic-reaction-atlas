@@ -91,7 +91,11 @@ figure('17_nitration','Nitration of benzene','Example: benzene + conc. HNO3 / co
   g.ar([hb.x+10,hb.y+6],[303,147],14);}},
  {end:1,h:'Product: nitrobenzene',H:215,cap:'The ring H is replaced by NO2. The acid is regenerated.',d(g){
   const V=g.ring(360,150,[0,2,4],55);g.b(V[0],g.at(360,40,'NO2'));}},
-],'Slow step: ring + NO2^+. The ring H is replaced by NO2.',['Directing effects in one line: –OH, –NH2, alkyl groups and halogens send the new group to ortho and para positions; –NO2, –CN, –CHO, –COR and –COOH send it to meta.','H2SO4 is needed because HNO3 alone makes very little NO2^+. H2SO4 protonates HNO3 and takes up the water that is formed.']);
+],'Slow step: ring + NO2^+. The ring H is replaced by NO2.',[
+  'Directing effects: –OH, alkyl groups and halogens direct ortho/para. –NO2, –CN, –CHO, –COR and –COOH direct meta.',
+  'Aniline exception: unprotonated –NH2 directs ortho/para. In the strongly acidic nitrating mixture, aniline can form the anilinium ion (–NH3^+), which directs meta. NCERT reports 47% meta product for direct nitration of aniline.',
+  'H2SO4 is needed because HNO3 alone makes very little NO2^+. H2SO4 protonates HNO3 and takes up the water that is formed.'
+]);
 
 figure('18_friedel_crafts_acylation','Friedel–Crafts acylation','Example: benzene + CH3COCl, anhydrous AlCl3',[
  {h:'Step 1: AlCl3 takes Cl from the acid chloride',H:215,cap:'AlCl3 is a Lewis acid. A Cl lone pair bonds to Al, and the C–Cl bond pair stays on Cl. This leaves the acylium ion, drawn here as CH3–C^+=O (the form CH3–C≡O^+ also contributes).',down:['','AlCl4^− is made'],d(g){

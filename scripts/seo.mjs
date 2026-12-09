@@ -128,11 +128,12 @@ function namedEntry(id) {
   return {id: 'reaction-' + id, title: reaction.name, content};
 }
 
-function mechanismEntry({id, ncert, reference, scope}) {
+function mechanismEntry({id, ncert, reference, additionalReferences = [], scope}) {
   const {title, example, height, steps, key, beyond} = mechanismText[id];
   const sources = [
     ncert && [`NCERT · ${chapterLabel(ncert.chapter)}, ${ncert.pages}`, chapterUrl(ncert.chapter) + '#page=' + ncert.pdfPage],
-    reference
+    reference,
+    ...additionalReferences
   ].filter(Boolean);
   const content = `<p>${chemical(example)}</p>${scope ? `<p>${chemical(scope)}</p>` : ''}
     <details class="guide-diagram"><summary>View the curved-arrow diagram</summary>
