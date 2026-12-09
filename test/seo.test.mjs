@@ -43,6 +43,9 @@ test('published HTML contains metadata, crawlable guides and the mechanism libra
   assert.match(conversions, /#route\?from=acetic&amp;to=benzene&amp;exercise=/);
   assert.match(named, /Reimer–Tiemann reaction/);
   assert.match(guides, /id="aldol"[\s\S]+enolate/);
+  const nitration = guides.match(/<article id="nitration">([\s\S]*?)<\/article>/)[1];
+  assert.match(nitration, /anilinium ion.*47% meta product/);
+  assert(nitration.includes('https://ncert.nic.in/textbook/pdf/lech204.pdf#page=15'));
   assert.deepEqual(Array.from((await read('sitemap.xml')).matchAll(/<loc>([^<]+)<\/loc>/g), ([, url]) => url),
     paths.map(path => site + path));
   assert((await read('robots.txt')).includes('Sitemap: ' + site + 'sitemap.xml'));

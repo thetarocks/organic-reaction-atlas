@@ -483,7 +483,7 @@ export const mechanismText = {
  "nitration": {
   "title": "Nitration of benzene",
   "example": "Example: benzene + conc. HNO3 / conc. H2SO4, warm",
-  "height": 2900,
+  "height": 3040,
   "steps": [
    [
     "Step 1: H2SO4 protonates HNO3",
@@ -508,7 +508,8 @@ export const mechanismText = {
   ],
   "key": "Slow step: ring + NO2⁺. The ring H is replaced by NO2.",
   "beyond": [
-   "Directing effects in one line: –OH, –NH2, alkyl groups and halogens send the new group to ortho and para positions; –NO2, –CN, –CHO, –COR and –COOH send it to meta.",
+   "Directing effects: –OH, alkyl groups and halogens direct ortho/para. –NO2, –CN, –CHO, –COR and –COOH direct meta.",
+   "Aniline exception: unprotonated –NH2 directs ortho/para. In the strongly acidic nitrating mixture, aniline can form the anilinium ion (–NH3⁺), which directs meta. NCERT reports 47% meta product for direct nitration of aniline.",
    "H2SO4 is needed because HNO3 alone makes very little NO2⁺. H2SO4 protonates HNO3 and takes up the water that is formed."
   ]
  },
