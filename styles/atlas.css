@@ -1169,3 +1169,34 @@ dialog::backdrop { background:#0c152acf; }
 .mechanism-viewer-scroll:focus-visible { outline-offset:-3px; }
 .mechanism-viewer-scroll img { display:block; width:max(100%, 620px); max-width:none; height:auto; }
 .mechanism-viewer-scroll.is-fitted img { width:100%; }
+
+.route-field {
+ display:grid; gap:5px; min-width:0;
+}
+.route-picker-open {
+ display:flex; align-items:center; justify-content:space-between; gap:6px;
+ width:100%; min-height:43px; padding:7px 9px; text-align:start;
+ border:1px solid var(--line); border-radius:8px; background:var(--white); color:var(--ink);
+ font-size:.86rem; overflow-wrap:anywhere;
+}
+.route-picker-open:hover { border-color:var(--accent); }
+#route-picker { max-height:85dvh; overflow:hidden; }
+#route-picker[open] { display:grid; grid-template-rows:auto auto minmax(0,1fr); }
+#route-picker .dialog-head h2 { font:700 1.15rem/1.25 var(--body); }
+#route-picker .close { flex:none; }
+.route-picker-tools { padding:12px 16px 4px; }
+.route-picker-tools input { font-size:1rem; }
+.route-picker-tools .reference-count { margin:6px 0 2px; }
+.route-picker-options { padding:4px 16px 12px; overflow:auto; overscroll-behavior:contain; }
+.route-picker-options button {
+ display:grid; gap:1px; width:100%; min-height:44px; padding:7px 9px; text-align:start;
+ background:var(--white); border:1px solid var(--line); border-radius:7px; margin-block:4px;
+}
+.route-picker-options button:is(:hover,[aria-current="true"]) { background:var(--sky); border-color:var(--accent); }
+.route-picker-options small { color:var(--muted); overflow-wrap:anywhere; }
+.mechanism-guide-link { display:inline-block; margin:0 13px 9px; font-size:.84rem; font-weight:700; }
+#mechanism-list .mechanism-card { scroll-margin-top:calc(var(--atlas-nav-height, 55px) + 10px); }
+.test-fallback { margin-block:12px; }
+.test-fallback ul { list-style:none; margin:10px 0; padding:0; display:grid; gap:9px; }
+.test-fallback li { padding:12px; background:var(--white); border:1px solid var(--line); border-radius:9px; }
+.test-fallback li p { color:var(--muted); }
