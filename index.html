@@ -88,7 +88,8 @@
  <div class="route-field"><label for="to" id="route-to-label">Convert to</label><select id="to"></select><button class="route-picker-open" type="button" id="route-to-picker" aria-haspopup="dialog" aria-labelledby="route-to-label route-to-value" hidden><span id="route-to-value"></span><span aria-hidden="true">⌄</span></button></div>
  <button class="primary" type="submit">Find route</button>
 </form>
-<div class="presets" id="presets" aria-label="Worked examples"></div><div class="result" id="route-result" aria-live="polite"></div>
+<div class="result" id="route-result" tabindex="-1" aria-label="Conversion result" aria-live="polite"></div>
+<div class="presets" id="presets" aria-label="Worked examples"></div>
 <p class="route-help">The finder searches up to <span id="route-step-limit"></span> steps and shows the shortest routes first. It labels additional reactants and flags textbook steps that can give mixtures. When available, compare routes that are at most one step longer.</p>
 </div></section>
 <section class="panel" role="tabpanel" id="view-quiz" aria-labelledby="tab-quiz" data-exam="jee" hidden>
