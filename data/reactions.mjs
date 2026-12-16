@@ -1150,7 +1150,7 @@ export const reactions = [
     "to": "acetophenone",
     "name": "Friedel–Crafts acylation",
     "reagent": "CH3COCl or (CH3CO)2O, anhydrous AlCl3",
-    "note": "Acetylation gives acetophenone.",
+    "note": "Acetylation gives acetophenone. Ethanoic anhydride also serves as an acetyl source.",
     "exclude": false,
     "carbonChange": 2,
     "with": "acetylchloride",

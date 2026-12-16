@@ -629,9 +629,12 @@ function setMapPanning(active){
 function schemeMolecule(group,formula){
  return `<div class="scheme-molecule">${structureImage(group,formula,true)}<span class="formula">${formatStructure(formula)}</span><span class="scheme-name">${esc(group.name)}</span></div>`;
 }
+function reactionPartner(r){
+ return r.with?`<span class="route-partner">With ${esc(byId[r.with].name)}</span>`:'';
+}
 function reactionScheme(r){
  const [left,right]=reactionStructures(r);
- return `<div class="scheme" role="group" aria-label="Reaction scheme">${schemeMolecule(byId[r.from],left)}<div class="scheme-arrow"><span class="scheme-reagents">${reagentLines(r.reagent)}</span><span class="reaction-arrow" aria-label="yields" role="img"></span></div>${schemeMolecule(byId[r.to],right)}</div>`;
+ return `<div class="scheme" role="group" aria-label="Reaction scheme">${schemeMolecule(byId[r.from],left)}<div class="scheme-arrow"><span class="scheme-reagents">${reactionPartner(r)}${reagentLines(r.partnerConditions||r.reagent)}</span><span class="reaction-arrow" aria-label="yields" role="img"></span></div>${schemeMolecule(byId[r.to],right)}</div>`;
 }
 let workedRoute;
 let activeMechanism;
@@ -645,6 +648,10 @@ function syncViewURL(view,{replace=false}={}){
   if(quiz.quizMode==='guide'){
    const query=ui['quiz-guide-search'].value.trim(), topic=ui['quiz-guide-topic'].value;
    if(query) params.set('q',query);
+   if(topic) params.set('topic',topic);
+  }else if(quiz.quizMode==='practice'){
+   const mode=ui['quiz-mode'].value, topic=ui['quiz-topic'].value;
+   if(mode&&mode!=='all') params.set('mode',mode);
    if(topic) params.set('topic',topic);
   }
   if(params.size) hash+='?'+params.toString();
@@ -687,7 +694,7 @@ function restoreSharedView(){
  if(view==='quiz'){
   const params=new URLSearchParams(search);
   document.dispatchEvent(new CustomEvent('atlas-quiz-restore',{detail:{
-   exam:params.get('exam'),view:params.get('view'),query:params.get('q'),topic:params.get('topic')
+   exam:params.get('exam'),view:params.get('view'),query:params.get('q'),topic:params.get('topic'),mode:params.get('mode')
   }}));
  }
  if(view==='compounds'){
@@ -794,13 +801,13 @@ function renderRoutes(){
  }
  const route=results[0];
  const heading=workedRoute?esc(workedRoute.ref)+' · ':example?'Worked example · ':'';
- const partner=step=>step.with?`<span class="route-partner">With ${esc(byId[step.with].name)}</span>`:'';
  const caution=step=>step.routeCaution?`<p class="route-caution">${chemical(step.routeCaution)}</p>`:'';
  const stepCount=count=>`${count} ${count===1?'step':'steps'}`;
+ const comparisonStep=step=>`<li><button type="button" class="route-comparison-step" data-reaction="${step.id}" aria-label="${esc('Open '+step.name+' to '+byId[step.to].name)}"><strong>${esc(byId[step.to].name)} <span aria-hidden="true">↗</span></strong>${reactionPartner(step)}<span>${chemical(step.partnerConditions||step.reagent)}</span></button>${caution(step)}</li>`;
  const comparison=results.length<2?'':`<details class="route-options"><summary>Compare ${results.length} routes</summary><div class="route-comparison">${results.map((path,index)=>
-  `<section><h4>${index===0?'Shown above':`Alternative ${index}`} · ${stepCount(path.length)}</h4><ol>${path.map(step=>`<li><strong>${esc(byId[step.to].name)}</strong>${partner(step)}<span>${chemical(step.partnerConditions||step.reagent)}</span>${caution(step)}</li>`).join('')}</ol></section>`
+  `<section><h4>${index===0?'Shown above':`Alternative ${index}`} · ${stepCount(path.length)}</h4><ol>${path.map(comparisonStep).join('')}</ol></section>`
  ).join('')}</div></details>`;
- ui['route-result'].innerHTML=`<div class="route-card"><h3>${heading}${stepCount(route.length)}</h3><div class="flow">${flowNode(byId[route[0].from],true,route[0].requires)}${route.map(r=>flowEdge(r)+flowNode(byId[r.to],true,r.produces)).join('')}</div><ol class="route-notes">${route.map(r=>`<li><b>${esc(r.name)}.</b> ${chemical(r.note)}${partner(r)}${caution(r)}</li>`).join('')}</ol>${workedRoute?`<button class="more" type="button" data-clear-worked>Show all routes for this pair</button>`:''}</div>${comparison}`;
+ ui['route-result'].innerHTML=`<div class="route-card"><h3>${heading}${stepCount(route.length)}</h3><div class="flow">${flowNode(byId[route[0].from],true,route[0].requires)}${route.map(r=>flowEdge(r)+flowNode(byId[r.to],true,r.produces)).join('')}</div><ol class="route-notes">${route.map(r=>`<li><b>${esc(r.name)}.</b> ${chemical(r.note)}${reactionPartner(r)}${caution(r)}</li>`).join('')}</ol>${workedRoute?`<button class="more" type="button" data-clear-worked>Show all routes for this pair</button>`:''}</div>${comparison}`;
 }
 function usePreset(a,b,exercise){
  workedRoute=exercise;
@@ -948,7 +955,7 @@ function studyCompoundOptions(){
  const normalized=norm(query);
  const exact=group=>[group.name,group.formula,group.structure,group.alias].some(value=>value&&norm(value)===normalized);
  const scope=study.mode==='making'?'to':'from';
- const allowed=id=>(scope==='to'?productIds.has(id):hasOnward(id))||studyClassReactions(id,scope).length;
+ const allowed=id=>(scope==='to'?productIds.has(id):conversionAdjacency.has(id))||studyClassReactions(id,scope).length;
  const matching=ordered.filter(group=>matches(query,terms(group)));
  const filtered=matching.filter(group=>allowed(group.id)||group.id===study.compound||normalized&&exact(group));
  if(normalized&&!filtered.length) filtered.push(...matching);
@@ -992,7 +999,7 @@ function reagentTerms(r){
   +(/Zn\(Hg\)/.test(r.reagent)?' zinc amalgam':'')
   +(/\bKCN\b/.test(r.reagent)?' potassium cyanide':'')
   +(/KMnO4/.test(r.reagent)?' potassium permanganate':'');
- return r.reagent+' '+aliases;
+ return [r.reagent, aliases, r.with ? terms(byId[r.with]) : ''].join(' ');
 }
 function studyMolecule(group,formula,direction){
  return `<div class="study-molecule"><button type="button" class="study-compound" data-study="${direction}" data-compound="${group.id}">${esc(group.name)} ↗</button>${structureImage(group,formula,true,true)}<span class="formula">${formatStructure(formula)}</span></div>`;
@@ -1004,7 +1011,7 @@ function studyTable(rows,label){
   const [left,right]=reactionStructures(r);
   return `<tr><td data-column="Reaction"><span><button type="button" class="study-reaction" data-reaction="${r.id}">${esc(r.name)}</button></span></td>
   <td data-column="Starting compound" data-slot="from">${studyMolecule(byId[r.from],left,'starting')}</td>
-  <td data-column="Reagents"><span>${reagentLines(r.reagent)}</span></td>
+  <td data-column="Reagents">${reactionPartner(r)}<span>${reagentLines(r.partnerConditions||r.reagent)}</span></td>
   <td data-column="Product" data-slot="to">${studyMolecule(byId[r.to],right,'making')}</td></tr>`;
  }).join('')}</tbody></table></div>`;
 }
@@ -1019,7 +1026,7 @@ function renderStudy(){
   panel.innerHTML='<p class="study-small">'+(reagentMode?'Enter a reagent to see all of its uses.':(ui['study-search'].value.trim()?'No compounds match your search.':'Choose a compound to list its reactions.'))+'</p>';
   return;
  }
- const exact=id?reactions.filter(r=>r[scope]===id):reactions;
+ const exact=reagentMode?reactions:outgoing?(conversionAdjacency.get(id)??[]):reactions.filter(r=>r.to===id);
  const rows=exact.filter(r=>matches(reagent,reagentTerms(r))).sort((a,b)=>reactionOrder(a)-reactionOrder(b));
  const templates=studyClassReactions(id,scope).filter(r=>matches(reagent,reagentTerms(r))
   &&!exact.some(s=>s.name===r.name&&s.reagent===r.reagent));
@@ -1027,7 +1034,7 @@ function renderStudy(){
  const title=group?esc(group.name):'Uses of '+esc(reagent);
  const heading=group?`<strong>${title}</strong> <span class="study-formula-inline formula">${formatStructure(group.structure)}</span>`:`<strong>${title}</strong>`;
  const otherMode=outgoing?'making':'starting';
- const hasOther=id&&(reactions.some(r=>r[outgoing?'to':'from']===id)||studyClassReactions(id,outgoing?'to':'from').length);
+ const hasOther=id&&((outgoing?productIds.has(id):conversionAdjacency.has(id))||studyClassReactions(id,outgoing?'to':'from').length);
  const empty=reagent.trim()?'No reactions match this reagent filter.':
   outgoing?`No reactions starting with ${title} are listed.`:`No reactions producing ${title} are listed.`;
  const jump=hasOther?` <button class="more" type="button" data-study="${otherMode}" data-compound="${id}">${outgoing?'See ways to make it':'See reactions from it'}</button>`:'';
@@ -1346,7 +1353,9 @@ document.addEventListener('click',event=>{
   state.family=d.familyFilter; renderDirectory();
   ui.families.querySelector(`[data-family-filter="${d.familyFilter}"]`).focus({preventScroll:true});
  }
- if(d.group&& !hasOnward(d.group)&&!graph.showFinalProducts){
+ if(d.group&&!hasOnward(d.group)&&conversionAdjacency.has(d.group)){
+  openStudy('starting',d.group);
+ }else if(d.group&&!hasOnward(d.group)&&!graph.showFinalProducts){
   openStudy('making',d.group);
  }else if(d.group){
   const overview=button.closest('#path-overview');
