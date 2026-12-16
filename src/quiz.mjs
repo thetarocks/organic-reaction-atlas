@@ -295,8 +295,8 @@ export function initializeQuiz({ui, byId, atlasToolbar, structureImage, syncView
     if (source?.paper) links.push(`<a href="${esc(source.paper)}" target="_blank" rel="noopener noreferrer">NTA paper ↗</a>`);
     if (question.chapter) {
       const [chapter, page] = question.chapter.split('#');
-      const url = chapterUrl(Number(chapter));
-      links.push(`<a href="${url}${page ? `#page=${page}` : ''}" target="_blank" rel="noopener noreferrer">NCERT background · ${chapter === '13' ? 'Hydrocarbons' : 'Ch. ' + chapter} ↗</a>`);
+      const url = chapterUrl(Number(chapter)) + (page ? '#page=' + page : '');
+      if (url !== source.url) links.push(`<a href="${url}" target="_blank" rel="noopener noreferrer">NCERT background · ${chapter === '13' ? 'Hydrocarbons' : 'Ch. ' + chapter} ↗</a>`);
     }
     return `<div class="quiz-references">${links.join('')}</div>`;
   }

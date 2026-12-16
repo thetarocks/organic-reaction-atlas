@@ -4786,7 +4786,8 @@ export const reactions = [
     "name": "Formation of ethanoyl chloride",
     "reagent": "SOCl2",
     "note": "Thionyl chloride replaces the carboxyl OH with Cl. The ethanoyl group is retained.",
-    "exclude": false
+    "exclude": false,
+    "page": 26
   },
   {
     "id": 419,
@@ -4835,6 +4836,6 @@ export const reactions = [
     "with": "benzene",
     "partnerConditions": "Anhydrous AlCl3, then aqueous workup",
     "carbonChange": "var",
-    "page": 9
+    "page": 8
   }
 ];
