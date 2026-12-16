@@ -553,6 +553,7 @@ export function initializeQuiz({ui, byId, atlasToolbar, structureImage, syncView
   for (const select of [topic, mode]) select.addEventListener('change', () => {
     updatePool();
     if (questions.length) saveRound();
+    syncViewURL('quiz', {replace: true});
   });
   ui['quiz-retry-saved'].addEventListener('click', () => requestRound(
     examAttempts().filter(([, entry]) => !entry.correct).slice(0, 10).map(([id]) => questionById.get(id)), true
@@ -594,13 +595,19 @@ export function initializeQuiz({ui, byId, atlasToolbar, structureImage, syncView
   window.addEventListener('focus', scheduleSync);
   window.addEventListener('online', scheduleSync);
   document.addEventListener('atlas-quiz-restore', event => {
-    const {exam: selectedExam, view: selectedView, query, topic: selectedTopic} = event.detail;
+    const {exam: selectedExam, view: selectedView, query, topic: selectedTopic, mode: selectedMode} = event.detail;
     selectExam(selectedExam);
     if (selectedView === 'guide') {
       guideSearch.value = query ?? '';
       guideTopic.value = selectedTopic ?? '';
       if (guideTopic.selectedIndex < 0) guideTopic.value = '';
       renderGuide();
+    } else if (selectedView !== 'missed') {
+      topic.value = selectedTopic ?? '';
+      if (topic.selectedIndex < 0) topic.value = '';
+      mode.value = selectedMode ?? 'all';
+      if (mode.selectedIndex < 0 || mode.selectedOptions[0].hidden) mode.value = 'all';
+      updatePool();
     }
     showMode(selectedView === 'guide' || selectedView === 'missed' ? selectedView : 'practice');
   });

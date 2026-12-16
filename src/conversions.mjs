@@ -82,8 +82,9 @@ export function indexConversionReactions(reactions) {
   for (const reaction of reactions) {
     add(reaction);
     if (reaction.with && !reaction.exclude) {
-      const {requires, ...step} = reaction;
-      add({...step, from: reaction.with, with: reaction.from, reagent: reaction.partnerConditions, carbonChange: 'var'});
+      const {requires, scheme, ...step} = reaction;
+      add({...step, from: reaction.with, with: reaction.from, reagent: reaction.partnerConditions,
+        scheme: scheme && ['', scheme[1]], carbonChange: 'var'});
     }
   }
   return adjacency;

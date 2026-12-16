@@ -190,7 +190,7 @@ button.flow-edge:hover .reag{background:#e8effc;border-color:#8ea4cb}
 .study-segment{display:flex;gap:3px;flex-wrap:wrap;background:#eef0ea;border:1px solid #e4e6de;border-radius:9px;padding:3px}
 .study-segment button,.study-extra{background:transparent;border:1px solid transparent;border-radius:6px;padding:6px 9px;font-size:.76rem;font-weight:730}
 .study-segment button[aria-pressed=true],.study-extra[aria-pressed=true]{color:#233a66;border-color:#cad4e0;background:#fffefa;box-shadow:0 1px 2px #27374b12}
-.study-extra{color:#324c79}.study-extra:hover,.study-segment button:hover{text-decoration:underline}
+.study-extra{color:var(--accent,#324c79)}.study-extra:hover,.study-segment button:hover{text-decoration:underline}
 .optional-label{display:contents;font-weight:450;color:var(--muted)}
 .study-formula-inline{color:var(--muted);font-size:.74rem;margin-left:8px}
 @media(max-width:430px){.study-segment button{font-size:.70rem;padding:5px 7px}}
@@ -1210,7 +1210,13 @@ dialog::backdrop { background:#0c152acf; }
 .route-comparison h4 { margin:0; font-size:.86rem; }
 .route-comparison ol { margin:.25rem 0; padding-inline-start:1.3rem; font-size:.79rem; }
 .route-comparison li { margin-bottom:.35rem; }
-.route-comparison li > span { display:block; }
+.route-comparison-step {
+ display:grid; width:100%; min-height:42px; padding:.2rem .3rem; margin-inline:-.3rem;
+ text-align:start; border:0; border-radius:5px; background:transparent; color:var(--ink);
+}
+.route-comparison-step strong { color:var(--accent); }
+.route-comparison-step:hover strong { text-decoration:underline; }
+.route-comparison-step:hover { background:var(--accent-soft); }
 @media(min-width:850px) { .route-comparison { grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); } }
 
 #mechanism-list { gap:0; }
