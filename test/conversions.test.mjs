@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {reactions} from '../data/reactions.mjs';
-import {findRoutes, isCompatibleRoute, routeStepLimit} from '../src/conversions.mjs';
+import {findComparableRoutes, findRoutes, indexConversionReactions, isCompatibleRoute, routeStepLimit} from '../src/conversions.mjs';
 
 function indexByReactant(edges) {
   const adjacency = new Map();
@@ -48,4 +48,17 @@ test('limits search depth and favours carbon preservation for equal-length route
     {from: 'a', to: 'c'}, {from: 'c', to: 'd'},
   ];
   assert.deepEqual(findRoutes('a', 'd', {adjacency: indexByReactant(paths)})[0], paths.slice(2));
+});
+
+test('explicit co-reactants work from either input and retain the required partner', () => {
+  const graph = indexConversionReactions(reactions);
+  const [acidChloride, anhydride] = findComparableRoutes('acetic', 'acetophenone', {adjacency: graph});
+  assert.deepEqual(acidChloride.map(({from,to,with: partner}) => [from,to,partner]), [
+    ['acetic', 'acetylchloride', undefined], ['acetylchloride', 'acetophenone', 'benzene']
+  ]);
+  assert.deepEqual(anhydride.map(({to}) => to), ['aceticanhydride', 'acetophenone']);
+  const [ester] = findRoutes('methanol', 'methylacetate', {adjacency: graph});
+  assert.equal(ester[0].with, 'acetic');
+  const [grignard] = findRoutes('methylbromide', 'phenylethanol', {adjacency: graph});
+  assert.equal(grignard.at(-1).with, 'benzaldehyde');
 });

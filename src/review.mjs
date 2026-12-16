@@ -218,16 +218,16 @@ export function initializeReview({ui, detail, reactionRecord, getQuizAccount}) {
   function renderReview(){
    const list=ui['review-list'];
    if(revisionStorageUnavailable()){
-    ui['review-count'].textContent='';
     list.innerHTML='<p class="empty">This browser could not open revision storage.</p>';
     return;
    }
-   const result=reactions.filter(r=>{
-    const entry=reviewEntries.get(reviewKey(r));
-    return reviewFilter==='saved'?entry?.saved:hasRevision(entry);
-   });
+   const bookmarks=reactions.filter(r=>reviewEntries.get(reviewKey(r))?.saved);
+   const notes=reactions.filter(r=>hasRevision(reviewEntries.get(reviewKey(r))));
    const saved=reviewFilter==='saved';
-   ui['review-count'].textContent=result.length+' '+(saved?'saved':'with notes');
+   const result=saved?bookmarks:notes;
+   ui['review-filters'].querySelector('[data-review-filter=saved]').textContent='Bookmarks ('+bookmarks.length+')';
+   ui['review-filters'].querySelector('[data-review-filter=notes]').textContent='With notes ('+notes.length+')';
+
    list.innerHTML=result.length?result.map(r=>{
     const entry=reviewEntries.get(reviewKey(r));
     const note=entry.note||'';

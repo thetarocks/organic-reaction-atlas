@@ -155,6 +155,23 @@ try {
   await desktop.click('.guide-action');
   await desktop.waitFor("document.querySelector('#tab-mechanisms')?.getAttribute('aria-selected') === 'true'");
 
+  await desktop.navigate(base + '#index');
+  await desktop.set('#reaction-search', 'sodium borohydride');
+  assert.match(await desktop.text('#index-count'), /entries/);
+  await desktop.navigate(base + '#compounds?compound=benzaldehyde&mode=making');
+  assert.equal(await desktop.evaluate("document.querySelector('#study-compound').value"), 'benzaldehyde');
+  assert.equal(await desktop.evaluate("document.querySelector('[data-study-mode=making]').getAttribute('aria-pressed')"), 'true');
+  assert.match(await desktop.text('#study-result'), /Benzaldehyde/);
+  await desktop.navigate(base + '#route?from=acetic&to=acetophenone');
+  assert.match(await desktop.text('#route-result .flow'), /Ethanoic acid.*Ethanoyl chloride.*Benzene.*Acetophenone/s);
+  await desktop.click('.route-options summary');
+  assert.match(await desktop.text('.route-comparison'), /Ethanoic anhydride.*Benzene/s);
+  await desktop.navigate(base + '#route?from=ethanamine&to=etoh');
+  assert.match(await desktop.text('.route-caution'), /mixtures/);
+  await desktop.navigate(base + '#review');
+  assert.match(await desktop.text('[data-review-filter=saved]'), /Bookmarks \(1\)/);
+  assert.match(await desktop.text('[data-review-filter=notes]'), /With notes \(1\)/);
+
   const phone = await browser.openPage({width: 390, height: 844, mobile: true});
   await phone.navigate(base + '#quiz');
   await phone.waitFor("document.querySelector('#quiz-pool').textContent.includes('available')");
@@ -234,7 +251,12 @@ try {
   assert.equal(await phone.evaluate('document.documentElement.dataset.theme'), 'dark');
   assert.match(await phone.text('#quiz-history-summary'), /1 attempted · 1 to retry/);
   await phone.click('[data-quiz-retry="intra-cannizzaro"]');
-  assert.match(await phone.text('#quiz-round'), /Retry · Question 1 of 1/);
+  assert(await phone.evaluate("document.querySelector('#quiz-restart').open"));
+  await phone.click('#quiz-restart [value=cancel]');
+  assert(await phone.evaluate("!document.querySelector('#quiz-missed').hidden"));
+  await phone.click('[data-quiz-retry="intra-cannizzaro"]');
+  await phone.click('#quiz-restart [value=restart]');
+  await phone.waitFor("document.querySelector('.quiz-progress').textContent.includes('Retry · Question 1 of 1')");
   await phone.navigate(base + '?reload=resume#quiz');
   assert.equal(await phone.text('#quiz-start'), 'Resume quiz');
   const activeQuestion = await phone.text('#quiz-question');
@@ -248,6 +270,19 @@ try {
   await phone.click('#quiz-restart [value=restart]');
   await phone.waitFor("document.querySelector('.quiz-progress').textContent.includes('Question 1 of 10')");
   assert.match(await phone.text('#quiz-history-summary'), /1 attempted · 1 to retry/);
+  const questionBeforeGuide = await phone.text('#quiz-question');
+  await phone.click('[data-quiz-mode="guide"]');
+  await phone.set('#quiz-guide-search', 'intramolecular');
+  await phone.click('[data-quiz-question="intra-cannizzaro"]');
+  assert(await phone.evaluate("document.querySelector('#quiz-restart').open"));
+  await phone.click('#quiz-restart [value=cancel]');
+  await phone.click('[data-quiz-mode="practice"]');
+  assert.equal(await phone.text('#quiz-question'), questionBeforeGuide);
+  await phone.set('#quiz-mode', 'multi', 'change');
+  assert.match(await phone.text('#quiz-pool'), /8 available/);
+  await phone.click('#quiz-new-round');
+  await phone.click('#quiz-restart [value=restart]');
+  await phone.waitFor("document.querySelector('.quiz-source-line')?.textContent.includes('Original Atlas practice')");
   await phone.navigate(base + '?reload=chapter#chapter-8');
   assert.equal(await phone.evaluate("document.querySelector('#tab-chapter-8').getAttribute('aria-selected')"), 'true');
   assert(await phone.evaluate('document.documentElement.scrollWidth <= innerWidth'));
@@ -311,6 +346,8 @@ try {
   assert.equal(await signedInDesktop.evaluate("document.querySelector('#quiz-feedback').hidden"), false);
   await signedInDesktop.click('[data-quiz-mode="missed"]');
   await signedInDesktop.click('[data-quiz-retry="intra-cannizzaro"]');
+  await signedInDesktop.click('#quiz-restart [value=restart]');
+  await signedInDesktop.waitFor("document.querySelector('.quiz-progress').textContent.includes('Retry')");
   await signedInDesktop.click(`#quiz-answer input[value="${question.answer}"]`);
   await signedInDesktop.click('#quiz-answer button[type="submit"]');
   await hasSyncedAttempt(true);

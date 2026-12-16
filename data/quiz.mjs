@@ -1,5 +1,13 @@
 export const quizData = {
   "references": {
+    "path-acetophenone-acid": {"kind": "Original Atlas practice", "label": "NCERT background", "url": "https://ncert.nic.in/textbook/pdf/lech203.pdf"},
+    "path-propanoic-acid": {"kind": "Original Atlas practice", "label": "NCERT background", "url": "https://ncert.nic.in/textbook/pdf/lech203.pdf"},
+    "path-benzoic-acid": {"kind": "Original Atlas practice", "label": "NCERT background", "url": "https://ncert.nic.in/textbook/pdf/lech204.pdf"},
+    "path-mesityl-oxide": {"kind": "Original Atlas practice", "label": "NCERT background", "url": "https://ncert.nic.in/textbook/pdf/lech203.pdf"},
+    "path-benzaldehyde-ketone": {"kind": "Original Atlas practice", "label": "NCERT background", "url": "https://ncert.nic.in/textbook/pdf/lech203.pdf"},
+    "path-propanol": {"kind": "Original Atlas practice", "label": "NCERT background", "url": "https://ncert.nic.in/textbook/pdf/kech203.pdf"},
+    "path-methanamine": {"kind": "Original Atlas practice", "label": "NCERT background", "url": "https://ncert.nic.in/textbook/pdf/lech204.pdf"},
+    "path-phenol-aniline": {"kind": "Original Atlas practice", "label": "NCERT background", "url": "https://ncert.nic.in/textbook/pdf/lech204.pdf"},
     "peroxide": {
       "label": "2026 28 Jan Shift 1",
       "url": "https://q.molsynapse.com/pyq/jee-main/hydrocarbons/q/main-hydrocarbons-222/"
@@ -3287,6 +3295,166 @@ export const quizData = {
       "chapter": "8",
       "extension": false,
       "edgeCase": false
+    },
+    {
+      "id": "path-acetophenone-acid",
+      "exam": "jee",
+      "topic": "acids",
+      "title": "Making acetophenone from ethanoic acid",
+      "prompt": "Ethanoic acid is the source of the acetyl group for a Friedel–Crafts conversion to acetophenone. What is the missing intermediate?",
+      "options": [
+        "Ethanol",
+        "Ethanoyl chloride",
+        "Ethanal",
+        "Ethyl ethanoate"
+      ],
+      "answer": 1,
+      "explanation": "SOCl2 converts ethanoic acid to ethanoyl chloride. Benzene supplies the ring in the second step, using anhydrous AlCl3.",
+      "edge": "",
+      "chapter": "8",
+      "extension": false,
+      "edgeCase": false,
+      "multiStep": true
+    },
+    {
+      "id": "path-propanoic-acid",
+      "exam": "jee",
+      "topic": "halides",
+      "title": "Adding one carbon to bromoethane",
+      "prompt": "Pick the sequence that converts bromoethane to propanoic acid.",
+      "options": [
+        "Alcoholic KCN, then hot dilute acid",
+        "AgCN, then hot dilute acid",
+        "Aqueous KOH, then acidified KMnO4",
+        "Alcoholic KOH, then H2/Ni"
+      ],
+      "answer": 0,
+      "explanation": "KCN gives propanenitrile by carbon attack. Hydrolysis converts its nitrile carbon to the carboxyl carbon.",
+      "edge": "",
+      "chapter": "8",
+      "extension": false,
+      "edgeCase": false,
+      "multiStep": true
+    },
+    {
+      "id": "path-benzoic-acid",
+      "exam": "jee",
+      "topic": "amines",
+      "title": "Aniline to benzoic acid",
+      "prompt": "Which sequence converts the amino group of aniline into a carboxyl group while preserving the aromatic ring?",
+      "options": [
+        "NaNO2/HCl at 273–278 K, then warm H2O, then PCC",
+        "Br2 water, then Mg/dry ether, then CO2",
+        "NaNO2/HCl at 273–278 K, then CuCN, then hot aqueous acid",
+        "CH3COCl/pyridine, then NaOH, then H2/Ni"
+      ],
+      "answer": 2,
+      "explanation": "Diazotisation gives the diazonium salt. CuCN gives benzonitrile, and hydrolysis of the nitrile gives benzoic acid.",
+      "edge": "",
+      "chapter": "9",
+      "extension": false,
+      "edgeCase": false,
+      "multiStep": true
+    },
+    {
+      "id": "path-mesityl-oxide",
+      "exam": "jee",
+      "topic": "carbonyls",
+      "title": "Missing intermediate in a ketone aldol route",
+      "prompt": "Propanone gives mesityl oxide after self-aldol addition and heating. Which intermediate forms before dehydration?",
+      "options": [
+        "Crotonaldehyde",
+        "Diacetone alcohol",
+        "Propanone oxime",
+        "Acetaldehyde cyanohydrin"
+      ],
+      "answer": 1,
+      "explanation": "Two propanone molecules form the β-hydroxyketone diacetone alcohol. Loss of the β-OH group and an α-H forms the C=C bond in mesityl oxide.",
+      "edge": "",
+      "chapter": "8",
+      "extension": false,
+      "edgeCase": false,
+      "multiStep": true
+    },
+    {
+      "id": "path-benzaldehyde-ketone",
+      "exam": "jee",
+      "topic": "carbonyls",
+      "title": "Grignard addition followed by oxidation",
+      "prompt": "Which intermediate connects benzaldehyde to acetophenone when the first step uses CH3MgBr followed by acidic workup?",
+      "options": [
+        "Benzyl alcohol",
+        "Ethylbenzene",
+        "1-Phenylethanol",
+        "Benzoic acid"
+      ],
+      "answer": 2,
+      "explanation": "Methyl adds to the aldehyde carbon to give a secondary alcohol after workup. Oxidation of 1-phenylethanol gives acetophenone.",
+      "edge": "",
+      "chapter": "8",
+      "extension": false,
+      "edgeCase": false,
+      "multiStep": true
+    },
+    {
+      "id": "path-propanol",
+      "exam": "jee",
+      "topic": "hydrocarbons",
+      "title": "Propene to propan-1-ol via a haloalkane",
+      "prompt": "Which sequence places OH on the terminal carbon via a bromoalkane intermediate?",
+      "options": [
+        "HBr without peroxide, then aqueous KOH",
+        "HBr with peroxide, then alcoholic KOH",
+        "HBr without peroxide, then Mg/dry ether",
+        "HBr with peroxide, then aqueous KOH"
+      ],
+      "answer": 3,
+      "explanation": "Peroxide reverses the usual HBr orientation to give 1-bromopropane. Aqueous KOH then substitutes Br with OH.",
+      "edge": "",
+      "chapter": "13",
+      "extension": false,
+      "edgeCase": false,
+      "multiStep": true
+    },
+    {
+      "id": "path-methanamine",
+      "exam": "jee",
+      "topic": "amines",
+      "title": "Shortening ethanoic acid by one carbon",
+      "prompt": "Ethanoic acid is converted to ethanamide. Which final step gives methanamine as the organic product?",
+      "options": [
+        "LiAlH4, then H2O",
+        "Br2 and aqueous NaOH",
+        "NaNO2 and dilute HCl",
+        "H2/Ni"
+      ],
+      "answer": 1,
+      "explanation": "Hofmann bromamide degradation removes the carbonyl carbon of ethanamide, producing methanamine. LiAlH4 would give ethanamine instead.",
+      "edge": "",
+      "chapter": "9",
+      "extension": false,
+      "edgeCase": false,
+      "multiStep": true
+    },
+    {
+      "id": "path-phenol-aniline",
+      "exam": "jee",
+      "topic": "amines",
+      "title": "Aniline to phenol via a diazonium salt",
+      "prompt": "Which sequence converts aniline into phenol?",
+      "options": [
+        "NaNO2/dilute HCl at 273–278 K, then warm water",
+        "HBr with peroxide, then aqueous KOH",
+        "NaNO2/dilute HCl at 273–278 K, then CuCN",
+        "CH3COCl/pyridine, then Br2 water"
+      ],
+      "answer": 0,
+      "explanation": "Cold diazotisation gives benzenediazonium chloride. Warming with water replaces the diazonium group by OH.",
+      "edge": "",
+      "chapter": "9",
+      "extension": false,
+      "edgeCase": false,
+      "multiStep": true
     }
   ]
 };

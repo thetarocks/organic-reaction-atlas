@@ -1200,3 +1200,18 @@ dialog::backdrop { background:#0c152acf; }
 .test-fallback ul { list-style:none; margin:10px 0; padding:0; display:grid; gap:9px; }
 .test-fallback li { padding:12px; background:var(--white); border:1px solid var(--line); border-radius:9px; }
 .test-fallback li p { color:var(--muted); }
+
+.route-picker-group > p { margin:8px 0 3px; font-size:.79rem; font-weight:700; color:var(--muted); }
+.route-partner { display:block; font-weight:750; color:var(--accent); }
+.route-caution { margin-block:.3rem; padding-inline-start:.55rem; border-inline-start:2px solid var(--accent); }
+.route-options { padding:0 .3rem; }
+.route-options > summary { cursor:pointer; font-size:.88rem; font-weight:750; color:var(--accent); }
+.route-comparison { display:grid; gap:.8rem 1rem; margin-top:.65rem; }
+.route-comparison h4 { margin:0; font-size:.86rem; }
+.route-comparison ol { margin:.25rem 0; padding-inline-start:1.3rem; font-size:.79rem; }
+.route-comparison li { margin-bottom:.35rem; }
+.route-comparison li > span { display:block; }
+@media(min-width:850px) { .route-comparison { grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); } }
+
+#mechanism-list { gap:0; }
+#mechanism-list .mechanism-card { border:0; border-bottom:1px solid var(--line); border-radius:0; background:transparent; }
