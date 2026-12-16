@@ -30,7 +30,9 @@
 </header>
 <main aria-labelledby="title">
 <section class="workspace" aria-label="Reaction explorer">
-<div class="toolbar"><div class="tabs view-tabs" role="tablist" aria-label="Study view">
+<div class="toolbar">
+<button type="button" class="mobile-study-toggle" id="mobile-study-toggle" aria-expanded="false" aria-controls="study-tabs-panel"><strong id="mobile-study-current">Flowchart</strong><span>Study tabs <span aria-hidden="true">⌄</span></span></button>
+<div id="study-tabs-panel"><div class="tabs view-tabs" role="tablist" aria-label="Study view">
 <button type="button" role="tab" id="tab-map" aria-controls="view-map" aria-selected="true" data-view="map">Flowchart</button>
 <button type="button" role="tab" id="tab-route" aria-controls="view-route" aria-selected="false" data-view="route" tabindex="-1">Conversions</button>
 <button type="button" role="tab" id="tab-quiz" aria-controls="view-quiz" aria-selected="false" data-view="quiz" tabindex="-1">Quiz</button>
@@ -41,7 +43,7 @@
 <button type="button" role="tab" id="tab-index" aria-controls="view-index" aria-selected="false" data-view="index" tabindex="-1">Reagent index</button>
 <button type="button" role="tab" id="tab-coverage" aria-controls="view-coverage" aria-selected="false" data-view="coverage" tabindex="-1">NCERT notes</button>
 <button type="button" role="tab" id="tab-review" aria-controls="view-review" aria-selected="false" data-view="review" tabindex="-1">Review</button>
-</div><div class="chapter-nav"><strong>Class 11</strong><div class="tabs chapter-tabs" role="tablist" aria-label="Class 11 NCERT chapters" id="class11-chapter-tabs"></div></div><div class="chapter-nav"><strong>Class 12</strong><div class="tabs chapter-tabs" role="tablist" aria-label="Class 12 NCERT chapters" id="chapter-tabs"></div><div class="chapter-scroll" id="chapter-scroll" hidden><button type="button" data-chapter-scroll="-1" aria-controls="chapter-tabs" aria-label="Previous chapters">‹</button><button type="button" data-chapter-scroll="1" aria-controls="chapter-tabs" aria-label="More chapters">More ›</button></div></div><span class="stats" id="stats"></span></div>
+</div><div class="chapter-nav"><strong>Class 11</strong><div class="tabs chapter-tabs" role="tablist" aria-label="Class 11 NCERT chapters" id="class11-chapter-tabs"></div></div><div class="chapter-nav"><strong>Class 12</strong><div class="tabs chapter-tabs" role="tablist" aria-label="Class 12 NCERT chapters" id="chapter-tabs"></div><div class="chapter-scroll" id="chapter-scroll" hidden><button type="button" data-chapter-scroll="-1" aria-controls="chapter-tabs" aria-label="Previous chapters">‹</button><button type="button" data-chapter-scroll="1" aria-controls="chapter-tabs" aria-label="More chapters">More ›</button></div></div><span class="stats" id="stats"></span></div></div>
 <section id="tour-guide" class="tour-guide" aria-labelledby="tour-step-title" hidden>
  <div class="tour-step-copy" aria-live="polite" aria-atomic="true">
   <p id="tour-progress"></p>
@@ -139,7 +141,11 @@
 </div></section>
 <section class="panel" role="tabpanel" id="view-mechanisms" aria-labelledby="tab-mechanisms" hidden>
 <div class="section-head"><div><h2>Reaction mechanisms</h2><p>Open a mechanism to see its diagram, written steps, and sources.</p></div><a class="chapter-link" href="./mechanisms/">Open the mechanism guide ↗</a></div>
-<div class="study-panel" id="mechanism-list"><!-- build:mechanism-cards --></div>
+<div class="study-panel">
+<div class="reference-filters mechanism-filters" id="mechanism-filters" hidden><label class="search">Search mechanisms<input type="search" id="mechanism-search" placeholder="e.g. Williamson, NaBH₄, ethyne" autocomplete="off"></label><label class="search">NCERT chapter<select id="mechanism-chapter"></select></label></div>
+<p class="reference-count mechanism-filters" id="mechanism-count" aria-live="polite" hidden></p>
+<div id="mechanism-list"><!-- build:mechanism-cards --></div>
+</div>
 </section>
 <section class="panel" role="tabpanel" id="view-tests" aria-labelledby="tab-tests" hidden>
 <div class="section-head"><div><h2>Identification tests</h2><p>Compare reagents, positive observations, and what distinguishes similar compounds.</p></div></div>
@@ -229,6 +235,11 @@
 </dialog>
 <dialog id="reaction-detail" aria-labelledby="dialog-title">
 <div class="dialog-head"><div><div class="eyebrow">Reaction details</div><h2 id="dialog-title"></h2></div><button type="button" class="close" data-close aria-label="Close reaction details">×</button></div><div class="dialog-body" id="dialog-body"></div>
+</dialog>
+<dialog id="mechanism-viewer" aria-labelledby="mechanism-viewer-title">
+ <div class="dialog-head"><h2 id="mechanism-viewer-title">Mechanism diagram</h2><button type="button" class="close" id="mechanism-viewer-close" aria-label="Close enlarged diagram" autofocus>×</button></div>
+ <div class="mechanism-viewer-controls"><button type="button" class="more" id="mechanism-viewer-fit" aria-pressed="false">Fit to screen</button><small>Scroll to move around the diagram.</small></div>
+ <div class="mechanism-viewer-scroll" id="mechanism-viewer-scroll" tabindex="0" role="region" aria-label="Enlarged diagram"><img id="mechanism-viewer-image" alt=""></div>
 </dialog>
 <script type="module" src="./src/app.mjs"></script>
 </body>

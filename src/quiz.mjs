@@ -7,6 +7,8 @@ export function initializeQuiz({ui, byId, atlasToolbar, structureImage, syncView
   const topic = ui['quiz-topic'];
   const mode = ui['quiz-mode'];
   const pool = ui['quiz-pool'];
+  const guideSearch = ui['quiz-guide-search'];
+  const guideTopic = ui['quiz-guide-topic'];
   const quizTitle = id => quizData.topics[id];
   const questionById = new Map(quizData.questions.map(question => [question.id, question]));
   const storagePrefix = 'atlas-quiz-v1:';
@@ -431,8 +433,8 @@ export function initializeQuiz({ui, byId, atlasToolbar, structureImage, syncView
   }
 
   function renderGuide() {
-    const query = norm(ui['quiz-guide-search'].value);
-    const selectedTopic = ui['quiz-guide-topic'].value;
+    const query = norm(guideSearch.value);
+    const selectedTopic = guideTopic.value;
     const exceptions = quizData.questions.filter(question => question.exam === exam && question.edgeCase
       && (!selectedTopic || selectedTopic === question.topic)
       && norm([question.title, question.edge, question.explanation, quizTitle(question.topic),
@@ -480,11 +482,13 @@ export function initializeQuiz({ui, byId, atlasToolbar, structureImage, syncView
     const examTopics = new Set(quizData.questions.filter(question => question.exam === exam).map(question => question.topic));
     topic.innerHTML = '<option value="">All topics</option>' + Object.entries(quizData.topics)
       .filter(([id]) => examTopics.has(id)).map(([id, label]) => `<option value="${esc(id)}">${esc(label)}</option>`).join('');
-    ui['quiz-guide-topic'].innerHTML = topic.innerHTML;
-    ui['quiz-guide-search'].value = '';
+    const guideSelection = guideTopic.value;
+    guideTopic.innerHTML = topic.innerHTML;
+    guideTopic.value = guideSelection;
+    if (guideTopic.selectedIndex < 0) guideTopic.value = '';
     mode.querySelector('[value="extension"]').hidden = exam !== 'jee';
     restoreRound(saved);
-    showMode(view === 'missed' ? 'missed' : 'practice');
+    showMode(view);
     renderHistory();
     renderGuide();
     renderSources();
@@ -520,8 +524,12 @@ export function initializeQuiz({ui, byId, atlasToolbar, structureImage, syncView
     examAttempts().filter(([, entry]) => !entry.correct).slice(0, 10).map(([id]) => questionById.get(id))
   ));
   ui['quiz-sync-retry'].addEventListener('click', () => void syncNow().catch(() => {}));
-  ui['quiz-guide-search'].addEventListener('input', renderGuide);
-  ui['quiz-guide-topic'].addEventListener('change', renderGuide);
+  function filterGuide() {
+    renderGuide();
+    if (view === 'guide') syncViewURL('quiz', {replace: true});
+  }
+  guideSearch.addEventListener('input', filterGuide);
+  guideTopic.addEventListener('change', filterGuide);
   ui['view-quiz'].addEventListener('click', event => {
     const examButton = event.target.closest('[data-quiz-exam]');
     if (examButton) {
@@ -555,8 +563,15 @@ export function initializeQuiz({ui, byId, atlasToolbar, structureImage, syncView
   window.addEventListener('focus', scheduleSync);
   window.addEventListener('online', scheduleSync);
   document.addEventListener('atlas-quiz-restore', event => {
-    selectExam(event.detail.exam);
-    showMode(event.detail.view === 'missed' ? 'missed' : 'practice');
+    const {exam: selectedExam, view: selectedView, query, topic: selectedTopic} = event.detail;
+    selectExam(selectedExam);
+    if (selectedView === 'guide') {
+      guideSearch.value = query ?? '';
+      guideTopic.value = selectedTopic ?? '';
+      if (guideTopic.selectedIndex < 0) guideTopic.value = '';
+      renderGuide();
+    }
+    showMode(selectedView === 'guide' || selectedView === 'missed' ? selectedView : 'practice');
   });
   refreshAttempts();
   selectExam('jee');

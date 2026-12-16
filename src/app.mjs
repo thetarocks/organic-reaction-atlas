@@ -2,7 +2,7 @@ import {compounds} from '../data/compounds.mjs';
 import {reactions} from '../data/reactions.mjs';
 import {chapters, chapterUrl, chapterLabel, class11ChapterIds, class12ChapterIds, coverageNotes, reactionCitation, reactionIsInChapter, routeExamples} from '../data/curriculum.mjs';
 import {skeletalArt} from '../data/skeletal-art.mjs';
-import {mechanismLibraryMarkup, mechanismMarkup} from './mechanisms.mjs';
+import {initializeMechanismLibrary, initializeMechanismViewer, mechanismMarkup} from './mechanisms.mjs';
 import {chemical, esc, formatStructure, matches, norm} from './format.mjs';
 import {nodeWidth, nodeHeight, lanes, branchPorts, commonLabels, pairKey, mainPath, spinePairs, coreIds, graphNodes} from './map-layout.mjs';
 import {findRoutes, routeStepLimit} from './conversions.mjs';
@@ -505,6 +505,35 @@ new ResizeObserver(([entry])=>{
 }).observe(viewport);
 
 const atlasToolbar=document.querySelector('.toolbar');
+const mobileStudy=ui['mobile-study-toggle'];
+const mobileStudyPanel=ui['study-tabs-panel'];
+
+function revealSelectedTab(tab){
+ const strip=tab.closest('[role=tablist]');
+ const start=tab.getBoundingClientRect().left-strip.getBoundingClientRect().left;
+ if(start<0||start+tab.offsetWidth>strip.clientWidth) strip.scrollLeft+=start;
+}
+function closeMobileStudy(){
+ if(mobileStudy.getAttribute('aria-expanded')==='false') return;
+ mobileStudy.setAttribute('aria-expanded','false');
+ if(mobileStudyPanel.contains(document.activeElement)) mobileStudy.focus({preventScroll:true});
+}
+mobileStudy.addEventListener('click',()=>{
+ if(mobileStudy.getAttribute('aria-expanded')==='true'){
+  closeMobileStudy();
+  return;
+ }
+ mobileStudy.setAttribute('aria-expanded','true');
+ revealSelectedTab(mobileStudyPanel.querySelector('[aria-selected=true]'));
+});
+compactMap.addEventListener('change',closeMobileStudy);
+document.addEventListener('click',event=>{
+ if(!atlasToolbar.contains(event.target)) closeMobileStudy();
+});
+atlasToolbar.addEventListener('keydown',event=>{
+ if(event.key==='Escape') closeMobileStudy();
+});
+
 function measureToolbar(){
  document.documentElement.style.setProperty('--atlas-nav-height',atlasToolbar.offsetHeight+'px');
 }
@@ -528,9 +557,8 @@ function switchView(view, scroll=false, updateURL=true){
    chapterTab.dataset.rendered='true';
   }
  }
- const strip=chapterTab.closest('[role=tablist]');
- const start=chapterTab.getBoundingClientRect().left-strip.getBoundingClientRect().left;
- if(start<0||start+chapterTab.offsetWidth>strip.clientWidth) strip.scrollLeft+=start;
+ revealSelectedTab(chapterTab);
+ ui['mobile-study-current'].textContent=[...chapterTab.childNodes].map(node=>node.textContent.trim()).filter(Boolean).join(' ');
  const actionHost=ui[view==='map'?'map-sidebar':'atlas-footer'];
  if(ui['atlas-actions'].parentElement!==actionHost) actionHost.prepend(ui['atlas-actions']);
  if(updateURL) syncViewURL(view);
@@ -603,12 +631,17 @@ function reactionScheme(r){
  return `<div class="scheme" role="group" aria-label="Reaction scheme">${schemeMolecule(byId[r.from],left)}<div class="scheme-arrow"><span class="scheme-reagents">${reagentLines(r.reagent)}</span><span class="reaction-arrow" aria-label="yields" role="img"></span></div>${schemeMolecule(byId[r.to],right)}</div>`;
 }
 let workedRoute;
-function syncViewURL(view){
+function syncViewURL(view,{replace=false}={}){
  let hash=view==='map'?'':'#'+view;
  if(view==='quiz'){
   const quiz=ui['view-quiz'].dataset, params=new URLSearchParams();
   if(quiz.exam!=='jee') params.set('exam',quiz.exam);
-  if(quiz.quizMode==='missed') params.set('view','missed');
+  if(quiz.quizMode&&quiz.quizMode!=='practice') params.set('view',quiz.quizMode);
+  if(quiz.quizMode==='guide'){
+   const query=ui['quiz-guide-search'].value.trim(), topic=ui['quiz-guide-topic'].value;
+   if(query) params.set('q',query);
+   if(topic) params.set('topic',topic);
+  }
   if(params.size) hash+='?'+params.toString();
  }
  if(view==='route'){
@@ -616,7 +649,7 @@ function syncViewURL(view){
   if(workedRoute) query.set('exercise',workedRoute.ref);
   hash+='?'+query.toString();
  }
- if(location.hash!==hash) history.pushState(null,'',location.pathname+location.search+hash);
+ if(location.hash!==hash) history[replace?'replaceState':'pushState'](null,'',location.pathname+location.search+hash);
 }
 function restoreSharedView(){
  const [view,search='']=location.hash.slice(1).split('?');
@@ -639,7 +672,9 @@ function restoreSharedView(){
  }
  if(view==='quiz'){
   const params=new URLSearchParams(search);
-  document.dispatchEvent(new CustomEvent('atlas-quiz-restore',{detail:{exam:params.get('exam'),view:params.get('view')}}));
+  document.dispatchEvent(new CustomEvent('atlas-quiz-restore',{detail:{
+   exam:params.get('exam'),view:params.get('view'),query:params.get('q'),topic:params.get('topic')
+  }}));
  }
  if(!view||ui['tab-'+view]) switchView(view||'map',false,false);
 }
@@ -1089,6 +1124,16 @@ const identificationPairs=[
   ['Carbylamine test','No isocyanide forms.','Phenyl isocyanide forms.',false,'aniline'],
   ['Bromine water test','White precipitate of 2,4,6-tribromophenol.','White precipitate of 2,4,6-tribromoaniline.',true]]
 ];
+const testSearchExamples={
+ 'Lucas test':'ethanol propan-1-ol propan-2-ol tert-butanol',
+ '2,4-DNPH test':'Brady reagent dinitrophenylhydrazine benzaldehyde ethanal acetaldehyde propanone acetone acetophenone',
+ 'Tollens’ test':'benzaldehyde ethanal acetaldehyde glucose fructose',
+ 'Fehling’s test':'benzaldehyde ethanal acetaldehyde propanal glucose fructose',
+ 'Iodoform test':'acetone propanone isopropanol propan-2-ol',
+ 'Bromine water test':'aniline',
+ 'Sodium hydrogencarbonate test':'sodium bicarbonate baking soda',
+ 'Reducing-sugar tests':'saccharose'
+};
 function renderTestPair(left,right,[test,first,second,same,example]){
  const [, , ,reagent, , ,reaction,from]=identificationTests.find(entry=>entry[1]===test);
  const entry=reactions.find(r=>r.name===reaction&&(!(example||from)||r.from===(example||from)));
@@ -1118,7 +1163,12 @@ function renderIdentification(){
  ui['tests-result'].hidden=comparing;
  ui['tests-count'].hidden=comparing;
  if(comparing) return;
- const rows=identificationTests.filter(test=>(!group||group===test[0])&&matches(query,test.join(' ')));
+ const rows=identificationTests.filter(test=>{
+  if(group&&group!==test[0]) return false;
+  const examples=identificationPairs.filter(pair=>pair.slice(2).some(([name])=>name===test[1]))
+   .flatMap(([left,right])=>[left,right]);
+  return matches(query,[...test,testSearchExamples[test[1]],...examples].join(' '));
+ });
  ui['tests-count'].textContent=rows.length?rows.length+' '+(rows.length===1?'test':'tests'):'';
  ui['tests-result'].innerHTML=rows.length?rows.map(([family,name,aim,reagent,positive,distinction,reaction,from])=>{
   const entry=reactions.find(r=>r.name===reaction&&(!from||r.from===from));
@@ -1128,9 +1178,8 @@ function renderIdentification(){
  }).join(''):'<p class="empty">No identification tests match.</p>';
 }
 function initializeReferenceTabs(){
- if(!ui['mechanism-list'].children.length || new URLSearchParams(location.search).get('mechanisms')==='preview'){
-  ui['mechanism-list'].innerHTML=mechanismLibraryMarkup();
- }
+ initializeMechanismLibrary(ui);
+ initializeMechanismViewer(ui);
  ui['named-chapter'].innerHTML=ui.chapter.innerHTML;
  ui['tests-group'].innerHTML='<option value="">All compound classes</option>'+[...new Set(identificationTests.map(test=>test[0]))].map(group=>`<option>${esc(group)}</option>`).join('');
  ui['named-search'].addEventListener('input',renderNamedReactions);
@@ -1155,7 +1204,10 @@ document.addEventListener('click',event=>{
  const button=event.target.closest('button');
  if(!button) return;
  const d=button.dataset;
- if(d.view) switchView(d.view);
+ if(d.view){
+  switchView(d.view);
+  closeMobileStudy();
+ }
  if(d.familyFilter){
   state.family=d.familyFilter; renderDirectory();
   ui.families.querySelector(`[data-family-filter="${d.familyFilter}"]`).focus({preventScroll:true});
