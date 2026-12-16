@@ -19,6 +19,7 @@ export function initializeQuiz({ui, byId, atlasToolbar, structureImage, syncView
   const scope = owner => storagePrefix + (owner ? 'account:' + owner + ':' : '');
   const attemptKey = (id, owner = cloudAccount?.id) => scope(owner) + 'attempt:' + id;
   const roundKey = (exam, owner = cloudAccount?.id) => scope(owner) + 'round:' + exam;
+  const draftKey = exam => scope(cloudAccount?.id) + 'draft:' + exam;
   const pendingPrefix = owner => scope(owner) + 'pending:';
   const guestClaim = storagePrefix + 'guest-import';
   const sessions = new Map();
@@ -257,6 +258,7 @@ export function initializeQuiz({ui, byId, atlasToolbar, structureImage, syncView
 
   function start(selected, isReview = false) {
     if (!selected.length) return;
+    forget(draftKey(exam));
     questions = selected;
     position = 0;
     results = [];
@@ -322,6 +324,19 @@ export function initializeQuiz({ui, byId, atlasToolbar, structureImage, syncView
       <div class="quiz-actions"><button type="button" class="primary" id="quiz-next" hidden>${position + 1 === questions.length ? 'See results' : 'Next question'}</button></div>
     </article>`;
     const form = round.querySelector('#quiz-answer');
+    const writtenAnswer = form.querySelector('textarea');
+    if (writtenAnswer && pending === null && !results[position]) {
+      const key = draftKey(exam);
+      const draft = readSaved(key);
+      if (draft?.question === question.id && typeof draft.answer === 'string') {
+        writtenAnswer.value = draft.answer;
+      }
+      writtenAnswer.addEventListener('input', () => {
+        if (writtenAnswer.readOnly) return;
+        if (writtenAnswer.value) save(key, {question: question.id, answer: writtenAnswer.value});
+        else forget(key);
+      });
+    }
     form.addEventListener('submit', event => {
       event.preventDefault();
       const value = new FormData(form).get('answer')?.trim();
@@ -331,6 +346,7 @@ export function initializeQuiz({ui, byId, atlasToolbar, structureImage, syncView
       if (question.written) {
         pending = answer;
         saveRound();
+        forget(draftKey(exam));
       } else {
         grade(question, answer, Number(value) === question.answer);
       }

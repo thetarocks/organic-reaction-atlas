@@ -1202,6 +1202,8 @@ dialog::backdrop { background:#0c152acf; }
 .test-fallback li p { color:var(--muted); }
 
 .route-picker-group > p { margin:8px 0 3px; font-size:.79rem; font-weight:700; color:var(--muted); }
+#route-result { margin-block-start:12px; scroll-margin-top:calc(var(--atlas-nav-height, 60px) + 10px); }
+.compound .compound-finder-action { color:var(--accent); font-weight:700; }
 .route-partner { display:block; font-weight:750; color:var(--accent); }
 .route-caution { margin-block:.3rem; padding-inline-start:.55rem; border-inline-start:2px solid var(--accent); }
 .route-options { padding:0 .3rem; }

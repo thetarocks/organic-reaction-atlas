@@ -79,8 +79,15 @@ ui.chapter.innerHTML = '<option value="">All chapters</option>' +
 ui['source-list'].innerHTML = chapterOrder.map(id=>`<li><a href="${chapterUrl(id)}" target="_blank" rel="noopener">${esc(chapterLabel(id))}</a></li>`).join('');
 function renderDirectory(){
  ui.families.innerHTML = [['all','All'], ...Object.entries(family).map(([id,labels])=>[id,labels[1]])].map(([id,label])=>`<button type="button" data-family-filter="${id}" aria-pressed="${id===state.family}">${esc(label)}</button>`).join('');
- const list = browseOrder.filter(group=>(graph.showFinalProducts||hasOnward(group.id))&&(state.family==='all'||group.family===state.family)&&matches(ui['compound-search'].value,terms(group)));
- ui['compound-list'].innerHTML = list.length ? list.map(group=>`<button type="button" class="compound" data-group="${group.id}" data-family="${group.family}" aria-current="${group.id===graph.selected}"><span class="dot"></span><span><strong>${esc(group.name)}</strong><small class="formula">${formatStructure(group.structure)}</small></span></button>`).join('') : '<p class="empty">No matching compounds.</p>';
+ const query=ui['compound-search'].value.trim();
+ const list=browseOrder.filter(group=>(graph.showFinalProducts||hasOnward(group.id)||query&&productIds.has(group.id))
+  &&(state.family==='all'||group.family===state.family)&&matches(query,terms(group)));
+ ui['compound-list'].innerHTML=list.length?list.map(group=>{
+  const hiddenProduct=!graph.showFinalProducts&&!hasOnward(group.id);
+  const action=hiddenProduct?`data-study="making" data-compound="${group.id}"`:`data-group="${group.id}" aria-current="${group.id===graph.selected}"`;
+  const hint=hiddenProduct?'<small class="compound-finder-action">Ways to make it ↗</small>':'';
+  return `<button type="button" class="compound" ${action} data-family="${group.family}"><span class="dot"></span><span><strong>${esc(group.name)}</strong><small class="formula">${formatStructure(group.structure)}</small>${hint}</span></button>`;
+ }).join(''):'<p class="empty">No matching compounds.</p>';
 }
 const linksByPair=new Map();
 for(const reaction of reactions){
@@ -778,6 +785,9 @@ function initializeRoutePicker(){
  picker.addEventListener('click',event=>{if(event.target===picker) picker.close();});
 }
 
+function reactionCaution(reaction){
+ return reaction.routeCaution?`<p class="route-caution">${chemical(reaction.routeCaution)}</p>`:'';
+}
 function renderRoutes(){
  const from=ui.from.value, to=ui.to.value;
  ui['route-from-value'].textContent=byId[from]?.name??'Choose a compound';
@@ -801,13 +811,12 @@ function renderRoutes(){
  }
  const route=results[0];
  const heading=workedRoute?esc(workedRoute.ref)+' · ':example?'Worked example · ':'';
- const caution=step=>step.routeCaution?`<p class="route-caution">${chemical(step.routeCaution)}</p>`:'';
  const stepCount=count=>`${count} ${count===1?'step':'steps'}`;
- const comparisonStep=step=>`<li><button type="button" class="route-comparison-step" data-reaction="${step.id}" aria-label="${esc('Open '+step.name+' to '+byId[step.to].name)}"><strong>${esc(byId[step.to].name)} <span aria-hidden="true">↗</span></strong>${reactionPartner(step)}<span>${chemical(step.partnerConditions||step.reagent)}</span></button>${caution(step)}</li>`;
+ const comparisonStep=step=>`<li><button type="button" class="route-comparison-step" data-reaction="${step.id}" aria-label="${esc('Open '+step.name+' to '+byId[step.to].name)}"><strong>${esc(byId[step.to].name)} <span aria-hidden="true">↗</span></strong>${reactionPartner(step)}<span>${chemical(step.partnerConditions||step.reagent)}</span></button>${reactionCaution(step)}</li>`;
  const comparison=results.length<2?'':`<details class="route-options"><summary>Compare ${results.length} routes</summary><div class="route-comparison">${results.map((path,index)=>
   `<section><h4>${index===0?'Shown above':`Alternative ${index}`} · ${stepCount(path.length)}</h4><ol>${path.map(comparisonStep).join('')}</ol></section>`
  ).join('')}</div></details>`;
- ui['route-result'].innerHTML=`<div class="route-card"><h3>${heading}${stepCount(route.length)}</h3><div class="flow">${flowNode(byId[route[0].from],true,route[0].requires)}${route.map(r=>flowEdge(r)+flowNode(byId[r.to],true,r.produces)).join('')}</div><ol class="route-notes">${route.map(r=>`<li><b>${esc(r.name)}.</b> ${chemical(r.note)}${reactionPartner(r)}${caution(r)}</li>`).join('')}</ol>${workedRoute?`<button class="more" type="button" data-clear-worked>Show all routes for this pair</button>`:''}</div>${comparison}`;
+ ui['route-result'].innerHTML=`<div class="route-card"><h3>${heading}${stepCount(route.length)}</h3><div class="flow">${flowNode(byId[route[0].from],true,route[0].requires)}${route.map(r=>flowEdge(r)+flowNode(byId[r.to],true,r.produces)).join('')}</div><ol class="route-notes">${route.map(r=>`<li><b>${esc(r.name)}.</b> ${chemical(r.note)}${reactionPartner(r)}${reactionCaution(r)}</li>`).join('')}</ol>${workedRoute?`<button class="more" type="button" data-clear-worked>Show all routes for this pair</button>`:''}</div>${comparison}`;
 }
 function usePreset(a,b,exercise){
  workedRoute=exercise;
@@ -896,7 +905,7 @@ function closeReactionDetails(){
 function showReaction(r, anchor, selectedChapter){
  dialogAnchor=anchor;
  ui['dialog-title'].textContent=r.name;
- ui['dialog-body'].innerHTML=`${reactionScheme(r)}${reactionQuickRules(r)}<p>${chemical(r.note)}</p>${mechanismMarkup(r)}${reactionChapter(r, selectedChapter)}<button type="button" class="more show-on-map" data-show-reaction="${r.id}">Show line on map</button>${revisionMarkup(r,true)}${schemeKey}`;
+ ui['dialog-body'].innerHTML=`${reactionScheme(r)}${reactionQuickRules(r)}<p>${chemical(r.note)}</p>${reactionCaution(r)}${mechanismMarkup(r)}${reactionChapter(r, selectedChapter)}<button type="button" class="more show-on-map" data-show-reaction="${r.id}">Show line on map</button>${revisionMarkup(r,true)}${schemeKey}`;
  openReactionDetails();
 }
 function showConnection(link,anchor){
@@ -908,7 +917,7 @@ function showConnection(link,anchor){
  const directions=link.both ? [[link.from,link.to],[link.to,link.from]]:[[link.from,link.to]];
  ui['dialog-body'].innerHTML=directions.map(([from,to])=>{
   const methods=link.methods.filter(reaction=>reaction.from===from);
- return `<section class="method-section"><h3>${esc(byId[from].name)} → ${esc(byId[to].name)}</h3>${methods.map(r=>`<article class="method-card"><h4>${esc(r.name)}</h4>${reactionScheme(r)}${reactionQuickRules(r)}<p>${chemical(r.note)}</p>${mechanismMarkup(r)}${reactionChapter(r)}${revisionMarkup(r)}</article>`).join('')}</section>`;
+ return `<section class="method-section"><h3>${esc(byId[from].name)} → ${esc(byId[to].name)}</h3>${methods.map(r=>`<article class="method-card"><h4>${esc(r.name)}</h4>${reactionScheme(r)}${reactionQuickRules(r)}<p>${chemical(r.note)}</p>${reactionCaution(r)}${mechanismMarkup(r)}${reactionChapter(r)}${revisionMarkup(r)}</article>`).join('')}</section>`;
  }).join('')+schemeKey;
  openReactionDetails();
 }
@@ -1488,7 +1497,17 @@ for(const tablist of document.querySelectorAll('[role=tablist]')){
  event.preventDefault(); switchView(order[next]); ui['tab-'+order[next]].focus({preventScroll:true});
  });
 }
-ui['route-form'].addEventListener('submit',event=>{event.preventDefault();renderRoutes();syncViewURL('route');});
+ui['route-form'].addEventListener('submit',event=>{
+ event.preventDefault();
+ renderRoutes();
+ syncViewURL('route');
+ const result=ui['route-result'];
+ const {top,height}=result.getBoundingClientRect();
+ if(top<atlasToolbar.getBoundingClientRect().bottom||top+Math.min(height,56)>window.innerHeight){
+  result.scrollIntoView({block:'start',behavior:'instant'});
+ }
+ result.focus({preventScroll:true});
+});
 ui['route-form'].addEventListener('change',()=>{
  workedRoute=undefined;
  renderRoutes();
