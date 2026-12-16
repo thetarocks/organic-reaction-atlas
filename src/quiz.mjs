@@ -7,6 +7,9 @@ export function initializeQuiz({ui, byId, atlasToolbar, structureImage, syncView
   const topic = ui['quiz-topic'];
   const mode = ui['quiz-mode'];
   const pool = ui['quiz-pool'];
+  const startButton = ui['quiz-start'];
+  const newRoundButton = ui['quiz-new-round'];
+  const restartDialog = ui['quiz-restart'];
   const guideSearch = ui['quiz-guide-search'];
   const guideTopic = ui['quiz-guide-topic'];
   const quizTitle = id => quizData.topics[id];
@@ -259,6 +262,7 @@ export function initializeQuiz({ui, byId, atlasToolbar, structureImage, syncView
     pending = null;
     round.hidden = false;
     saveRound();
+    updatePool();
     renderQuestion();
   }
 
@@ -396,13 +400,22 @@ export function initializeQuiz({ui, byId, atlasToolbar, structureImage, syncView
     </article>`;
     round.querySelector('#quiz-retry')?.addEventListener('click', () => start(shuffle(missed), true));
     round.querySelector('#quiz-again').addEventListener('click', () => ui['quiz-settings'].requestSubmit());
+    updatePool();
     if (moveFocus) focusQuestion();
+  }
+
+  function hasActiveRound() {
+    return position < questions.length;
   }
 
   function updatePool() {
     const total = available().length;
+    const active = hasActiveRound();
     pool.textContent = total ? `${total} available · ${Math.min(total, 10)} per round` : 'No questions match these filters.';
-    ui['quiz-start'].disabled = !total;
+    startButton.textContent = active ? 'Resume quiz' : 'Start quiz';
+    startButton.disabled = !active && !total;
+    newRoundButton.hidden = !active;
+    newRoundButton.disabled = !total;
   }
 
   function examAttempts() {
@@ -514,7 +527,15 @@ export function initializeQuiz({ui, byId, atlasToolbar, structureImage, syncView
 
   ui['quiz-settings'].addEventListener('submit', event => {
     event.preventDefault();
-    start(shuffle(available()).slice(0, 10));
+    if (hasActiveRound()) focusQuestion();
+    else start(shuffle(available()).slice(0, 10));
+  });
+  newRoundButton.addEventListener('click', () => {
+    restartDialog.returnValue = '';
+    restartDialog.showModal();
+  });
+  restartDialog.addEventListener('close', () => {
+    if (restartDialog.returnValue === 'restart') start(shuffle(available()).slice(0, 10));
   });
   for (const select of [topic, mode]) select.addEventListener('change', () => {
     updatePool();

@@ -70,3 +70,8 @@
  .quiz-guide-filters { grid-template-columns: 1fr; }
  .quiz-coverage-table :is(th, td) { padding-inline: .2rem; }
 }
+
+.quiz-settings-actions { display:flex; flex-wrap:wrap; align-items:center; gap:.5rem; }
+.quiz-settings-actions .more { min-height:43px; margin:0; }
+#quiz-restart .quiz-settings-actions { margin-top:.85rem; }
+@media(max-width:600px) { .quiz-settings > .quiz-settings-actions { grid-column:1 / -1; } }

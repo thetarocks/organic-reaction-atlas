@@ -82,7 +82,12 @@
 <section class="panel" role="tabpanel" id="view-route" aria-labelledby="tab-route" hidden>
 <div class="section-head"><div><h2>Conversions</h2><p>Choose a starting compound and a target to find a short route.</p></div></div>
 <div class="route-inner">
-<form class="route-form" id="route-form"><label>Start with<select id="from"></select></label><button type="button" id="swap" class="swap" aria-label="Swap start and target">⇄</button><label>Convert to<select id="to"></select></label><button class="primary" type="submit">Find route</button></form>
+<form class="route-form" id="route-form">
+ <div class="route-field"><label for="from" id="route-from-label">Start with</label><select id="from"></select><button class="route-picker-open" type="button" id="route-from-picker" aria-haspopup="dialog" aria-labelledby="route-from-label route-from-value" hidden><span id="route-from-value"></span><span aria-hidden="true">⌄</span></button></div>
+ <button type="button" id="swap" class="swap" aria-label="Swap start and target">⇄</button>
+ <div class="route-field"><label for="to" id="route-to-label">Convert to</label><select id="to"></select><button class="route-picker-open" type="button" id="route-to-picker" aria-haspopup="dialog" aria-labelledby="route-to-label route-to-value" hidden><span id="route-to-value"></span><span aria-hidden="true">⌄</span></button></div>
+ <button class="primary" type="submit">Find route</button>
+</form>
 <div class="presets" id="presets" aria-label="Worked examples"></div><div class="result" id="route-result" aria-live="polite"></div>
 <p class="route-help">The finder searches up to <span id="route-step-limit"></span> steps and shows the shortest routes first. Among routes of the same length, it favours fewer recorded carbon changes. Check the step notes for substrate requirements.</p>
 </div></section>
@@ -103,7 +108,7 @@
   <form id="quiz-settings" class="quiz-settings">
    <label class="search">Topic<select id="quiz-topic"></select></label>
    <label class="search">Questions<select id="quiz-mode"><option value="all">All questions</option><option value="edge">Edge cases only</option><option value="extension">JEE extensions only</option></select></label>
-   <button type="submit" class="primary" id="quiz-start">Start quiz</button>
+   <div class="quiz-settings-actions"><button type="submit" class="primary" id="quiz-start">Start quiz</button><button type="button" class="more" id="quiz-new-round" hidden>Start new round</button></div>
   </form>
   <p id="quiz-pool" class="quiz-meta" role="status"></p>
   <div id="quiz-round" hidden></div>
@@ -235,6 +240,16 @@
 </dialog>
 <dialog id="reaction-detail" aria-labelledby="dialog-title">
 <div class="dialog-head"><div><div class="eyebrow">Reaction details</div><h2 id="dialog-title"></h2></div><button type="button" class="close" data-close aria-label="Close reaction details">×</button></div><div class="dialog-body" id="dialog-body"></div>
+</dialog>
+<dialog id="route-picker" aria-labelledby="route-picker-title">
+ <div class="dialog-head"><h2 id="route-picker-title">Choose a compound</h2><button type="button" class="close" id="route-picker-close" aria-label="Close compound picker">×</button></div>
+ <div class="route-picker-tools"><label class="search">Search by name or formula<input type="search" id="route-picker-search" placeholder="e.g. acetone, CH₃COCH₃" autocomplete="off" autofocus></label><p id="route-picker-count" class="reference-count" role="status"></p></div>
+ <div id="route-picker-options" class="route-picker-options" role="group" aria-label="Matching compounds"></div>
+</dialog>
+<dialog id="quiz-restart" aria-labelledby="quiz-restart-title" aria-describedby="quiz-restart-description">
+ <div class="dialog-head"><h2 id="quiz-restart-title">Start a new round?</h2></div>
+ <div class="dialog-body"><p id="quiz-restart-description">This replaces your active round. Your attempt history and missed questions stay saved.</p>
+ <form method="dialog" class="quiz-settings-actions"><button class="more" value="cancel" autofocus>Keep current round</button><button class="primary" value="restart">Start new round</button></form></div>
 </dialog>
 <dialog id="mechanism-viewer" aria-labelledby="mechanism-viewer-title">
  <div class="dialog-head"><h2 id="mechanism-viewer-title">Mechanism diagram</h2><button type="button" class="close" id="mechanism-viewer-close" aria-label="Close enlarged diagram" autofocus>×</button></div>

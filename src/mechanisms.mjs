@@ -22,6 +22,7 @@ function card({id, approved, ncert, reference, additionalReferences = [], scope}
     ${scope ? `<p class="mechanism-scope">${chemical(scope)}</p>` : ''}
     <button class="mechanism-enlarge" type="button" data-mechanism-title="${esc(title)}" aria-label="Enlarge diagram for ${chemical(title)}"><span>Enlarge diagram <span aria-hidden="true">↗</span></span>${image('light')}${image('dark')}</button>
     <details class="mechanism-text"><summary>Read the steps as text</summary><p>${chemical(example)}</p><ol>${list(steps)}</ol><p>${chemical(key)}</p>${beyond.length ? `<p><strong>Beyond NCERT</strong></p><ul>${beyond.map(text => `<li>${chemical(text)}</li>`).join('')}</ul>` : ''}</details>
+    ${approved ? `<a class="mechanism-guide-link" href="./mechanisms/#${esc(id)}">Open this card in the guide ↗</a>` : ''}
     ${sources ? `<small>${sources}</small>` : ''}</details>`;
 }
 
@@ -39,7 +40,7 @@ export function mechanismLibraryMarkup({publishedOnly = false} = {}) {
 }
 
 
-export function initializeMechanismLibrary(ui) {
+export function initializeMechanismLibrary(ui, onToggle) {
   const list = ui['mechanism-list'];
   if (!list.children.length || preview) list.innerHTML = mechanismLibraryMarkup();
   const search = ui['mechanism-search'];
@@ -80,11 +81,27 @@ export function initializeMechanismLibrary(ui) {
       : `${shown} of ${entries.length} mechanisms`;
     empty.hidden = shown > 0;
   }
+  list.addEventListener('click', event => {
+    const summary = event.target.closest('.mechanism-card > summary');
+    if (summary) onToggle(summary.parentElement.dataset.mechanism, !summary.parentElement.open);
+  });
   search.addEventListener('input', filter);
   chapter.addEventListener('change', filter);
   ui['mechanism-filters'].hidden = false;
   count.hidden = false;
   filter();
+  return id => {
+    const target = entries.find(({mechanism}) => mechanism.id === id)?.element;
+    if (!target) return false;
+    if (target.hidden) {
+      search.value = '';
+      chapter.value = '';
+      filter();
+    }
+    target.open = true;
+    target.scrollIntoView({block: 'start'});
+    return true;
+  };
 }
 
 export function initializeMechanismViewer(ui) {
