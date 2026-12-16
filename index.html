@@ -89,7 +89,7 @@
  <button class="primary" type="submit">Find route</button>
 </form>
 <div class="presets" id="presets" aria-label="Worked examples"></div><div class="result" id="route-result" aria-live="polite"></div>
-<p class="route-help">The finder searches up to <span id="route-step-limit"></span> steps and shows the shortest routes first. Among routes of the same length, it favours fewer recorded carbon changes. Check the step notes for substrate requirements.</p>
+<p class="route-help">The finder searches up to <span id="route-step-limit"></span> steps and shows the shortest routes first. It labels additional reactants and flags textbook steps that can give mixtures. When available, compare routes that are at most one step longer.</p>
 </div></section>
 <section class="panel" role="tabpanel" id="view-quiz" aria-labelledby="tab-quiz" data-exam="jee" hidden>
 <div class="section-head"><div><h2>Conversions quiz</h2><p id="quiz-intro"></p></div></div>
@@ -107,7 +107,7 @@
  <section id="quiz-practice" aria-label="Practice rounds">
   <form id="quiz-settings" class="quiz-settings">
    <label class="search">Topic<select id="quiz-topic"></select></label>
-   <label class="search">Questions<select id="quiz-mode"><option value="all">All questions</option><option value="edge">Edge cases only</option><option value="extension">JEE extensions only</option></select></label>
+   <label class="search">Questions<select id="quiz-mode"><option value="all">All questions</option><option value="edge">Edge cases only</option><option value="multi">Multi-step conversions</option><option value="extension">JEE extensions only</option></select></label>
    <div class="quiz-settings-actions"><button type="submit" class="primary" id="quiz-start">Start quiz</button><button type="button" class="more" id="quiz-new-round" hidden>Start new round</button></div>
   </form>
   <p id="quiz-pool" class="quiz-meta" role="status"></p>
@@ -182,7 +182,7 @@
 <section class="panel" role="tabpanel" id="view-review" aria-labelledby="tab-review" hidden>
 <div class="section-head"><div><h2>Review</h2><p id="account-storage">Your bookmarks and revision notes are saved in this browser.</p></div><button id="account-review" class="more account-trigger" type="button" hidden>Manage sync</button></div>
 <div class="study-panel">
-<div class="review-tools"><div class="study-segment" id="review-filters" role="group" aria-label="Show reactions"><button type="button" data-review-filter="saved" aria-pressed="true">Saved</button><button type="button" data-review-filter="notes" aria-pressed="false">With notes</button></div><p class="reference-count" id="review-count"></p></div>
+<div class="review-tools"><div class="study-segment" id="review-filters" role="group" aria-label="Show reactions"><button type="button" data-review-filter="saved" aria-pressed="true">Bookmarks (0)</button><button type="button" data-review-filter="notes" aria-pressed="false">With notes (0)</button></div></div>
 <p id="review-status" role="status"></p>
 <div class="review-list" id="review-list"><p class="empty">Loading your review list…</p></div>
 </div></section>

@@ -10,6 +10,7 @@ export function initializeQuiz({ui, byId, atlasToolbar, structureImage, syncView
   const startButton = ui['quiz-start'];
   const newRoundButton = ui['quiz-new-round'];
   const restartDialog = ui['quiz-restart'];
+  let pendingReplacement;
   const guideSearch = ui['quiz-guide-search'];
   const guideTopic = ui['quiz-guide-topic'];
   const quizTitle = id => quizData.topics[id];
@@ -240,6 +241,7 @@ export function initializeQuiz({ui, byId, atlasToolbar, structureImage, syncView
     return quizData.questions.filter(question => {
       if (question.exam !== exam || (topic.value && topic.value !== question.topic)) return false;
       if (mode.value === 'extension') return question.extension;
+      if (mode.value === 'multi') return question.multiStep;
       return mode.value === 'all' || question.edgeCase;
     });
   }
@@ -311,7 +313,7 @@ export function initializeQuiz({ui, byId, atlasToolbar, structureImage, syncView
       response = '<label class="quiz-number">Your answer <input type="number" required step="1" min="0" inputmode="numeric" name="answer"></label>';
     }
     round.innerHTML = `<article class="quiz-card">
-      <div class="quiz-progress quiz-meta"><span>${review ? 'Retry · ' : ''}Question ${position + 1} of ${questions.length}</span><span>${esc(quizTitle(question.topic))}${question.extension ? ' · JEE extension' : question.edgeCase ? ' · Edge case' : ''}</span></div>
+      <div class="quiz-progress quiz-meta"><span>${review ? 'Retry · ' : ''}Question ${position + 1} of ${questions.length}</span><span>${esc(quizTitle(question.topic))}${question.multiStep ? ' · Multi-step' : question.extension ? ' · JEE extension' : question.edgeCase ? ' · Edge case' : ''}</span></div>
       <h3 class="quiz-prompt" id="quiz-question" tabindex="-1">${chemical(question.prompt)}</h3>
       <p class="quiz-meta quiz-source-line">${esc(source.kind || 'Related PYQ')} · ${esc(source.label)}</p>
       ${scheme(question)}
@@ -386,9 +388,18 @@ export function initializeQuiz({ui, byId, atlasToolbar, structureImage, syncView
     if (moveFocus) feedback.querySelector('h4').focus();
   }
 
-  function reviewQuestions(selected) {
-    showMode('practice', true);
-    start(selected, true);
+  function requestRound(selected, isReview = false) {
+    if (!selected.length) return;
+    const begin = () => {
+      showMode('practice', true);
+      start(selected, isReview);
+    };
+    if (!hasActiveRound()) {
+      begin();
+      return;
+    }
+    pendingReplacement = begin;
+    restartDialog.showModal();
   }
 
   function renderResults(moveFocus = true) {
@@ -499,7 +510,7 @@ export function initializeQuiz({ui, byId, atlasToolbar, structureImage, syncView
     guideTopic.innerHTML = topic.innerHTML;
     guideTopic.value = guideSelection;
     if (guideTopic.selectedIndex < 0) guideTopic.value = '';
-    mode.querySelector('[value="extension"]').hidden = exam !== 'jee';
+    for (const value of ['extension', 'multi']) mode.querySelector('[value="' + value + '"]').hidden = exam !== 'jee';
     restoreRound(saved);
     showMode(view);
     renderHistory();
@@ -530,19 +541,21 @@ export function initializeQuiz({ui, byId, atlasToolbar, structureImage, syncView
     if (hasActiveRound()) focusQuestion();
     else start(shuffle(available()).slice(0, 10));
   });
-  newRoundButton.addEventListener('click', () => {
-    restartDialog.returnValue = '';
-    restartDialog.showModal();
-  });
-  restartDialog.addEventListener('close', () => {
-    if (restartDialog.returnValue === 'restart') start(shuffle(available()).slice(0, 10));
+  newRoundButton.addEventListener('click', () => requestRound(shuffle(available()).slice(0, 10)));
+  restartDialog.addEventListener('cancel', () => { pendingReplacement = undefined; });
+  restartDialog.querySelector('form').addEventListener('submit', event => {
+    event.preventDefault();
+    const begin = pendingReplacement;
+    pendingReplacement = undefined;
+    restartDialog.close();
+    if (event.submitter?.value === 'restart') begin?.();
   });
   for (const select of [topic, mode]) select.addEventListener('change', () => {
     updatePool();
     if (questions.length) saveRound();
   });
-  ui['quiz-retry-saved'].addEventListener('click', () => reviewQuestions(
-    examAttempts().filter(([, entry]) => !entry.correct).slice(0, 10).map(([id]) => questionById.get(id))
+  ui['quiz-retry-saved'].addEventListener('click', () => requestRound(
+    examAttempts().filter(([, entry]) => !entry.correct).slice(0, 10).map(([id]) => questionById.get(id)), true
   ));
   ui['quiz-sync-retry'].addEventListener('click', () => void syncNow().catch(() => {}));
   function filterGuide() {
@@ -560,12 +573,9 @@ export function initializeQuiz({ui, byId, atlasToolbar, structureImage, syncView
     const toggle = event.target.closest('[data-quiz-mode]');
     if (toggle) showMode(toggle.dataset.quizMode, true);
     const retry = event.target.closest('[data-quiz-retry]');
-    if (retry) reviewQuestions([questionById.get(retry.dataset.quizRetry)]);
+    if (retry) requestRound([questionById.get(retry.dataset.quizRetry)], true);
     const example = event.target.closest('[data-quiz-question]');
-    if (example) {
-      showMode('practice', true);
-      start([questionById.get(example.dataset.quizQuestion)]);
-    }
+    if (example) requestRound([questionById.get(example.dataset.quizQuestion)]);
   });
   function refreshAttempts() {
     for (const id of questionById.keys()) {

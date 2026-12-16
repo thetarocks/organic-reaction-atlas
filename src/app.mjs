@@ -5,7 +5,7 @@ import {skeletalArt} from '../data/skeletal-art.mjs';
 import {initializeMechanismLibrary, initializeMechanismViewer, mechanismMarkup} from './mechanisms.mjs';
 import {chemical, esc, formatStructure, matches, norm} from './format.mjs';
 import {nodeWidth, nodeHeight, lanes, branchPorts, commonLabels, pairKey, mainPath, spinePairs, coreIds, graphNodes} from './map-layout.mjs';
-import {findRoutes, routeStepLimit} from './conversions.mjs';
+import {findComparableRoutes, indexConversionReactions, routeStepLimit} from './conversions.mjs';
 import {initializeQuiz} from './quiz.mjs';
 import {initializeReview} from './review.mjs';
 import {initializeTour} from './tour.mjs';
@@ -28,14 +28,16 @@ const presets = [
   ['benzene','aniline','Benzene → Aniline'],
   ['aniline','benzo','Aniline → Benzoic acid'],
   ['ethanamine','propanoic','Ethanamine → Propanoic acid'],
-  ['benzaldehyde','acetophenone','Benzaldehyde → Acetophenone']
+  ['benzaldehyde','acetophenone','Benzaldehyde → Acetophenone'],
+  ['acetic','acetophenone','Ethanoic acid → Acetophenone']
 ];
 const ui = Object.fromEntries([...document.querySelectorAll('[id]')].map(el=>[el.id,el]));
 const detail = ui['reaction-detail'];
 const adjacency = new Map(compounds.map(group=>[group.id,[]]));
 for(const reaction of reactions) adjacency.get(reaction.from).push(reaction);
+const conversionAdjacency=indexConversionReactions(reactions);
 const hasOnward=id=>(adjacency.get(id)?.length||0)>0;
-const canStartRoute=id=>adjacency.get(id)?.some(reaction=>!reaction.exclude);
+const canStartRoute=id=>conversionAdjacency.get(id)?.some(reaction=>!reaction.exclude);
 const preferMainPath = reaction => spinePairs.has(pairKey(reaction.from,reaction.to));
 const productIds=new Set(reactions.map(reaction=>reaction.to));
 const state = {family:'all', page:0, chapterLimits:new Map()};
@@ -598,7 +600,8 @@ function flowNode(group, clickable=true, form){
 function flowEdge(r){
  const delta=r.carbonChange;
  const carbon=delta==='var'?'Adds carbon':delta?`${delta>0?'+':'−'}${Math.abs(delta)} ${Math.abs(delta)===1?'carbon':'carbons'}`:'';
- return `<button type="button" data-reaction="${r.id}" class="flow-edge" aria-label="${esc([r.name,r.reagent,carbon].filter(Boolean).join(', '))}"><span class="reag">${reagentLines(r.reagent)}${carbon?`<span class="route-carbon">${carbon}</span>`:''}</span></button>`;
+ const partner=r.with?'+ '+byId[r.with].name:'';
+ return `<button type="button" data-reaction="${r.id}" class="flow-edge" aria-label="${esc([r.name,partner,r.partnerConditions||r.reagent,carbon].filter(Boolean).join(', '))}"><span class="reag">${partner?`<strong class="route-partner">${esc(partner)}</strong>`:''}${reagentLines(r.partnerConditions||r.reagent)}${carbon?`<span class="route-carbon">${carbon}</span>`:''}</span></button>`;
 }
 function setPathOverview(active){
  const panel=ui['path-overview'];
@@ -646,6 +649,14 @@ function syncViewURL(view,{replace=false}={}){
   }
   if(params.size) hash+='?'+params.toString();
  }
+ if(view==='compounds'){
+  const params=new URLSearchParams();
+  if(study.compound&&study.mode!=='reagent') params.set('compound',study.compound);
+  if(study.mode!=='starting') params.set('mode',study.mode);
+  const reagent=ui['study-reagent'].value.trim();
+  if(reagent) params.set('reagent',reagent);
+  if(params.size) hash+='?'+params.toString();
+ }
  if(view==='mechanisms'&&activeMechanism) hash+='?'+new URLSearchParams({card:activeMechanism});
  if(view==='route'){
   const query=new URLSearchParams({from:ui.from.value,to:ui.to.value});
@@ -679,6 +690,15 @@ function restoreSharedView(){
    exam:params.get('exam'),view:params.get('view'),query:params.get('q'),topic:params.get('topic')
   }}));
  }
+ if(view==='compounds'){
+  const params=new URLSearchParams(search);
+  const compound=params.get('compound'), mode=params.get('mode');
+  study.compound=Object.hasOwn(byId,compound)?compound:'cn';
+  ui['study-search'].value='';
+  ui['study-reagent'].value=params.get('reagent')??'';
+  ui['study-filters'].open=Boolean(ui['study-reagent'].value);
+  setStudyMode(['making','reagent'].includes(mode)?mode:'starting');
+ }
  if(!view||ui['tab-'+view]) switchView(view||'map',false,false);
  if(view==='mechanisms'){
   const card=new URLSearchParams(search).get('card');
@@ -705,7 +725,16 @@ function initializeRoutePicker(){
   ui['route-picker-count'].textContent=candidates.length
    ? `${candidates.length} ${candidates.length===1?'compound':'compounds'}`
    : 'No compounds match. Try a different name or formula.';
-  options.innerHTML=candidates.map(group=>`<button type="button" data-pick-compound="${esc(group.id)}" aria-current="${group.id===field.value}"><strong>${esc(group.name)}</strong><small>${formatStructure(group.formula||group.structure)}${group.alias?' · '+esc(group.alias):''}</small></button>`).join('');
+  const groups=new Map();
+  for(const compound of candidates){
+   const label=compound.name.includes('Cannizzaro products')?'Product sets':
+    /R|Ar|[XYZ](?![a-z])|[CH]n|\bn\b/.test(compound.formula)?'Compound classes':'Specific compounds';
+   if(!groups.has(label)) groups.set(label,[]);
+   groups.get(label).push(compound);
+  }
+  options.innerHTML=[...groups].map(([label,items])=>`<div class="route-picker-group" role="group" aria-label="${label}"><p>${label}</p>${
+   items.map(group=>`<button type="button" data-pick-compound="${esc(group.id)}" aria-current="${group.id===field.value}"><strong>${esc(group.name)}</strong><small>${formatStructure(group.formula||group.structure)}${group.alias?' · '+esc(group.alias):''}</small></button>`).join('')
+  }</div>`).join('');
   options.scrollTop=0;
  }
  for(const [key,title] of [['from','Starting compound'],['to','Target compound']]){
@@ -756,17 +785,22 @@ function renderRoutes(){
   return;
  }
  const example=routeExamples[from+'/'+to]?.map(id=>reactions[id]);
- const results=workedRoute?[workedRoute.steps]:example?[example]:findRoutes(from,to,{adjacency,prefer:preferMainPath});
+ const results=workedRoute?[workedRoute.steps]:findComparableRoutes(from,to,{adjacency:conversionAdjacency,prefer:preferMainPath},example);
  if(!results.length){
   const related=studyClassReactions(from,'from').filter(r=>r.to===to);
   ui['route-result'].innerHTML=related.length?`<div class="route-card"><h3>Applicable class reactions for ${esc(byId[from].name)}</h3><p class="route-help">These entries use general structures for the compound class.</p><div class="reagent-list">${related.map(reactionRecord).join('')}</div></div>`:
    `<div class="route-card diagram-empty"><span>No compatible route found within ${routeStepLimit} steps.</span><button class="more" type="button" data-group="${from}">Explore ${esc(byId[from].name)}</button><button class="more" type="button" data-group="${to}">Explore ${esc(byId[to].name)}</button></div>`;
   return;
  }
- ui['route-result'].innerHTML=results.map((route,i)=>{
-  const heading=workedRoute?esc(workedRoute.ref)+' · ':example?'Worked example · ':results.length>1?`Route ${i+1} · `:'';
-  return `<div class="route-card"><h3>${heading}${route.length} ${route.length===1?'step':'steps'}</h3><div class="flow">${flowNode(byId[route[0].from],true,route[0].requires)}${route.map(r=>flowEdge(r)+flowNode(byId[r.to],true,r.produces)).join('')}</div><ol class="route-notes">${route.map(r=>`<li><b>${esc(r.name)}.</b> ${chemical(r.note)}</li>`).join('')}</ol>${workedRoute?`<button class="more" type="button" data-clear-worked>Show all routes for this pair</button>`:''}</div>`;
- }).join('');
+ const route=results[0];
+ const heading=workedRoute?esc(workedRoute.ref)+' · ':example?'Worked example · ':'';
+ const partner=step=>step.with?`<span class="route-partner">With ${esc(byId[step.with].name)}</span>`:'';
+ const caution=step=>step.routeCaution?`<p class="route-caution">${chemical(step.routeCaution)}</p>`:'';
+ const stepCount=count=>`${count} ${count===1?'step':'steps'}`;
+ const comparison=results.length<2?'':`<details class="route-options"><summary>Compare ${results.length} routes</summary><div class="route-comparison">${results.map((path,index)=>
+  `<section><h4>${index===0?'Shown above':`Alternative ${index}`} · ${stepCount(path.length)}</h4><ol>${path.map(step=>`<li><strong>${esc(byId[step.to].name)}</strong>${partner(step)}<span>${chemical(step.partnerConditions||step.reagent)}</span>${caution(step)}</li>`).join('')}</ol></section>`
+ ).join('')}</div></details>`;
+ ui['route-result'].innerHTML=`<div class="route-card"><h3>${heading}${stepCount(route.length)}</h3><div class="flow">${flowNode(byId[route[0].from],true,route[0].requires)}${route.map(r=>flowEdge(r)+flowNode(byId[r.to],true,r.produces)).join('')}</div><ol class="route-notes">${route.map(r=>`<li><b>${esc(r.name)}.</b> ${chemical(r.note)}${partner(r)}${caution(r)}</li>`).join('')}</ol>${workedRoute?`<button class="more" type="button" data-clear-worked>Show all routes for this pair</button>`:''}</div>${comparison}`;
 }
 function usePreset(a,b,exercise){
  workedRoute=exercise;
@@ -827,7 +861,7 @@ function ruleTerms(rule){
  return rule.title+' '+rule.text;
 }
 function reactionTerms(r){
- return [r.name,namedTags.get(r.id),r.reagent,r.note,terms(byId[r.from]),terms(byId[r.to]),
+ return [r.name,namedTags.get(r.id),reagentTerms(r),r.note,terms(byId[r.from]),terms(byId[r.to]),
   ...quickRules.filter(rule=>applicableRule(rule,r)).map(ruleTerms)].join(' ');
 }
 const {atlasAccountBridge, connectRevisionEditors, flushRevisionDrafts, releaseRevisionPictures, renderReview, revisionMarkup} =
@@ -950,7 +984,7 @@ function openStudy(mode,id){
  switchView('compounds',true);
  ui['tab-compounds'].focus({preventScroll:true});
 }
-function reagentMatches(query,r){
+function reagentTerms(r){
  const aliases=(/LiAlH4/.test(r.reagent)?' lithium aluminium aluminum hydride LAH':'')
   +(/NaBH4/.test(r.reagent)?' sodium borohydride':'')
   +(/DIBAL/i.test(r.reagent)?' diisobutylaluminium hydride':'')
@@ -958,7 +992,7 @@ function reagentMatches(query,r){
   +(/Zn\(Hg\)/.test(r.reagent)?' zinc amalgam':'')
   +(/\bKCN\b/.test(r.reagent)?' potassium cyanide':'')
   +(/KMnO4/.test(r.reagent)?' potassium permanganate':'');
- return matches(query,r.reagent+' '+aliases);
+ return r.reagent+' '+aliases;
 }
 function studyMolecule(group,formula,direction){
  return `<div class="study-molecule"><button type="button" class="study-compound" data-study="${direction}" data-compound="${group.id}">${esc(group.name)} ↗</button>${structureImage(group,formula,true,true)}<span class="formula">${formatStructure(formula)}</span></div>`;
@@ -986,8 +1020,8 @@ function renderStudy(){
   return;
  }
  const exact=id?reactions.filter(r=>r[scope]===id):reactions;
- const rows=exact.filter(r=>reagentMatches(reagent,r)).sort((a,b)=>reactionOrder(a)-reactionOrder(b));
- const templates=studyClassReactions(id,scope).filter(r=>reagentMatches(reagent,r)
+ const rows=exact.filter(r=>matches(reagent,reagentTerms(r))).sort((a,b)=>reactionOrder(a)-reactionOrder(b));
+ const templates=studyClassReactions(id,scope).filter(r=>matches(reagent,reagentTerms(r))
   &&!exact.some(s=>s.name===r.name&&s.reagent===r.reagent));
  const group=byId[id];
  const title=group?esc(group.name):'Uses of '+esc(reagent);
@@ -1010,12 +1044,17 @@ function initializeStudy(){
  ui['study-search'].addEventListener('input',()=>{
   studyCompoundOptions();
   renderStudy();
+  syncViewURL('compounds',{replace:true});
  });
  ui['study-compound'].addEventListener('change',()=>{
   study.compound=ui['study-compound'].value;
   renderStudy();
+  syncViewURL('compounds');
  });
- ui['study-reagent'].addEventListener('input',renderStudy);
+ ui['study-reagent'].addEventListener('input',()=>{
+  renderStudy();
+  syncViewURL('compounds',{replace:true});
+ });
  setStudyMode('starting');
  ui['coverage-chapter'].innerHTML=ui.chapter.innerHTML;
  for(const control of [ui['coverage-chapter'],ui['coverage-search']]){
@@ -1324,6 +1363,7 @@ document.addEventListener('click',event=>{
  if(d.study) openStudy(d.study,d.compound);
  if(d.studyMode){
   setStudyMode(d.studyMode);
+  syncViewURL('compounds');
   if(d.studyMode==='reagent') ui['study-reagent'].focus();
  }
  if(d.compare==='carbonyl') showReductionComparison(button);

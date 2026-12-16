@@ -574,9 +574,10 @@ export const compounds = [
   },
   {
     "id": "benzylbenzoate",
-    "name": "Cannizzaro product pair",
+    "name": "Benzaldehyde Cannizzaro products",
     "formula": "PhCOONa + PhCH2OH",
     "family": "c",
+    "alias": "Cannizzaro product pair",
     "structure": "Ph–C(=O)–O⁻ Na⁺ + Ph–CH2–OH"
   },
   {
@@ -886,9 +887,10 @@ export const compounds = [
   },
   {
     "id": "cannmeth",
-    "name": "Cannizzaro product pair",
+    "name": "Methanal Cannizzaro products",
     "formula": "HCOONa + CH3OH",
     "family": "c",
+    "alias": "Cannizzaro product pair",
     "structure": "H–C(=O)–O⁻ Na⁺ + CH3–OH"
   },
   {
@@ -1756,5 +1758,37 @@ export const compounds = [
     "family": "h",
     "alias": "vinyl bromide",
     "structure": "CH2=CH–Br"
+  },
+  {
+    "id": "acetylchloride",
+    "name": "Ethanoyl chloride",
+    "formula": "CH3COCl",
+    "family": "c",
+    "alias": "acetyl chloride",
+    "structure": "CH3–C(=O)–Cl"
+  },
+  {
+    "id": "methylmagnesiumbromide",
+    "name": "Methylmagnesium bromide",
+    "formula": "CH3MgBr",
+    "family": "h",
+    "alias": "methyl Grignard reagent",
+    "structure": "CH3–Mg–Br"
+  },
+  {
+    "id": "ethylacetate",
+    "name": "Ethyl ethanoate",
+    "formula": "CH3COOCH2CH3",
+    "family": "c",
+    "alias": "ethyl acetate",
+    "structure": "CH3–C(=O)–O–CH2–CH3"
+  },
+  {
+    "id": "aceticanhydride",
+    "name": "Ethanoic anhydride",
+    "formula": "(CH3CO)2O",
+    "family": "c",
+    "alias": "acetic anhydride",
+    "structure": "CH3–C(=O)–O–C(=O)–CH3"
   }
 ];

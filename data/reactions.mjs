@@ -1152,7 +1152,9 @@ export const reactions = [
     "reagent": "CH3COCl or (CH3CO)2O, anhydrous AlCl3",
     "note": "Acetylation gives acetophenone.",
     "exclude": false,
-    "carbonChange": 2
+    "carbonChange": 2,
+    "with": "acetylchloride",
+    "partnerConditions": "Anhydrous AlCl3, then aqueous workup"
   },
   {
     "id": 97,
@@ -2600,7 +2602,8 @@ export const reactions = [
     "name": "Aliphatic deamination",
     "reagent": "NaNO2 + dilute HCl",
     "note": "Ethanamine gives ethanol as shown in NCERT. The unstable aliphatic diazonium intermediate releases N2.",
-    "exclude": false
+    "exclude": false,
+    "routeCaution": "NCERT shows ethanol. Aliphatic diazonium intermediates are unstable and can give mixtures, so treat this as a textbook conversion rather than a selective preparation."
   },
   {
     "id": 228,
@@ -2653,7 +2656,9 @@ export const reactions = [
     "reagent": "1. CH3MgBr, dry ether  2. H3O⁺",
     "note": "Methyl adds to the aldehyde carbon. The acidic workup gives 1-phenylethanol, a secondary alcohol.",
     "exclude": false,
-    "carbonChange": 1
+    "carbonChange": 1,
+    "with": "methylmagnesiumbromide",
+    "partnerConditions": "1. Dry ether  2. H3O⁺"
   },
   {
     "id": 233,
@@ -3566,7 +3571,9 @@ export const reactions = [
     "reagent": "Methanol, catalytic conc. H2SO4, heat",
     "note": "The reversible esterification is favoured by removing water or using excess alcohol.",
     "exclude": false,
-    "carbonChange": 1
+    "carbonChange": 1,
+    "with": "methanol",
+    "partnerConditions": "Catalytic conc. H2SO4, heat"
   },
   {
     "id": 315,
@@ -3608,7 +3615,8 @@ export const reactions = [
     "name": "Aliphatic deamination at a benzylic carbon",
     "reagent": "NaNO2 + dilute HCl",
     "note": "Even though it contains a benzene ring, the amine nitrogen is attached to CH2, so this behaves as an aliphatic amine.",
-    "exclude": false
+    "exclude": false,
+    "routeCaution": "Aliphatic deamination can give mixtures, so this is a textbook transformation rather than a selective preparation."
   },
   {
     "id": 319,
@@ -3885,7 +3893,9 @@ export const reactions = [
     "reagent": "1. CH3MgBr / dry ether  2. H3O⁺",
     "note": "The methyl addition is followed by imine hydrolysis to propanone.",
     "exclude": false,
-    "carbonChange": 1
+    "carbonChange": 1,
+    "with": "methylmagnesiumbromide",
+    "partnerConditions": "1. Dry ether  2. H3O⁺"
   },
   {
     "id": 344,
@@ -4767,5 +4777,64 @@ export const reactions = [
     "note": "The stronger base removes HBr from the vinylic bromide. Water restores neutral ethyne if ethynide forms.",
     "exclude": false,
     "page": 24
+  },
+  {
+    "id": 418,
+    "chapter": 8,
+    "from": "acetic",
+    "to": "acetylchloride",
+    "name": "Formation of ethanoyl chloride",
+    "reagent": "SOCl2",
+    "note": "Thionyl chloride replaces the carboxyl OH with Cl. The ethanoyl group is retained.",
+    "exclude": false
+  },
+  {
+    "id": 419,
+    "chapter": 6,
+    "from": "methylbromide",
+    "to": "methylmagnesiumbromide",
+    "name": "Formation of methylmagnesium bromide",
+    "reagent": "Mg, dry ether",
+    "note": "The dry solvent prevents protonation of the Grignard reagent.",
+    "exclude": false
+  },
+  {
+    "id": 420,
+    "chapter": 8,
+    "from": "acetic",
+    "to": "ethylacetate",
+    "name": "Fischer esterification · ethyl ethanoate",
+    "reagent": "Ethanol, catalytic conc. H2SO4, heat",
+    "note": "Ethanoic acid and ethanol give ethyl ethanoate and water. Excess alcohol or removal of water favours the ester.",
+    "exclude": false,
+    "carbonChange": 2,
+    "with": "etoh",
+    "partnerConditions": "Conc. H2SO4, heat"
+  },
+  {
+    "id": 421,
+    "chapter": 8,
+    "from": "acetic",
+    "to": "aceticanhydride",
+    "name": "Formation of ethanoic anhydride",
+    "reagent": "P2O5, heat",
+    "note": "Textbook dehydration combines two molecules of ethanoic acid to give the anhydride. Its two acetyl groups are equivalent.",
+    "exclude": false,
+    "carbonChange": 2,
+    "page": 25
+  },
+  {
+    "id": 422,
+    "chapter": 8,
+    "from": "aceticanhydride",
+    "to": "acetophenone",
+    "name": "Friedel–Crafts acylation with ethanoic anhydride",
+    "reagent": "Benzene, anhydrous AlCl3; then aqueous workup",
+    "note": "One acetyl group is transferred to benzene. The other half of the anhydride does not enter acetophenone.",
+    "exclude": false,
+    "with": "benzene",
+    "partnerConditions": "Anhydrous AlCl3, then aqueous workup",
+    "carbonChange": "var",
+    "page": 9
   }
 ];
