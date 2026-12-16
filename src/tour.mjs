@@ -56,7 +56,8 @@ export function initializeTour({switchView, measureToolbar, syncViewURL}) {
     guide.hidden = true;
     highlighted.removeAttribute('data-tour-current');
     syncViewURL(steps[step][0]);
-    highlighted.focus({preventScroll: true});
+    const target = highlighted.getClientRects().length ? highlighted : document.querySelector('#mobile-study-toggle');
+    target.focus({preventScroll: true});
   }
 
   document.addEventListener('atlas-view-change', event => {

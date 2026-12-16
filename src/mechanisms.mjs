@@ -1,7 +1,9 @@
 import {mechanisms} from '../data/mechanisms.mjs';
 import {mechanismText} from '../data/mechanisms/text.mjs';
-import {chapterUrl} from '../data/curriculum.mjs';
-import {chemical, esc} from './format.mjs';
+import {compounds} from '../data/compounds.mjs';
+import {reactions} from '../data/reactions.mjs';
+import {chapterUrl, reactionIsInChapter} from '../data/curriculum.mjs';
+import {chemical, esc, matches} from './format.mjs';
 
 const preview = ['localhost', '127.0.0.1', '[::1]'].includes(globalThis.location?.hostname) &&
   new URLSearchParams(globalThis.location.search).get('mechanisms') === 'preview';
@@ -18,7 +20,7 @@ function card({id, approved, ncert, reference, additionalReferences = [], scope}
   const sources = citations.map(([label, url]) => `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)}</a>`).join(' · ');
   return `<details class="mechanism-card" data-mechanism="${esc(id)}"><summary>${label ? label + ' · ' : ''}${chemical(title)}${approved ? '' : ' <span class="mechanism-draft">Awaiting review</span>'}</summary>
     ${scope ? `<p class="mechanism-scope">${chemical(scope)}</p>` : ''}
-    ${image('light')}${image('dark')}
+    <button class="mechanism-enlarge" type="button" data-mechanism-title="${esc(title)}" aria-label="Enlarge diagram for ${chemical(title)}"><span>Enlarge diagram <span aria-hidden="true">↗</span></span>${image('light')}${image('dark')}</button>
     <details class="mechanism-text"><summary>Read the steps as text</summary><p>${chemical(example)}</p><ol>${list(steps)}</ol><p>${chemical(key)}</p>${beyond.length ? `<p><strong>Beyond NCERT</strong></p><ul>${beyond.map(text => `<li>${chemical(text)}</li>`).join('')}</ul>` : ''}</details>
     ${sources ? `<small>${sources}</small>` : ''}</details>`;
 }
@@ -34,4 +36,80 @@ export function mechanismMarkup(reaction) {
 export function mechanismLibraryMarkup({publishedOnly = false} = {}) {
   return mechanisms.filter(item => item.approved || (!publishedOnly && preview)).map(item => card(item)).join('') ||
     '<p class="empty">No mechanisms are available yet.</p>';
+}
+
+
+export function initializeMechanismLibrary(ui) {
+  const list = ui['mechanism-list'];
+  if (!list.children.length || preview) list.innerHTML = mechanismLibraryMarkup();
+  const search = ui['mechanism-search'];
+  const chapter = ui['mechanism-chapter'];
+  const count = ui['mechanism-count'];
+  const compoundById = new Map(compounds.map(item => [item.id, item]));
+  const reactionById = new Map(reactions.map(item => [item.id, item]));
+  const cardById = new Map(mechanisms.map(item => [item.id, item]));
+  const entries = [...list.querySelectorAll('[data-mechanism]')].map(element => {
+    const id = element.dataset.mechanism;
+    const mechanism = cardById.get(id);
+    const {title, example} = mechanismText[id];
+    const linked = [...mechanism.reactions, ...(mechanism.relatedReactions ?? [])].map(id => reactionById.get(id));
+    const terms = linked.flatMap(reaction => [
+      reaction.name, reaction.reagent,
+      ...[reaction.from, reaction.to].flatMap(id => {
+        const {name, alias, formula} = compoundById.get(id);
+        return [name, alias, formula];
+      }),
+    ]);
+    return {element, mechanism, linked, terms: [title, example, mechanism.scope, ...terms].join(' ')};
+  });
+  const empty = document.createElement('p');
+  empty.className = 'empty';
+  empty.textContent = 'No mechanisms match. Try another search or chapter.';
+  list.append(empty);
+  chapter.innerHTML = ui.chapter.innerHTML;
+  function filter() {
+    const selected = Number(chapter.value);
+    let shown = 0;
+    for (const {element, mechanism, linked, terms} of entries) {
+      element.hidden = !matches(search.value, terms) ||
+        Boolean(selected && mechanism.ncert?.chapter !== selected && !linked.some(reaction => reactionIsInChapter(reaction, selected)));
+      if (!element.hidden) shown++;
+    }
+    count.textContent = shown === entries.length
+      ? `${shown} ${shown === 1 ? 'mechanism' : 'mechanisms'}`
+      : `${shown} of ${entries.length} mechanisms`;
+    empty.hidden = shown > 0;
+  }
+  search.addEventListener('input', filter);
+  chapter.addEventListener('change', filter);
+  ui['mechanism-filters'].hidden = false;
+  count.hidden = false;
+  filter();
+}
+
+export function initializeMechanismViewer(ui) {
+  const viewer = ui['mechanism-viewer'];
+  const image = ui['mechanism-viewer-image'];
+  const scroll = ui['mechanism-viewer-scroll'];
+  const fit = ui['mechanism-viewer-fit'];
+  document.addEventListener('click', event => {
+    const trigger = event.target.closest('.mechanism-enlarge');
+    if (!trigger) return;
+    const theme = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
+    const picture = trigger.querySelector('.mechanism-' + theme);
+    ui['mechanism-viewer-title'].textContent = trigger.dataset.mechanismTitle;
+    image.alt = picture.alt;
+    image.src = picture.currentSrc || picture.src;
+    fit.setAttribute('aria-pressed', 'false');
+    scroll.classList.remove('is-fitted');
+    trigger.focus({preventScroll: true});
+    viewer.showModal();
+    scroll.scrollTo(0, 0);
+  });
+  fit.addEventListener('click', () => {
+    const fitted = scroll.classList.toggle('is-fitted');
+    fit.setAttribute('aria-pressed', String(fitted));
+  });
+  ui['mechanism-viewer-close'].addEventListener('click', () => viewer.close());
+  viewer.addEventListener('click', event => { if (event.target === viewer) viewer.close(); });
 }
