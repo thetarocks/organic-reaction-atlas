@@ -936,6 +936,646 @@ export const mechanismText = {
    "Methyl activates the ring. Further alkylation can therefore give more highly substituted products."
   ]
  },
+ "wolff-kishner": {
+  "title": "Wolff–Kishner reduction",
+  "example": "Propanone hydrazone + KOH, ethylene glycol, heat",
+  "height": 2956,
+  "steps": [
+   [
+    "Base removes an N–H proton",
+    "The hydrazone is made first from propanone and hydrazine. Hydroxide takes one H from the terminal nitrogen."
+   ],
+   [
+    "The anion picks up H on carbon",
+    "The electrons move through the N=N system, and the carbon takes a proton from water. The two moves are drawn together."
+   ],
+   [
+    "Base takes the second N–H",
+    "This gives an anion on the end nitrogen."
+   ],
+   [
+    "Nitrogen gas leaves",
+    "N2 forms and the C–N pair stays on carbon. Loss of this very stable molecule drives the reaction."
+   ],
+   [
+    "The carbanion is protonated",
+    "The carbon anion takes a proton from the solvent. It is very short lived."
+   ],
+   [
+    "Overall change",
+    "C=O becomes CH2. NH2NH2 supplies the two hydrogens through proton transfers."
+   ]
+  ],
+  "key": "Base and heat turn a hydrazone into an alkane and N2.",
+  "beyond": [
+   "Strongly basic conditions suit compounds that would be damaged by the acid of a Clemmensen reduction."
+  ]
+ },
+ "amide-acid-hydrolysis": {
+  "title": "Amide hydrolysis in acid",
+  "example": "Ethanamide + dilute HCl, heat",
+  "height": 2722,
+  "steps": [
+   [
+    "Protonate the carbonyl oxygen",
+    "Protonation is on O, not N, because the N lone pair is shared with C=O."
+   ],
+   [
+    "Water attacks the carbon",
+    "The C=O π pair moves to the protonated oxygen."
+   ],
+   [
+    "Move a proton onto nitrogen",
+    "Proton transfers through the solvent are summarised. The nitrogen becomes a good leaving group as NH3."
+   ],
+   [
+    "Ammonia leaves",
+    "An OH lone pair reforms C=O as the C–N pair goes to nitrogen."
+   ],
+   [
+    "Neutralise the leftover protons",
+    "Water takes the O–H proton. In acid the freed NH3 is at once protonated to NH4⁺, so this hydrolysis does not reverse."
+   ],
+   [
+    "Overall change",
+    "The acid is used up, one mole for each amide group."
+   ]
+  ],
+  "key": "Water adds to the protonated amide, then NH3 leaves.",
+  "beyond": [
+   "Amides are the least reactive acid derivatives here and usually need prolonged heating."
+  ]
+ },
+ "nitrile-acid-hydrolysis": {
+  "title": "Nitrile hydrolysis in acid",
+  "example": "Ethanenitrile + dilute HCl, heat",
+  "height": 2562,
+  "steps": [
+   [
+    "Protonate the nitrogen",
+    "This makes the nitrile carbon much more open to attack."
+   ],
+   [
+    "Water attacks the carbon",
+    "One C≡N π pair moves onto the positive nitrogen."
+   ],
+   [
+    "Water removes a proton",
+    "The product is an imidic acid, a short-lived form of the amide."
+   ],
+   [
+    "Protonate N, then remove the O–H",
+    "Nitrogen is protonated first. Then the O–H pair forms C=O and the C=N π pair returns to nitrogen."
+   ],
+   [
+    "The amide is hydrolysed further",
+    "Acid-catalysed attack of water and loss of NH3 follow the amide hydrolysis mechanism."
+   ],
+   [
+    "Overall change",
+    "Stopping at the amide needs milder, controlled conditions."
+   ]
+  ],
+  "key": "A nitrile is hydrolysed through the amide to the acid.",
+  "beyond": [
+   "This step follows nitrile formation from R–X to lengthen a chain by one carbon."
+  ]
+ },
+ "nitrile-base-hydrolysis": {
+  "title": "Nitrile hydrolysis in base",
+  "example": "Ethanenitrile + aqueous NaOH, heat",
+  "height": 2813,
+  "steps": [
+   [
+    "Hydroxide attacks the carbon",
+    "One C≡N π pair moves onto nitrogen."
+   ],
+   [
+    "Water protonates, then N and O exchange H",
+    "The imidate anion is protonated and rearranges to the amide through proton transfers, which are summarised."
+   ],
+   [
+    "Hydroxide attacks the amide",
+    "The C=O π pair moves to oxygen."
+   ],
+   [
+    "The C–N bond breaks",
+    "NH2⁻ alone is a very poor leaving group. It leaves with help from water, which protonates N as the bond breaks."
+   ],
+   [
+    "Base takes the acid proton",
+    "This last step is fast and keeps the reaction going. Acidify afterwards to get the free acid."
+   ],
+   [
+    "Products before acid work-up",
+    "Adding H⁺ gives CH3COOH."
+   ]
+  ],
+  "key": "In base the product is the carboxylate, not the free acid.",
+  "beyond": [
+   "With mild conditions the reaction can be stopped at the amide."
+  ]
+ },
+ "nitrile-lialh4": {
+  "title": "Nitrile to primary amine",
+  "example": "Ethanenitrile + LiAlH4, dry ether, then H2O",
+  "height": 1966,
+  "steps": [
+   [
+    "First hydride adds",
+    "A hydride moves from Al to carbon. One C≡N π pair moves to nitrogen."
+   ],
+   [
+    "Second hydride adds",
+    "The imine anion, held on aluminium, accepts another hydride. Aluminium counter-ions are left out of the picture."
+   ],
+   [
+    "Water work-up",
+    "The nitrogen is still bonded to aluminium. Water replaces those N–Al bonds with two N–H bonds."
+   ],
+   [
+    "Product",
+    "Ethanamine. The carbon count does not change."
+   ]
+  ],
+  "key": "Two hydrides and two protons turn C≡N into CH2NH2.",
+  "beyond": [
+   "H2 with a Ni catalyst gives the same overall change by a different route on the metal surface."
+  ]
+ },
+ "amide-lialh4": {
+  "title": "Amide to amine with LiAlH4",
+  "example": "Ethanamide + LiAlH4, dry ether, then H2O",
+  "height": 2931,
+  "steps": [
+   [
+    "Hydride first acts as a base",
+    "An N–H is acidic enough to react. Hydrogen gas is given off."
+   ],
+   [
+    "A second hydride adds to C",
+    "Oxygen is now bonded to aluminium, written [Al]. The C=N π pair moves to nitrogen."
+   ],
+   [
+    "The C–O bond breaks, not C–N",
+    "The nitrogen lone pair forms C=N and pushes the aluminium-bound oxygen out. The NH⁻ is in fact held on aluminium."
+   ],
+   [
+    "A third hydride reduces C=N",
+    "The imine takes hydride at carbon."
+   ],
+   [
+    "Water work-up",
+    "Water gives the nitrogen its last proton."
+   ],
+   [
+    "Product",
+    "The C=O oxygen is lost and CH2 remains. Nitrogen stays."
+   ]
+  ],
+  "key": "Amide reduction removes the oxygen and keeps the C–N bond.",
+  "beyond": [
+   "Aluminium species change during the reaction. [Al] stands for whichever is present."
+  ]
+ },
+ "ester-lialh4": {
+  "title": "Ester to alcohols with LiAlH4",
+  "example": "Ethyl ethanoate + LiAlH4, dry ether, then H3O⁺",
+  "height": 2438,
+  "steps": [
+   [
+    "Hydride adds to the carbonyl",
+    "The C=O π pair moves to oxygen, giving a tetrahedral anion."
+   ],
+   [
+    "Ethoxide leaves",
+    "C=O reforms. The intermediate is ethanal, which is more reactive than the ester."
+   ],
+   [
+    "A second hydride adds to ethanal",
+    "It happens straight away, so ethanal cannot be isolated."
+   ],
+   [
+    "Acid work-up",
+    "Both alkoxides, still bound to aluminium, are protonated."
+   ],
+   [
+    "Products",
+    "One alcohol from the acyl part, one from the alkoxy part."
+   ]
+  ],
+  "key": "An ester takes two hydrides and gives two alcohols.",
+  "beyond": [
+   "With a different alkoxy group, the two alcohols are different."
+  ]
+ },
+ "acid-lialh4": {
+  "title": "Carboxylic acid to alcohol",
+  "example": "Ethanoic acid + LiAlH4, dry ether, then H3O⁺",
+  "height": 2850,
+  "steps": [
+   [
+    "Hydride first removes the acid H",
+    "The fast acid–base step gives hydrogen gas and a carboxylate."
+   ],
+   [
+    "Hydride adds to the Al carboxylate",
+    "The carboxylate bonds to aluminium, written [Al]. This makes the carbon open enough to take a hydride."
+   ],
+   [
+    "An aluminium-oxygen group leaves",
+    "C=O reforms to give ethanal."
+   ],
+   [
+    "Ethanal takes another hydride",
+    "Aldehydes are reduced faster than the acid, so none builds up."
+   ],
+   [
+    "Acid work-up",
+    "The alkoxide is freed from aluminium."
+   ],
+   [
+    "Product",
+    "Both new C–H bonds come from hydride."
+   ]
+  ],
+  "key": "The acid is first deprotonated, then reduced to a primary alcohol.",
+  "beyond": [
+   "This is a simplified path. The real aluminium species are clusters that change as hydrides are used."
+  ]
+ },
+ "ester-dibal": {
+  "title": "Ester to aldehyde with DIBAL-H",
+  "example": "Ethyl ethanoate + DIBAL-H, −78 °C, then H3O⁺",
+  "height": 2353,
+  "steps": [
+   [
+    "Oxygen binds to aluminium",
+    "Aluminium in DIBAL-H has an empty orbital and accepts a lone pair."
+   ],
+   [
+    "Hydride moves from Al to carbon",
+    "The bound carbonyl is activated. Its π pair ends up on oxygen."
+   ],
+   [
+    "The intermediate waits at low temperature",
+    "This tetrahedral aluminium compound does not lose ethoxide while cold, so no aldehyde is exposed to more DIBAL-H."
+   ],
+   [
+    "Aqueous acid work-up",
+    "Water destroys the leftover hydride and frees the hemiacetal. Ethanol then leaves. These proton transfers are summarised."
+   ],
+   [
+    "Products",
+    "Ethanal, with ethanol from the alkoxy group."
+   ]
+  ],
+  "key": "Cold DIBAL-H delivers one hydride and stops at the aldehyde.",
+  "beyond": [
+   "Warming before work-up or using excess DIBAL-H lowers the aldehyde yield."
+  ]
+ },
+ "nitrile-dibal": {
+  "title": "Nitrile to aldehyde with DIBAL-H",
+  "example": "Ethanenitrile + DIBAL-H, then H2O",
+  "height": 2086,
+  "steps": [
+   [
+    "Nitrogen binds to aluminium",
+    "The nitrogen lone pair fills the empty orbital on Al."
+   ],
+   [
+    "Hydride moves to carbon",
+    "One hydride is delivered and one C≡N π pair moves to nitrogen."
+   ],
+   [
+    "The imine salt stays put",
+    "The C=N compound on aluminium does not accept a second hydride."
+   ],
+   [
+    "Water hydrolyses the imine",
+    "Water protonates N, adds to the carbon, and the C–N bond breaks. These steps are summarised."
+   ],
+   [
+    "Product",
+    "Ethanal. The nitrogen leaves as ammonia or its salt."
+   ]
+  ],
+  "key": "One hydride stops at the imine stage, and water makes the aldehyde.",
+  "beyond": [
+   "Excess reducing agent can lower the yield."
+  ]
+ },
+ "acid-socl2": {
+  "title": "Acid chloride formation with SOCl2",
+  "example": "Ethanoic acid + SOCl2",
+  "height": 2845,
+  "steps": [
+   [
+    "The OH oxygen attacks sulfur",
+    "One S=O π pair moves to oxygen."
+   ],
+   [
+    "Chloride leaves",
+    "S=O reforms and one Cl leaves with its bond pair."
+   ],
+   [
+    "Remove the proton",
+    "Chloride takes it, giving HCl and an acyl chlorosulfite."
+   ],
+   [
+    "Chloride attacks the carbonyl carbon",
+    "The C=O π pair moves to oxygen."
+   ],
+   [
+    "SO2 and Cl⁻ leave",
+    "C=O reforms. The C–O pair moves to make S=O, and the S–Cl bond breaks."
+   ],
+   [
+    "Products",
+    "Both by-products are gases, so the acid chloride is easy to purify."
+   ]
+  ],
+  "key": "SOCl2 turns OH into a better leaving group, then Cl replaces it.",
+  "beyond": [
+   "A trace of DMF catalyses this reaction through another intermediate, not shown."
+  ]
+ },
+ "alcohol-socl2": {
+  "title": "Alcohol to chloride with SOCl2",
+  "example": "Ethanol + SOCl2 (pyridine)",
+  "height": 2340,
+  "steps": [
+   [
+    "The alcohol oxygen attacks sulfur",
+    "One S=O π pair moves to oxygen."
+   ],
+   [
+    "Chloride leaves",
+    "S=O reforms."
+   ],
+   [
+    "Pyridine takes the proton",
+    "The product is an alkyl chlorosulfite."
+   ],
+   [
+    "Chloride attacks from the back",
+    "It hits the CH2 as the C–O bond breaks. SO2 and Cl⁻ are formed."
+   ],
+   [
+    "Products",
+    "HCl stays in solution as pyridinium chloride."
+   ]
+  ],
+  "key": "The chlorosulfite is a good leaving group that falls apart into gases.",
+  "beyond": [
+   "With pyridine, a chiral carbon is inverted. Without a base the result can be retention, by an ion-pair path."
+  ]
+ },
+ "alcohol-pbr3": {
+  "title": "Alcohol to bromide with PBr3",
+  "example": "Ethanol + PBr3",
+  "height": 1868,
+  "steps": [
+   [
+    "Oxygen attacks phosphorus",
+    "One Br leaves P with its bond pair."
+   ],
+   [
+    "Bromide attacks from the back",
+    "The oxygen is now a good leaving group. Br⁻ attacks carbon as the C–O bond breaks."
+   ],
+   [
+    "The other two P–Br bonds are used too",
+    "HOPBr2 reacts with two more alcohol molecules in the same way."
+   ],
+   [
+    "Overall change",
+    "One PBr3 can convert three alcohol molecules."
+   ]
+  ],
+  "key": "PBr3 activates OH, then Br⁻ substitutes in an SN​2 step.",
+  "beyond": [
+   "Tertiary alcohols do not follow this well. NCERT also uses red P with Br2 to make PBr3 in the flask."
+  ]
+ },
+ "lucas-secondary": {
+  "title": "Lucas test on a secondary alcohol",
+  "example": "Propan-2-ol + conc. HCl, ZnCl2",
+  "height": 2276,
+  "steps": [
+   [
+    "Zinc chloride binds the oxygen",
+    "ZnCl2 is a Lewis acid. It makes OH a better leaving group."
+   ],
+   [
+    "The C–O bond breaks slowly",
+    "A secondary carbocation forms. This is the slow step, so cloudiness takes a few minutes."
+   ],
+   [
+    "Chloride captures the cation",
+    "Either face of the flat cation can be attacked."
+   ],
+   [
+    "HCl restores the catalyst",
+    "The zinc hydroxide complex is protonated to water and ZnCl2 again."
+   ],
+   [
+    "Product seen as turbidity",
+    "The chloride does not dissolve in the reagent, so the mixture turns cloudy, usually in about five minutes."
+   ]
+  ],
+  "key": "Secondary alcohols turn cloudy after a few minutes.",
+  "beyond": [
+   "For a secondary alcohol, the path can have some SN​2 character. The carbocation picture is the usual simplification."
+  ]
+ },
+ "chromic-oxidation": {
+  "title": "Chromic acid oxidation",
+  "example": "Propan-2-ol + acidified K2Cr2O7",
+  "height": 1941,
+  "steps": [
+   [
+    "The alcohol attacks chromic acid",
+    "In acid, dichromate gives chromic acid, H2CrO4. Oxygen attacks Cr and a Cr=O π pair moves to O."
+   ],
+   [
+    "A chromate ester forms",
+    "Proton transfers turn one OH on Cr into water, which leaves. These steps are summarised."
+   ],
+   [
+    "Water removes the C–H proton",
+    "The C–H pair forms C=O. The O–Cr pair moves to chromium, which gains two electrons."
+   ],
+   [
+    "Products",
+    "Cr goes from +6 to +4. Further steps reduce it to green Cr3+."
+   ]
+  ],
+  "key": "The key step is loss of the C–H next to oxygen.",
+  "beyond": [
+   "A tertiary alcohol has no C–H on that carbon, so it is not oxidised this way."
+  ]
+ },
+ "pcc-oxidation": {
+  "title": "PCC oxidation to an aldehyde",
+  "example": "Ethanol + PCC in CH2Cl2",
+  "height": 1907,
+  "steps": [
+   [
+    "Oxygen attacks chromium",
+    "PCC is pyridinium chlorochromate. A Cr=O π pair moves to O."
+   ],
+   [
+    "Chloride leaves and a proton is removed",
+    "Pyridine takes the O–H proton. A chromate ester is left."
+   ],
+   [
+    "A base removes the C–H",
+    "The C–H pair forms C=O and the O–Cr pair moves to chromium."
+   ],
+   [
+    "Product",
+    "Pyridinium ion and a Cr(IV) species are also formed."
+   ]
+  ],
+  "key": "With no water, oxidation stops at the aldehyde.",
+  "beyond": [
+   "In water the aldehyde forms a hydrate, which chromium can oxidise again to the acid."
+  ]
+ },
+ "aspirin": {
+  "title": "Making aspirin",
+  "example": "Salicylic acid + ethanoic anhydride, acid catalyst",
+  "height": 2732,
+  "steps": [
+   [
+    "Acid activates the anhydride",
+    "One carbonyl oxygen is protonated."
+   ],
+   [
+    "The phenol oxygen attacks",
+    "The OH on the ring is the nucleophile. The COOH oxygen is a much weaker one."
+   ],
+   [
+    "Proton transfers",
+    "The proton moves from the new C–O oxygen to the leaving ethanoate. These transfers are summarised."
+   ],
+   [
+    "Ethanoic acid leaves",
+    "An OH lone pair reforms C=O."
+   ],
+   [
+    "Lose the last proton",
+    "This gives the ester and regenerates H⁺."
+   ],
+   [
+    "Aspirin (2-acetoxybenzoic acid)",
+    "Ethanoic acid is the other product."
+   ]
+  ],
+  "key": "Only the phenol OH is acetylated.",
+  "beyond": [
+   "Aspirin is an ester, so moisture slowly hydrolyses it back to salicylic acid and ethanoic acid."
+  ]
+ },
+ "alcohol-anhydride": {
+  "title": "Ester from an alcohol and anhydride",
+  "example": "Ethanol + ethanoic anhydride, catalytic H2SO4",
+  "height": 2530,
+  "steps": [
+   [
+    "Acid activates the anhydride",
+    "One carbonyl oxygen is protonated."
+   ],
+   [
+    "Ethanol attacks",
+    "The C=O π pair moves onto the positive oxygen."
+   ],
+   [
+    "Proton transfers",
+    "A proton moves from the ethoxy oxygen to the leaving ethanoate oxygen. This is summarised."
+   ],
+   [
+    "Ethanoic acid leaves",
+    "An OH lone pair reforms C=O."
+   ],
+   [
+    "Lose the last proton",
+    "This gives the ester and regenerates H⁺."
+   ],
+   [
+    "Products",
+    "One half of the anhydride ends up in the ester."
+   ]
+  ],
+  "key": "An anhydride acylates an alcohol and releases one acid molecule.",
+  "beyond": [
+   "Pyridine is another way to run this acylation."
+  ]
+ },
+ "gabriel": {
+  "title": "Gabriel synthesis: salt and hydrolysis",
+  "example": "Phthalimide + KOH, then R–X, then NaOH (R = ethyl)",
+  "height": 2880,
+  "steps": [
+   [
+    "KOH removes the acidic N–H",
+    "The two C=O groups share the negative charge, so this N–H is acidic."
+   ],
+   [
+    "The anion does one SN​2 attack",
+    "The nitrogen can be alkylated only once, so no secondary amine forms."
+   ],
+   [
+    "Hydroxide attacks a C=O",
+    "N-Ethylphthalimide is hydrolysed. The π pair moves to oxygen."
+   ],
+   [
+    "The ring opens",
+    "C=O reforms and the C–N bond breaks. A proton moves so the products are a carboxylate and an amide."
+   ],
+   [
+    "The second C–N bond is hydrolysed",
+    "Hydroxide attacks the amide in the same way. Vigorous heating is needed."
+   ],
+   [
+    "Products",
+    "Ethylamine and the phthalate ion."
+   ]
+  ],
+  "key": "Gabriel synthesis gives a clean primary amine.",
+  "beyond": [
+   "Aryl halides do not take part in step 2, so aniline cannot be made this way."
+  ]
+ },
+ "aniline-acetylation": {
+  "title": "Acetylation of aniline",
+  "example": "Aniline + ethanoic anhydride, pyridine",
+  "height": 2002,
+  "steps": [
+   [
+    "The nitrogen attacks a C=O",
+    "The C=O π pair moves to oxygen."
+   ],
+   [
+    "Ethanoate leaves",
+    "C=O reforms. The nitrogen is positive until it loses a proton."
+   ],
+   [
+    "Pyridine removes the N–H",
+    "The N–H pair stays on nitrogen."
+   ],
+   [
+    "Products",
+    "Acetanilide. The acid ends up as pyridinium ethanoate."
+   ]
+  ],
+  "key": "The lone pair on N acts as the nucleophile.",
+  "beyond": [
+   "Acetylation lowers the activating power of the NH2 group, which helps to control later ring substitution."
+  ]
+ },
  "alkene-hx": {
   "title": "HBr + alkene: Markovnikov addition",
   "example": "Example: propene + HBr (no peroxide)",
