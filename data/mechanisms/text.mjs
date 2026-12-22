@@ -2537,11 +2537,11 @@ export const mechanismText = {
    ],
    [
     "Net change",
-    "A clear solution. Adding acid brings back the solid sulphonamide. p-Toluenesulphonyl chloride behaves in the same way."
+    "A clear solution. On adding acid the sulphonamide separates. p-Toluenesulphonyl chloride behaves in the same way."
    ],
    [
     "Compare the three amines",
-    "Primary: the sulphonamide dissolves in alkali, and a solid separates on adding acid. Secondary: a solid sulphonamide that stays undissolved in alkali and in acid. Tertiary: no sulphonamide forms, and the amine dissolves in dilute acid as an ammonium salt."
+    "Primary: the sulphonamide dissolves in alkali, and it separates on adding acid. Secondary: the sulphonamide does not dissolve in alkali and remains insoluble in acid. Tertiary: no sulphonamide forms, and the amine dissolves in dilute acid as an ammonium salt."
    ]
   ],
   "key": "Primary amine: the product still has an acidic N–H, so it dissolves in alkali.",
@@ -2564,11 +2564,11 @@ export const mechanismText = {
    ],
    [
     "Net change",
-    "A solid that does not dissolve in alkali."
+    "The sulphonamide does not dissolve in alkali."
    ],
    [
     "Compare the three amines",
-    "Primary: the sulphonamide dissolves in alkali, and a solid separates on adding acid. Secondary: a solid sulphonamide that stays undissolved in alkali and in acid. Tertiary: no sulphonamide forms, and the amine dissolves in dilute acid as an ammonium salt."
+    "Primary: the sulphonamide dissolves in alkali, and it separates on adding acid. Secondary: the sulphonamide does not dissolve in alkali and remains insoluble in acid. Tertiary: no sulphonamide forms, and the amine dissolves in dilute acid as an ammonium salt."
    ]
   ],
   "key": "Secondary amine: no N–H remains, so the product stays insoluble in alkali.",
@@ -2952,7 +2952,7 @@ export const mechanismText = {
  "peptide-bond": {
   "title": "Making a peptide bond",
   "example": "Two glycine molecules (simplified)",
-  "height": 2448,
+  "height": 2482,
   "steps": [
    [
     "Read this first",
@@ -2960,15 +2960,15 @@ export const mechanismText = {
    ],
    [
     "N attacks the C=O of the next acid",
-    "The free NH2 form is needed. The direct attack on COOH is simplified."
+    "Formal condensation only. The free NH2 form is needed."
    ],
    [
     "Proton transfers",
-    "One proton moves from N to O⁻. Another COOH group lends one more, so that water can leave. It is returned at the end."
+    "Formal condensation only. One proton moves from N to O⁻. Another COOH group lends one more, so that water can leave. It is returned at the end."
    ],
    [
     "Water leaves",
-    "An OH lone pair reforms C=O."
+    "Formal condensation only. An OH lone pair reforms C=O."
    ],
    [
     "Net change",
@@ -3358,7 +3358,7 @@ export const mechanismText = {
  "acid-borane": {
   "title": "Carboxylic acid to alcohol with BH3",
   "example": "ArCOOH + BH3 in THF, then H2O (Ar = 4-nitrophenyl)",
-  "height": 2661,
+  "height": 2763,
   "steps": [
    [
     "The O–H hydrogen leaves as H2",
@@ -3382,7 +3382,7 @@ export const mechanismText = {
    ],
    [
     "Net change",
-    "4-Nitrobenzyl alcohol. The NO2 group is not changed. [H] stands for hydrogen from BH3."
+    "4-Nitrobenzyl alcohol. The NO2 group is not changed. 4 [H] represents four reducing equivalents. Two hydrides form the two new C–H bonds. Water supplies the O–H proton during work-up."
    ]
   ],
   "key": "BH3 looks for electrons, so it reacts quickly with COOH and leaves NO2 alone.",
@@ -3394,7 +3394,7 @@ export const mechanismText = {
  "nitro-reduction": {
   "title": "Nitrobenzene to aniline",
   "example": "Nitrobenzene: 1. Sn / HCl  2. NaOH",
-  "height": 2836,
+  "height": 2938,
   "steps": [
    [
     "Tin supplies the electrons",
@@ -3422,7 +3422,7 @@ export const mechanismText = {
    ],
    [
     "Net change of the acid step",
-    "Aniline is freed by NaOH. Iron scrap and HCl is the usual choice in industry."
+    "Aniline is freed by NaOH. Fe/HCl is a classical method (only a little HCl is needed, because the FeCl2 formed hydrolyses and gives HCl back). Modern industrial production of aniline mainly uses catalytic hydrogenation of nitrobenzene."
    ]
   ],
   "key": "Six electrons are needed for each NO2 group: NO2 → NO → NHOH → NH2.",
@@ -3492,7 +3492,7 @@ export const mechanismText = {
  "rna-hydrolysis": {
   "title": "Breaking an RNA chain with alkali",
   "example": "RNA + OH⁻",
-  "height": 1905,
+  "height": 2696,
   "steps": [
    [
     "Base removes H⁺ from the 2′-OH",
@@ -3501,6 +3501,14 @@ export const mechanismText = {
    [
     "The 2′ oxygen attacks phosphorus",
     "It closes a five-membered ring, and the 5′ oxygen of the next sugar leaves. This is drawn as one step for simplicity."
+   ],
+   [
+    "A cyclic phosphate has formed",
+    "The 2′ and 3′ oxygens now share one phosphorus atom."
+   ],
+   [
+    "The 5′ oxygen takes a proton",
+    "Water gives it H⁺, which leaves a free 5′-OH and returns OH⁻."
    ],
    [
     "The cyclic phosphate opens",
@@ -3546,7 +3554,7 @@ export const mechanismText = {
  "butane-isomerisation": {
   "title": "Butane to 2-methylpropane",
   "example": "Butane + AlCl3 / HCl, heat",
-  "height": 1863,
+  "height": 1994,
   "steps": [
    [
     "A little cation starts the chain",
@@ -3554,7 +3562,7 @@ export const mechanismText = {
    ],
    [
     "The carbon chain rearranges",
-    "The change goes through a cation with a three-membered ring, not drawn here. This step is slow for butane."
+    "Carbon 4 leaves carbon 3 and ends up on carbon 2 (H atoms not shown). A hydride shift alone moves only H, so it cannot branch the chain. One proposed route goes through a cation with a three-membered ring. This step is slow for butane."
    ],
    [
     "Hydride moves from butane",

@@ -125,22 +125,22 @@ add('aliphatic-deamination','Aliphatic amine to alcohol','Benzylamine + NaNO2 / 
 /* 16-17 Hinsberg */
 const sulf=(g,n)=>{const s=g.at(420,140,'S','f',lg);g.b(s,g.at(350,66,'O'),2);g.b(s,g.at(490,66,'O'),2);g.b(s,g.at(420,234,'C6H5'));const x=g.at(550,140,'Cl','f',lg),m=g.b(s,x);g.ar(g.lp(n,0,28,nu),[397,140],22);g.ar([m.x,m.y-9],[556,112],18);};
 // Side-by-side Hinsberg observations for the three classes of amine.
-const hinsbergTable={h:'Compare the three amines',H:222,alt:'Primary: the sulphonamide dissolves in alkali, and a solid separates on adding acid. Secondary: a solid sulphonamide that stays undissolved in alkali and in acid. Tertiary: no sulphonamide forms, and the amine dissolves in dilute acid as an ammonium salt.',d(g){
+const hinsbergTable={h:'Compare the three amines',H:222,alt:'Primary: the sulphonamide dissolves in alkali, and it separates on adding acid. Secondary: the sulphonamide does not dissolve in alkali and remains insoluble in acid. Tertiary: no sulphonamide forms, and the amine dissolves in dilute acid as an ammonium salt.',d(g){
  const X=[265,430,595],row=(y,k,v,b)=>{k.forEach((t,i)=>g.text(t,44,y+i*30,25,mute,'start',true));v.forEach((c,i)=>c.forEach((t,j)=>g.text(t,X[i],y+j*30,25,ink,'middle',b)));};
  row(36,['Amine'],[['Primary'],['Secondary'],['Tertiary']],true);g.ln(44,54,676,54,C.rule,2);
- row(92,['With KOH'],[['clear','solution'],['solid','forms'],['no','sulphonamide']]);g.ln(44,142,676,142,C.rule,2);
- row(180,['Then','dilute acid'],[['solid','separates'],['solid','remains'],['amine','dissolves']]);}};
+ row(92,['With KOH'],[['clear','solution'],['does not','dissolve'],['no','sulphonamide']]);g.ln(44,142,676,142,C.rule,2);
+ row(180,['Then','dilute acid'],[['sulphonamide','separates'],['remains','insoluble'],['amine','dissolves']]);}};
 add('hinsberg-primary','Hinsberg test: primary amine','Ethylamine + C6H5SO2Cl, aqueous KOH',[
  step('Nitrogen attacks sulphur','The N lone pair bonds to S and Cl leaves. This is drawn as one step for simplicity.',290,g=>{const n=g.at(240,140,'N','f',nu);g.b(g.at(135,140,'C2H5','l'),n);g.b(n,g.at(240,46,'H'));g.b(n,g.at(240,234,'H'));sulf(g,n);},['','− Cl^−']),
  step('Base removes the first N–H','This gives the sulphonamide.',270,g=>depro(g,{c:'N',col:nu,l:['C2H5'],r:['SO2C6H5',1,lg],d:['H']},'OH','−'),['','− H2O']),
  step('Base removes the second N–H','The SO2 group shares the negative charge, so this N–H is acidic. The salt dissolves in alkali.',215,g=>{const a=S(g,{c:'N',col:nu,l:['C2H5'],r:['SO2C6H5',1,lg],u:['H']},330,150);const b=g.at(490,56,'OH','f',nu);g.ch('−',524,28,nu);g.ar(g.lp(b,180,28,nu),[353,54],18);g.ar([a.mu.x+8,a.mu.y],[352,141],22);},['','− H2O']),
- twoLine('Net change','C2H5NH2 + C6H5SO2Cl + 2 KOH','→ C6H5SO2N^−(C2H5) K^+ + KCl + 2 H2O','A clear solution. Adding acid brings back the solid sulphonamide. p-Toluenesulphonyl chloride behaves in the same way.'),
+ twoLine('Net change','C2H5NH2 + C6H5SO2Cl + 2 KOH','→ C6H5SO2N^−(C2H5) K^+ + KCl + 2 H2O','A clear solution. On adding acid the sulphonamide separates. p-Toluenesulphonyl chloride behaves in the same way.'),
  hinsbergTable
  ],'Primary amine: the product still has an acidic N–H, so it dissolves in alkali.','The attack on S may go through a short-lived five-bonded intermediate, not shown.');
 add('hinsberg-secondary','Hinsberg test: secondary amine','Diethylamine + C6H5SO2Cl, aqueous KOH',[
  step('Nitrogen attacks sulphur','The N lone pair bonds to S and Cl leaves. This is drawn as one step for simplicity.',290,g=>{const n=g.at(240,140,'N','f',nu);g.b(g.at(135,140,'C2H5','l'),n);g.b(n,g.at(240,46,'H'));g.b(n,g.at(240,234,'C2H5'));sulf(g,n);},['','− Cl^−']),
  step('Base removes the only N–H','No N–H is left after this.',270,g=>depro(g,{c:'N',col:nu,l:['C2H5'],r:['SO2C6H5',1,lg],d:['C2H5']},'OH','−'),['','− H2O']),
- twoLine('Net change','(C2H5)2NH + C6H5SO2Cl + KOH','→ C6H5SO2N(C2H5)2 + KCl + H2O','A solid that does not dissolve in alkali.'),
+ twoLine('Net change','(C2H5)2NH + C6H5SO2Cl + KOH','→ C6H5SO2N(C2H5)2 + KCl + H2O','The sulphonamide does not dissolve in alkali.'),
  hinsbergTable
  ],'Secondary amine: no N–H remains, so the product stays insoluble in alkali.','A tertiary amine can attack S, but it cannot lose H^+. Water in the alkali then breaks the salt up and the amine is recovered.');
 

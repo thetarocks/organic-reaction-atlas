@@ -85,9 +85,9 @@ add('acid-neutralisation','Carboxylic acid with a base','Ethanoic acid + NaOH',[
 /* 11-14 biomolecules */
 add('peptide-bond','Making a peptide bond','Two glycine molecules (simplified)',[
  step('Read this first','This diagram tracks the bonds that change overall. Mixing two glycine molecules in water does not readily form a peptide. Cells and laboratory syntheses normally activate the carboxyl group first.',142,formula('R–CO–OH → R–CO–X','Activation: X is a better leaving group than OH')),
- step('N attacks the C=O of the next acid','The free NH2 form is needed. The direct attack on COOH is simplified.',292,g=>{const a=S(g,{u:['O',2,lg],l:['H2NCH2'],r:['OH',1,lg]});below(g,'NH2CH2COOH','');pi(g,a.mu,a.u);}),
- step('Proton transfers','One proton moves from N to O^−. Another COOH group lends one more, so that water can leave. It is returned at the end.',142,formula('H2NCH2–C(OH)(OH2^+)–NHCH2COOH')),
- step('Water leaves','An OH lone pair reforms C=O.',250,g=>{const a=S(g,{u:['OH',1,lg],l:['H2NCH2'],r:['OH2',1,lg],d:['NHCH2COOH',1,nu]},330);g.ch('+',466,114,lg);back(g,a.u,a.mu);leave(g,a.mr,a.r);},['','− H2O, H^+']),
+ step('N attacks the C=O of the next acid','Formal condensation only. The free NH2 form is needed.',292,g=>{const a=S(g,{u:['O',2,lg],l:['H2NCH2'],r:['OH',1,lg]});below(g,'NH2CH2COOH','');pi(g,a.mu,a.u);}),
+ step('Proton transfers','Formal condensation only. One proton moves from N to O^−. Another COOH group lends one more, so that water can leave. It is returned at the end.',142,formula('H2NCH2–C(OH)(OH2^+)–NHCH2COOH')),
+ step('Water leaves','Formal condensation only. An OH lone pair reforms C=O.',250,g=>{const a=S(g,{u:['OH',1,lg],l:['H2NCH2'],r:['OH2',1,lg],d:['NHCH2COOH',1,nu]},330);g.ch('+',466,114,lg);back(g,a.u,a.mu);leave(g,a.mr,a.r);},['','− H2O, H^+']),
  answer('Net change','2 H2NCH2COOH → H2NCH2CO–NHCH2COOH + H2O','Glycylglycine, a dipeptide. The CO–NH link is the peptide bond.',24)
  ],'A peptide bond is an amide bond between two amino acids.','Two different amino acids can join in either order, so AB and BA are different dipeptides. Protecting groups control the order in the laboratory.');
 add('peptide-hydrolysis','Breaking a peptide bond','Peptide + aqueous acid, heat',[

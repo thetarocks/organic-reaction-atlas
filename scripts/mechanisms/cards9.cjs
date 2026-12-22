@@ -46,7 +46,7 @@ add('acid-borane','Carboxylic acid to alcohol with BH3','ArCOOH + BH3 in THF, th
   g.ar([m.x-8,m.y],[296,143],22);g.ar([q.x-10,q.y],[245,68],20);}),
  step('An aldehyde forms and is reduced','An O–B group leaves carbon and gives ArCHO. BH3 reduces it at once in the same way.',142,formula('ArCH(OBH2)2 → ArCHO → ArCH2O–B')),
  step('Water frees the alcohol','The O–B bond is broken in the work-up.',142,formula('ArCH2O–B + H2O → ArCH2OH + HO–B')),
- answer('Net change','ArCOOH + 4 [H] → ArCH2OH + H2O','4-Nitrobenzyl alcohol. The NO2 group is not changed. [H] stands for hydrogen from BH3.',28)
+ answer('Net change','ArCOOH + 4 [H] → ArCH2OH + H2O','4-Nitrobenzyl alcohol. The NO2 group is not changed. 4 [H] represents four reducing equivalents. Two hydrides form the two new C–H bonds. Water supplies the O–H proton during work-up.',28)
  ],'BH3 looks for electrons, so it reacts quickly with COOH and leaves NO2 alone.',['Compare: LiAlH4 also reduces COOH but can attack the NO2 group. NaBH4 does not reduce COOH.','The exact order of the first steps is still discussed.']);
 
 /* 6 nitro reduction */
@@ -58,7 +58,7 @@ add('nitro-reduction','Nitrobenzene to aniline','Nitrobenzene: 1. Sn / HCl  2. N
  step('Nitrosobenzene is reduced','Two more electrons and two H^+ add across N=O.',142,formula('C6H5N=O + 2 e^− + 2 H^+ → C6H5NHOH','',28)),
  step('The N–O bond breaks','The last two electrons remove oxygen as water.',142,formula('C6H5NHOH + 2 e^− + 2 H^+ → C6H5NH2 + H2O','',27)),
  step('Base frees the amine','In acid the product is present as its salt.',142,formula('C6H5NH3^+ + OH^− → C6H5NH2 + H2O')),
- twoLine('Net change of the acid step','2 C6H5NO2 + 3 Sn + 14 HCl','→ 2 C6H5NH3^+ Cl^− + 3 SnCl4 + 4 H2O','Aniline is freed by NaOH. Iron scrap and HCl is the usual choice in industry.')
+ twoLine('Net change of the acid step','2 C6H5NO2 + 3 Sn + 14 HCl','→ 2 C6H5NH3^+ Cl^− + 3 SnCl4 + 4 H2O','Aniline is freed by NaOH. Fe/HCl is a classical method (only a little HCl is needed, because the FeCl2 formed hydrolyses and gives HCl back). Modern industrial production of aniline mainly uses catalytic hydrogenation of nitrobenzene.')
  ],'Six electrons are needed for each NO2 group: NO2 → NO → NHOH → NH2.','Nitrosobenzene and N-phenylhydroxylamine are intermediates that do not build up in acid. In neutral solution the reaction can be stopped at the hydroxylamine.');
 
 /* 7 chloroform and air */
@@ -84,6 +84,9 @@ add('rna-hydrolysis','Breaking an RNA chain with alkali','RNA + OH^−',[
  step('The 2′ oxygen attacks phosphorus','It closes a five-membered ring, and the 5′ oxygen of the next sugar leaves. This is drawn as one step for simplicity.',310,g=>{
   const c3=g.at(170,90,'C'),c2=g.at(170,220,'C'),o3=g.at(280,90,'O'),o2=g.at(280,235,'O','f',nu),p=g.at(400,130,'P'),x=g.at(530,175,'OCH2R′','f',lg);g.b(c3,c2);g.b(c3,o3);g.b(c2,o2);g.b(o3,p);g.b(p,g.at(400,36,'O'),2);g.b(p,g.at(500,70,'O'));g.ch('−',530,44);const m=g.b(p,x);g.ch('−',268,272,nu);
   g.text('3′',120,98,25,ink);g.text('2′',120,228,25,ink);g.ar(g.lp(o2,-15,28,nu),[402,152],-26);g.ar([m.x-3,m.y+10],[528,203],-22);},['','− R′CH2O^−']),
+ step('A cyclic phosphate has formed','The 2′ and 3′ oxygens now share one phosphorus atom.',225,g=>{
+  const c3=g.at(230,55,'C'),c2=g.at(230,185,'C'),o3=g.at(335,45,'O'),o2=g.at(335,195,'O','f',nu),p=g.at(415,120,'P');g.b(c3,c2);g.b(c3,o3);g.b(c2,o2);g.b(o3,p);g.b(o2,p,1,nu);g.b(p,g.at(515,60,'O'),2);g.b(p,g.at(515,180,'O'));g.ch('−',545,152);g.text('3′',180,63,25,ink);g.text('2′',180,193,25,ink);}),
+ step('The 5′ oxygen takes a proton','Water gives it H^+, which leaves a free 5′-OH and returns OH^−.',142,formula('R′CH2O^− + H2O → R′CH2OH + OH^−')),
  step('The cyclic phosphate opens','OH^− attacks the same phosphorus, and either ring oxygen can leave.',142,formula('cyclic phosphate + OH^− → 2′- or 3′-phosphate','',28)),
  twoLine('Net change','RNA–O–PO2^−–OCH2R′ + OH^−','→ RNA–O–PO3^{2−} + HOCH2R′','The chain is cut at one link. Acid is needed as well to free the bases from the sugar.')
  ],'RNA has a 2′-OH that attacks its own chain. DNA has only H at 2′, so alkali does not cut it in this way.','This is one reason why DNA is the more stable store of genetic information.');
@@ -98,7 +101,10 @@ add('ziegler-natta','Propene to polypropene','Propene + a Ziegler–Natta cataly
  ],'The chain grows from the metal end. The catalyst can place all CH3 groups on the same side, which gives a strong solid.','Radical initiators work badly with propene, because the radical takes an allylic H instead of adding to C=C.');
 add('butane-isomerisation','Butane to 2-methylpropane','Butane + AlCl3 / HCl, heat',[
  step('A little cation starts the chain','A trace of alkene, present as an impurity, takes up H^+. Only a small amount of cation is needed.',142,formula('CH3CH=CHCH3 + HCl + AlCl3','→ CH3CH2CH^+CH3 + AlCl4^−',28)),
- step('The carbon chain rearranges','The change goes through a cation with a three-membered ring, not drawn here. This step is slow for butane.',142,formula('CH3CH2CH^+CH3 → (CH3)3C^+','secondary to tertiary')),
+ step('The carbon chain rearranges','Carbon 4 leaves carbon 3 and ends up on carbon 2 (H atoms not shown). A hydride shift alone moves only H, so it cannot branch the chain. One proposed route goes through a cation with a three-membered ring. This step is slow for butane.',205,g=>{
+  const c=(x,y,n,col=ink)=>{const a=g.at(x,y,'C','f',col);g.text(n,x+13,y-13,22,col);return a;};
+  const a=c(60,115,'1'),b=c(140,115,'2'),d=c(220,115,'3'),e=c(300,115,'4',nu);g.b(a,b);g.b(b,d);g.b(d,e,1,lg);g.ch('+',140,155);g.rx(345,115,415,115);
+  const p=c(470,115,'1'),q=c(560,115,'2'),r=c(560,35,'3'),t=c(650,115,'4',nu);g.b(p,q);g.b(q,r);g.b(q,t,1,nu);g.ch('+',560,155);},['','(CH3)3C^+']),
  step('Hydride moves from butane','H leaves butane with its electron pair and bonds to the tertiary cation.',270,g=>{
   const c=g.at(190,140,'C'),h=g.at(390,140,'H','f',nu),k=g.at(500,140,'C');g.b(g.at(90,140,'H3C','l'),c);g.b(c,g.at(190,48,'CH3'));g.b(c,g.at(190,232,'CH3'));g.ch('+',222,108);const m=g.b(h,k,1,nu);g.b(k,g.at(500,48,'H'));g.b(k,g.at(500,232,'CH3'));g.b(k,g.at(600,140,'C2H5'));g.ar([m.x,m.y+9],[214,146],34);},['','CH3CH2CH^+CH3 again']),
  answer('Net change','CH3CH2CH2CH3 ⇌ (CH3)3CH','2-Methylpropane. The chain carrier forms again, so AlCl3 is a catalyst.')
