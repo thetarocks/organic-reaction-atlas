@@ -608,7 +608,7 @@ function flowEdge(r){
  const delta=r.carbonChange;
  const carbon=delta==='var'?'Adds carbon':delta?`${delta>0?'+':'−'}${Math.abs(delta)} ${Math.abs(delta)===1?'carbon':'carbons'}`:'';
  const partner=r.with?'+ '+byId[r.with].name:'';
- return `<button type="button" data-reaction="${r.id}" class="flow-edge" aria-label="${esc([r.name,partner,r.partnerConditions||r.reagent,carbon].filter(Boolean).join(', '))}"><span class="reag">${partner?`<strong class="route-partner">${esc(partner)}</strong>`:''}${reagentLines(r.partnerConditions||r.reagent)}${carbon?`<span class="route-carbon">${carbon}</span>`:''}</span></button>`;
+ return `<button type="button" data-reaction="${r.id}" data-reaction-from="${esc(r.from)}" class="flow-edge" aria-label="${esc([r.name,partner,r.partnerConditions||r.reagent,carbon].filter(Boolean).join(', '))}"><span class="reag">${partner?`<strong class="route-partner">${esc(partner)}</strong>`:''}${reagentLines(r.partnerConditions||r.reagent)}${carbon?`<span class="route-carbon">${carbon}</span>`:''}</span></button>`;
 }
 function setPathOverview(active){
  const panel=ui['path-overview'];
@@ -671,10 +671,19 @@ function syncViewURL(view,{replace=false}={}){
   if(reagent) params.set('reagent',reagent);
   if(params.size) hash+='?'+params.toString();
  }
+ if(view==='tests'){
+  const params=new URLSearchParams(), pair=ui['test-pair'].value;
+  if(pair!=='') params.set('pair',testPairKey(identificationPairs[Number(pair)]));
+  const query=ui['tests-search'].value.trim(), group=ui['tests-group'].value;
+  if(query) params.set('q',query);
+  if(group) params.set('group',group);
+  if(params.size) hash+='?'+params.toString();
+ }
  if(view==='mechanisms'&&activeMechanism) hash+='?'+new URLSearchParams({card:activeMechanism});
  if(view==='route'){
   const query=new URLSearchParams({from:ui.from.value,to:ui.to.value});
   if(workedRoute) query.set('exercise',workedRoute.ref);
+  if(ui['route-result'].querySelector('.route-options[open]')) query.set('compare','1');
   hash+='?'+query.toString();
  }
  if(location.hash!==hash) history[replace?'replaceState':'pushState'](null,'',location.pathname+location.search+hash);
@@ -696,7 +705,17 @@ function restoreSharedView(){
    const point=candidates.find(point=>point.steps&&reactions[point.steps[0]].from===from&&reactions[point.steps.at(-1)].to===to);
    if(point) workedRoute={ref,steps:point.steps.map(id=>reactions[id])};
   }
-  renderRoutes();
+  renderRoutes(params.get('compare')==='1');
+ }
+ if(view==='tests'){
+  const params=new URLSearchParams(search);
+  const pair=identificationPairs.findIndex(entry=>testPairKey(entry)===params.get('pair'));
+  ui['test-pair'].value=pair<0?'':String(pair);
+  ui['test-comparison'].open=pair>=0;
+  ui['tests-search'].value=params.get('q')??'';
+  ui['tests-group'].value=params.get('group')??'';
+  if(ui['tests-group'].selectedIndex<0) ui['tests-group'].value='';
+  renderIdentification();
  }
  if(view==='quiz'){
   const params=new URLSearchParams(search);
@@ -788,7 +807,7 @@ function initializeRoutePicker(){
 function reactionCaution(reaction){
  return reaction.routeCaution?`<p class="route-caution">${chemical(reaction.routeCaution)}</p>`:'';
 }
-function renderRoutes(){
+function renderRoutes(compare=false){
  const from=ui.from.value, to=ui.to.value;
  ui['route-from-value'].textContent=byId[from]?.name??'Choose a compound';
  ui['route-to-value'].textContent=byId[to]?.name??'Choose a compound';
@@ -812,8 +831,8 @@ function renderRoutes(){
  const route=results[0];
  const heading=workedRoute?esc(workedRoute.ref)+' · ':example?'Worked example · ':'';
  const stepCount=count=>`${count} ${count===1?'step':'steps'}`;
- const comparisonStep=step=>`<li><button type="button" class="route-comparison-step" data-reaction="${step.id}" aria-label="${esc('Open '+step.name+' to '+byId[step.to].name)}"><strong>${esc(byId[step.to].name)} <span aria-hidden="true">↗</span></strong>${reactionPartner(step)}<span>${chemical(step.partnerConditions||step.reagent)}</span></button>${reactionCaution(step)}</li>`;
- const comparison=results.length<2?'':`<details class="route-options"><summary><span class="route-compare-label">Compare ${results.length} routes</span><span class="route-diagram-label">Back to route diagram</span></summary><div class="route-comparison">${results.map((path,index)=>
+ const comparisonStep=step=>`<li><button type="button" class="route-comparison-step" data-reaction="${step.id}" data-reaction-from="${esc(step.from)}" aria-label="${esc('Open '+step.name+' to '+byId[step.to].name)}"><strong>${esc(byId[step.to].name)} <span aria-hidden="true">↗</span></strong>${reactionPartner(step)}<span>${chemical(step.partnerConditions||step.reagent)}</span></button>${reactionCaution(step)}</li>`;
+ const comparison=results.length<2?'':`<details class="route-options"${compare?' open':''}><summary><span class="route-compare-label">Compare ${results.length} routes</span><span class="route-diagram-label">Back to route diagram</span></summary><div class="route-comparison">${results.map((path,index)=>
   `<section><h4>${index===0?'Main route':`Alternative ${index}`} · ${stepCount(path.length)}</h4><ol>${path.map(comparisonStep).join('')}</ol></section>`
  ).join('')}</div></details>`;
  ui['route-result'].innerHTML=`<div class="route-card"><h3>${heading}${stepCount(route.length)}</h3>${comparison}<div class="route-diagram"><div class="flow">${flowNode(byId[route[0].from],true,route[0].requires)}${route.map(r=>flowEdge(r)+flowNode(byId[r.to],true,r.produces)).join('')}</div><ol class="route-notes">${route.map(r=>`<li><b>${esc(r.name)}.</b> ${chemical(r.note)}${reactionPartner(r)}${reactionCaution(r)}</li>`).join('')}</ol>${workedRoute?`<button class="more" type="button" data-clear-worked>Show all routes for this pair</button>`:''}</div></div>`;
@@ -821,7 +840,7 @@ function renderRoutes(){
 function usePreset(a,b,exercise){
  workedRoute=exercise;
  ui.from.value=a; ui.to.value=b;
- switchView('route',true); renderRoutes();
+ renderRoutes(); switchView('route',true);
  ui['tab-route'].focus({preventScroll:true});
 }
 function reactionRecord(r){
@@ -1019,7 +1038,7 @@ function studyTable(rows,label){
  <thead><tr><th scope="col">Reaction</th><th scope="col">Starting compound</th><th scope="col">Reagents &amp; conditions</th><th scope="col">Product</th></tr></thead>
  <tbody>${rows.map(r=>{
   const [left,right]=reactionStructures(r);
-  return `<tr><td data-column="Reaction"><span><button type="button" class="study-reaction" data-reaction="${r.id}">${esc(r.name)}</button></span></td>
+  return `<tr><td data-column="Reaction"><span><button type="button" class="study-reaction" data-reaction="${r.id}" data-reaction-from="${esc(r.from)}">${esc(r.name)}</button></span></td>
   <td data-column="Starting compound" data-slot="from">${studyMolecule(byId[r.from],left,'starting')}</td>
   <td data-column="Reagents">${reactionPartner(r)}<span>${reagentLines(r.partnerConditions||r.reagent)}</span></td>
   <td data-column="Product" data-slot="to">${studyMolecule(byId[r.to],right,'making')}</td></tr>`;
@@ -1250,6 +1269,7 @@ const identificationPairs=[
   ['Carbylamine test','No isocyanide forms.','Phenyl isocyanide forms.',false,'aniline'],
   ['Bromine water test','White precipitate of 2,4,6-tribromophenol.','White precipitate of 2,4,6-tribromoaniline.',true]]
 ];
+const testPairKey=([left,right])=>[left,right].map(name=>norm(name).replaceAll(' ','-')).join('-vs-');
 const testSearchExamples={
  'Lucas test':'ethanol propan-1-ol propan-2-ol tert-butanol',
  '2,4-DNPH test':'Brady reagent dinitrophenylhydrazine benzaldehyde ethanal acetaldehyde propanone acetone acetophenone',
@@ -1338,6 +1358,7 @@ function initializeReferenceTabs(){
   ui[id].addEventListener(event,()=>{
    ui['test-pair'].value='';
    renderIdentification();
+   syncViewURL('tests',{replace:true});
   });
  }
  ui['test-pair-result'].addEventListener('click',event=>{
@@ -1346,12 +1367,14 @@ function initializeReferenceTabs(){
   ui['tests-search'].value=compound.dataset.testCompound;
   ui['test-pair'].value='';
   renderIdentification();
+  syncViewURL('tests');
   ui['tests-search'].focus({preventScroll:true});
  });
  ui['test-pair'].addEventListener('change',()=>{
   ui['tests-search'].value='';
   ui['tests-group'].value='';
   renderIdentification();
+  syncViewURL('tests');
  });
  renderNamedReactions();
  renderIdentification();
@@ -1383,7 +1406,9 @@ document.addEventListener('click',event=>{
   const panel=button.closest('[data-source-chapter]');
   const selectedChapter=panel?.dataset.sourceChapter ??
    (button.closest('#view-index')?ui.chapter.value:button.closest('#view-named')?ui['named-chapter'].value:'');
-  showReaction(reactions[Number(d.reaction)],button,Number(selectedChapter));
+  const id=Number(d.reaction);
+  const step=conversionAdjacency.get(d.reactionFrom)?.find(reaction=>reaction.id===id);
+  showReaction(step??reactions[id],button,Number(selectedChapter));
  }
  if(d.study) openStudy(d.study,d.compound);
  if(d.studyMode){
@@ -1510,9 +1535,12 @@ for(const tablist of document.querySelectorAll('[role=tablist]')){
  event.preventDefault(); switchView(order[next]); ui['tab-'+order[next]].focus({preventScroll:true});
  });
 }
+ui['route-result'].addEventListener('toggle',event=>{
+ if(event.target.matches('.route-options')&&!ui['view-route'].hidden) syncViewURL('route',{replace:true});
+},true);
 ui['route-form'].addEventListener('submit',event=>{
  event.preventDefault();
- renderRoutes();
+ renderRoutes(Boolean(ui['route-result'].querySelector('.route-options[open]')));
  syncViewURL('route');
  const result=ui['route-result'];
  const {top,height}=result.getBoundingClientRect();
