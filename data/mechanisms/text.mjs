@@ -2164,7 +2164,7 @@ export const mechanismText = {
  "isocyanide-agcn": {
   "title": "Haloalkane to isocyanide",
   "example": "Bromoethane + AgCN (alcoholic)",
-  "height": 1444,
+  "height": 1519,
   "steps": [
    [
     "Nitrogen attacks carbon",
@@ -2176,19 +2176,20 @@ export const mechanismText = {
    ],
    [
     "Net change",
-    "Compare: KCN is ionic. Its carbon end attacks and gives the nitrile CH3CH2CN."
+    "Compare: KCN is ionic. Its carbon end attacks and gives the nitrile CH3CH2CN. An ion with two attacking atoms is called ambident."
    ]
   ],
   "key": "The atom with the free lone pair decides the product.",
   "beyond": [
    "The product is written CH3CH2–N⁺≡C⁻.",
-   "A nucleophile with two possible attacking atoms is called ambident."
+   "Backside SN​2 attack inverts a chiral carbon. Ethyl bromide itself is not chiral.",
+   "Tertiary halides tend to eliminate or ionise instead."
   ]
  },
  "nitroalkane-agno2": {
   "title": "Haloalkane to nitroalkane",
   "example": "Bromoethane + AgNO2",
-  "height": 1641,
+  "height": 1723,
   "steps": [
    [
     "Nitrogen attacks carbon",
@@ -2205,13 +2206,15 @@ export const mechanismText = {
   ],
   "key": "With AgNO2 the new bond is C–N.",
   "beyond": [
-   "The nitro group has two equal N–O bonds. The charges are shared: N is +, and each O carries part of the −."
+   "The nitro group has two equal N–O bonds. N is +, and each O carries part of the −.",
+   "Backside SN​2 attack inverts a chiral carbon. Ethyl bromide itself is not chiral.",
+   "Tertiary halides tend to eliminate or ionise instead."
   ]
  },
  "alkyl-nitrite": {
   "title": "Haloalkane to alkyl nitrite",
   "example": "Bromoethane + KNO2",
-  "height": 1074,
+  "height": 1156,
   "steps": [
    [
     "Oxygen attacks carbon",
@@ -2224,7 +2227,9 @@ export const mechanismText = {
   ],
   "key": "With KNO2 the new bond is C–O.",
   "beyond": [
-   "This is the textbook preference. Real mixtures can contain both products, depending on the halide and the solvent."
+   "This is the textbook preference. Real mixtures can contain both products.",
+   "Backside SN​2 attack inverts a chiral carbon. Ethyl bromide itself is not chiral.",
+   "Tertiary halides tend to eliminate or ionise instead."
   ]
  },
  "carboxylate-alkylation": {
@@ -2250,7 +2255,7 @@ export const mechanismText = {
  "hydride-substitution": {
   "title": "Haloalkane to alkane with LiAlH4",
   "example": "Bromoethane + LiAlH4, dry ether",
-  "height": 1116,
+  "height": 1190,
   "steps": [
    [
     "Hydride attacks carbon",
@@ -2264,6 +2269,7 @@ export const mechanismText = {
   "key": "Halogen is replaced by hydrogen, with the carbon chain unchanged.",
   "beyond": [
    "The aluminium species change as hydrides are used up. The net line shows the simplest count.",
+   "Backside SN​2 attack inverts a chiral carbon. Ethyl bromide itself is not chiral.",
    "Primary halides work best. Tertiary halides mostly eliminate."
   ]
  },
@@ -2314,7 +2320,7 @@ export const mechanismText = {
  "secondary-amine": {
   "title": "Primary to secondary amine",
   "example": "Methylamine + bromoethane, then NaOH",
-  "height": 1553,
+  "height": 1627,
   "steps": [
    [
     "The amine attacks carbon",
@@ -2331,13 +2337,14 @@ export const mechanismText = {
   ],
   "key": "Each alkylation replaces one N–H by N–C.",
   "beyond": [
-   "The product still has a lone pair, so it can react again. A mixture is common unless the amine is in excess."
+   "The product still has a lone pair, so it can react again. A mixture is common unless the amine is in excess.",
+   "Backside SN​2 attack inverts a chiral carbon. Ethyl bromide itself is not chiral."
   ]
  },
  "tertiary-amine": {
   "title": "Secondary to tertiary amine",
   "example": "Dimethylamine + bromoethane, then NaOH",
-  "height": 1587,
+  "height": 1628,
   "steps": [
    [
     "The amine attacks carbon",
@@ -2354,13 +2361,14 @@ export const mechanismText = {
   ],
   "key": "A secondary amine has one N–H, so it can give a tertiary amine.",
   "beyond": [
-   "A tertiary amine can react once more to give a quaternary ammonium salt. That salt has no N–H, so base cannot turn it back into a free amine by removing H⁺."
+   "A tertiary amine can react once more to give a quaternary ammonium salt. That salt has no N–H, so base cannot free an amine by removing H⁺.",
+   "Backside SN​2 attack inverts a chiral carbon. Ethyl bromide itself is not chiral."
   ]
  },
  "benzylic-hydrolysis": {
   "title": "Benzyl chloride to benzyl alcohol",
   "example": "C6H5CH2Cl + aqueous KOH",
-  "height": 1176,
+  "height": 1218,
   "steps": [
    [
     "Hydroxide attacks the CH2",
@@ -2368,18 +2376,19 @@ export const mechanismText = {
    ],
    [
     "Net change",
-    "Benzyl alcohol. Compare: chlorobenzene, with Cl on the ring, does not react under these mild conditions."
+    "Benzyl alcohol. Compare: chlorobenzene, with Cl on the ring, does not react under these mild conditions. Benzylic halides can also react by SN​1, because the ring shares the + charge."
    ]
   ],
   "key": "Cl on the side chain is easy to replace. Cl on the ring is not.",
   "beyond": [
-   "A benzylic halide can also react by SN​1, because the ring shares the + charge of C6H5CH2⁺. Weak nucleophiles and polar protic solvents favour that path."
+   "Weak nucleophiles and polar protic solvents favour the SN​1 path.",
+   "A chiral carbon is inverted by SN​2 and largely racemised by SN​1."
   ]
  },
  "iodide-from-alcohol": {
   "title": "Alcohol to alkyl iodide",
   "example": "Ethanol + NaI, 95% H3PO4, heat",
-  "height": 1469,
+  "height": 1502,
   "steps": [
    [
     "Acid protonates OH",
@@ -2396,13 +2405,13 @@ export const mechanismText = {
   ],
   "key": "Acid makes the leaving group, then iodide substitutes.",
   "beyond": [
-   "Primary alcohols follow SN​2 as drawn. Tertiary alcohols react through a carbocation."
+   "Primary alcohols follow SN​2 as drawn, which inverts a chiral carbon. Tertiary alcohols react through a carbocation."
   ]
  },
  "diazonium-hydrolysis": {
   "title": "Diazonium salt to phenol",
   "example": "Benzenediazonium chloride + warm water",
-  "height": 1774,
+  "height": 1775,
   "steps": [
    [
     "Nitrogen gas leaves",
@@ -2418,12 +2427,12 @@ export const mechanismText = {
    ],
    [
     "Net change",
-    "Phenol."
+    "Phenol. This is why diazonium solutions are kept at 273–278 K and used at once."
    ]
   ],
   "key": "N2 is an excellent leaving group.",
   "beyond": [
-   "This is why diazonium solutions are kept at 273–278 K and used at once. The free phenyl cation is the usual textbook picture."
+   "The free phenyl cation is the usual textbook picture. It is far less stable than a benzyl cation."
   ]
  },
  "balz-schiemann": {
@@ -2460,7 +2469,7 @@ export const mechanismText = {
   "steps": [
    [
     "An electron starts the chain",
-    "One electron turns the diazonium ion into a radical, which loses N2. This radical sequence is a simplified model."
+    "A reducing agent, such as a trace of Cu⁺, gives the first electron. The radical formed loses N2. This radical sequence is a simplified model."
    ],
    [
     "The phenyl radical takes H",
@@ -2514,7 +2523,7 @@ export const mechanismText = {
  "hinsberg-primary": {
   "title": "Hinsberg test: primary amine",
   "example": "Ethylamine + C6H5SO2Cl, aqueous KOH",
-  "height": 2016,
+  "height": 2086,
   "steps": [
    [
     "Nitrogen attacks sulphur",
@@ -2530,18 +2539,18 @@ export const mechanismText = {
    ],
    [
     "Net change",
-    "A clear solution. Adding acid brings back the solid sulphonamide."
+    "A clear solution. Adding acid brings back the solid sulphonamide. p-Toluenesulphonyl chloride behaves in the same way."
    ]
   ],
   "key": "Primary amine: the product still has an acidic N–H, so it dissolves in alkali.",
   "beyond": [
-   "p-Toluenesulphonyl chloride is often used today and behaves in the same way."
+   "The attack on S may go through a short-lived five-bonded intermediate, not shown."
   ]
  },
  "hinsberg-secondary": {
   "title": "Hinsberg test: secondary amine",
   "example": "Diethylamine + C6H5SO2Cl, aqueous KOH",
-  "height": 1656,
+  "height": 1692,
   "steps": [
    [
     "Nitrogen attacks sulphur",
@@ -2564,7 +2573,7 @@ export const mechanismText = {
  "tertiary-amide": {
   "title": "Secondary amine to amide",
   "example": "Dimethylamine + CH3COCl, pyridine",
-  "height": 1969,
+  "height": 2005,
   "steps": [
    [
     "Nitrogen attacks C=O",
@@ -2603,7 +2612,7 @@ export const mechanismText = {
    ],
    [
     "Proton transfers",
-    "Protons move from N to the oxygens. One OH becomes OH2⁺, a good leaving group. These steps are summarised."
+    "Protons move from N to O. An NH4⁺ ion from the salt lends one more, so that water can leave. It is returned at the end."
    ],
    [
     "Water leaves",
@@ -2626,7 +2635,7 @@ export const mechanismText = {
  "phthalic-anhydride": {
   "title": "Phthalic acid to its anhydride",
   "example": "Benzene-1,2-dicarboxylic acid, heat",
-  "height": 1971,
+  "height": 2005,
   "steps": [
    [
     "One OH attacks the next C=O",
@@ -2634,7 +2643,7 @@ export const mechanismText = {
    ],
    [
     "Water leaves",
-    "Proton transfers, not drawn, turn one OH into OH2⁺. A lone pair on the other OH reforms C=O."
+    "A proton borrowed from another COOH group turns one OH into OH2⁺. It is returned at the end. A lone pair on the other OH reforms C=O."
    ],
    [
     "Product: phthalic anhydride",
@@ -2649,7 +2658,7 @@ export const mechanismText = {
  "iodination": {
   "title": "Iodination of benzene",
   "example": "Benzene + I2 with HNO3 (or HIO4)",
-  "height": 2065,
+  "height": 2099,
   "steps": [
    [
     "The oxidant makes an active iodine",
@@ -2665,18 +2674,18 @@ export const mechanismText = {
    ],
    [
     "Product: iodobenzene",
-    "Net change, with [O] for the oxidant: 2 C6H6 + I2 + [O] → 2 C6H5I + H2O."
+    "Net change, with [O] for the oxidant: 2 C6H6 + I2 + [O] → 2 C6H5I + H2O. Compare: fluorine reacts too violently for this method."
    ]
   ],
   "key": "The oxidant also removes HI, which would otherwise reverse the reaction.",
   "beyond": [
-   "Fluorine reacts too violently for this method. Iodine reacts too slowly unless an oxidant is present."
+   "With HNO3 some nitration can also occur, so other oxidants are often preferred."
   ]
  },
  "chlorobenzene-substitution": {
   "title": "Chlorination of chlorobenzene",
   "example": "Chlorobenzene + Cl2, anhydrous FeCl3",
-  "height": 1794,
+  "height": 1828,
   "steps": [
    [
     "The ring attacks chlorine",
@@ -2688,12 +2697,12 @@ export const mechanismText = {
    ],
    [
     "Main product: 1,4-dichlorobenzene",
-    "Some 1,2-dichlorobenzene also forms. Net change: C6H5Cl + Cl2 → C6H4Cl2 + HCl."
+    "Some 1,2-dichlorobenzene also forms. Net change: C6H5Cl + Cl2 → C6H4Cl2 + HCl. Compare: nitration and sulphonation also give mainly the para product."
    ]
   ],
   "key": "Cl slows the ring down by pulling on σ electrons, but its lone pair still directs to ortho and para.",
   "beyond": [
-   "Nitration and sulphonation follow the same pattern, with the para product as the major one."
+   "The para product is favoured over ortho because the two groups are further apart."
   ]
  },
  "gattermann-koch": {
@@ -2725,8 +2734,8 @@ export const mechanismText = {
  },
  "acylation-anhydride": {
   "title": "Friedel–Crafts acylation with an anhydride",
-  "example": "Benzene + (CH3CO)2O, anhydrous AlCl3",
-  "height": 2194,
+  "example": "1. Benzene + (CH3CO)2O, anhydrous AlCl3  2. H2O",
+  "height": 2268,
   "steps": [
    [
     "AlCl3 frees the acylium ion",
@@ -2748,13 +2757,14 @@ export const mechanismText = {
   "key": "The ring bonds to the acyl carbon, and only half of the anhydride is used.",
   "beyond": [
    "The ketone and the acid both bind AlCl3, so more than one mole is needed. Water at the end sets the ketone free.",
+   "The new C=O group deactivates the ring, so only one acyl group goes on.",
    "The acylium ion does not rearrange."
   ]
  },
  "aniline-tribromination": {
   "title": "Aniline with bromine water",
   "example": "Aniline + 3 Br2, water, room temperature",
-  "height": 2115,
+  "height": 2149,
   "steps": [
    [
     "The ring attacks bromine",
@@ -2770,12 +2780,12 @@ export const mechanismText = {
    ],
    [
     "Product: 2,4,6-tribromoaniline",
-    "A white solid. Net change: C6H5NH2 + 3 Br2 → C6H2Br3NH2 + 3 HBr."
+    "A white solid. Net change: C6H5NH2 + 3 Br2 → C6H2Br3NH2 + 3 HBr. Compare: to stop at one Br, protect NH2 as NHCOCH3 first, then hydrolyse."
    ]
   ],
   "key": "NH2 activates the ring so strongly that all ortho and para H atoms are replaced.",
   "beyond": [
-   "To stop at one Br, protect NH2 as NHCOCH3 first, then hydrolyse."
+   "After the first Br goes in, the ring is still far more reactive than benzene."
   ]
  },
  "benzal-chloride-hydrolysis": {
@@ -2816,7 +2826,7 @@ export const mechanismText = {
  "ketal-hydrolysis": {
   "title": "Taking off a ketal",
   "example": "Cyclic ketal of propanone + dilute acid",
-  "height": 2747,
+  "height": 2782,
   "steps": [
    [
     "Acid protonates one oxygen",
@@ -2843,7 +2853,7 @@ export const mechanismText = {
     "Propanone and ethane-1,2-diol."
    ]
   ],
-  "key": "Water and acid undo a ketal. Every step is reversible.",
+  "key": "Every step is reversible, and excess water pushes the balance towards the ketone.",
   "beyond": [
    "Ketals are stable to base, so they can protect a C=O group during a Grignard or LiAlH4 step."
   ]
@@ -2908,8 +2918,8 @@ export const mechanismText = {
  },
  "acid-neutralisation": {
   "title": "Carboxylic acid with a base",
-  "example": "Ethanoic acid + NaOH or NaHCO3",
-  "height": 1566,
+  "example": "Ethanoic acid + NaOH",
+  "height": 1526,
   "steps": [
    [
     "Base takes the O–H proton",
@@ -2921,19 +2931,18 @@ export const mechanismText = {
    ],
    [
     "Net change",
-    "Sodium ethanoate. Adding HCl or H2SO4 reverses this and frees the acid."
+    "Sodium ethanoate. Adding HCl frees the acid again. Compare: NaHCO3 also works and gives off CO2, which most phenols cannot do."
    ]
   ],
   "key": "The acid gives up H⁺ because the carboxylate ion is stabilised by resonance.",
   "beyond": [
-   "With NaHCO3, CO2 bubbles off: CH3COOH + NaHCO3 → CH3COONa + H2O + CO2. Most phenols are too weak to do this.",
-   "Electron-withdrawing groups such as Cl make the acid stronger."
+   "In a phenoxide ion the charge is shared mostly with carbon atoms, not a second oxygen, so phenol is a weaker acid."
   ]
  },
  "peptide-bond": {
   "title": "Making a peptide bond",
   "example": "Two glycine molecules (simplified)",
-  "height": 1992,
+  "height": 2026,
   "steps": [
    [
     "N attacks the C=O of the next acid",
@@ -2941,7 +2950,7 @@ export const mechanismText = {
    ],
    [
     "Proton transfers",
-    "Protons move from N to O. One OH becomes OH2⁺. These steps are summarised."
+    "Protons move from N to O. Another COOH group lends one more, so that water can leave. It is returned at the end."
    ],
    [
     "Water leaves",
@@ -2995,7 +3004,7 @@ export const mechanismText = {
  "zwitterion": {
   "title": "Amino acid to zwitterion",
   "example": "Glycine in water",
-  "height": 1474,
+  "height": 1434,
   "steps": [
    [
     "The COOH group gives up H⁺",
@@ -3007,13 +3016,12 @@ export const mechanismText = {
    ],
    [
     "Net change",
-    "The zwitterion has both charges, but no overall charge."
+    "The zwitterion has no overall charge. In strong acid the ion is ⁺H3NCH2COOH, and in strong alkali H2NCH2COO⁻."
    ]
   ],
   "key": "An acid group and a basic group in one molecule neutralise each other.",
   "beyond": [
-   "In strong acid the ion is ⁺H3NCH2COOH. In strong alkali it is H2NCH2COO⁻.",
-   "At the isoelectric pH the molecule does not move in an electric field."
+   "At the isoelectric pH the amino acid does not move in an electric field."
   ]
  },
  "glycoside-hydrolysis": {
@@ -3093,7 +3101,7 @@ export const mechanismText = {
     "Polythene. Each C=C becomes a C–C single bond in the chain."
    ]
   ],
-  "key": "One π bond is used to make one new σ bond, again and again.",
+  "key": "Each new σ bond is stronger than the π bond it replaces, so the chain keeps growing.",
   "beyond": [
    "High pressure and radicals give branched, low-density polythene. Ziegler–Natta catalysts work by a different path and give the straighter, high-density form."
   ]
@@ -3121,7 +3129,7 @@ export const mechanismText = {
    ],
    [
     "Net change",
-    "1,2,3,4,5,6-Hexachlorocyclohexane (BHC). Its gamma isomer is the insecticide gammaxene or lindane."
+    "1,2,3,4,5,6-Hexachlorocyclohexane (BHC). Its gamma isomer is the insecticide gammaxane (lindane)."
    ]
   ],
   "key": "Light gives addition by radicals. FeCl3 in the dark gives substitution.",
@@ -3155,7 +3163,7 @@ export const mechanismText = {
  "kolbe-electrolysis": {
   "title": "Kolbe electrolysis",
   "example": "Aqueous sodium ethanoate, electric current",
-  "height": 2051,
+  "height": 2084,
   "steps": [
    [
     "Anode: the ion loses an electron",
@@ -3175,18 +3183,18 @@ export const mechanismText = {
    ],
    [
     "Net change",
-    "Ethane. The new chain has twice the carbons of R in RCOO⁻."
+    "Ethane. Methane cannot be made this way, because two R groups always join."
    ]
   ],
   "key": "Two R groups join after each loses CO2, so the product has an even number of carbons.",
   "beyond": [
-   "Two different carboxylates give a mixture of three alkanes. Methane cannot be made this way."
+   "Two different carboxylates give a mixture of three alkanes, so the method suits symmetrical products."
   ]
  },
  "phenol-acylation": {
   "title": "Phenol to an ester",
   "example": "Phenol + CH3COCl, pyridine",
-  "height": 1948,
+  "height": 2051,
   "steps": [
    [
     "The phenol oxygen attacks C=O",
@@ -3202,12 +3210,12 @@ export const mechanismText = {
    ],
    [
     "Net change",
-    "Phenyl ethanoate. Pyridine takes up the HCl, which moves the reaction forward."
+    "Phenyl ethanoate. Pyridine takes up the HCl, which moves the reaction forward. An acid anhydride also works."
    ]
   ],
   "key": "The O–H bond breaks, and the C–O bond of phenol stays.",
   "beyond": [
-   "An acid anhydride works too, usually with acid as the catalyst."
+   "Phenol is a weaker nucleophile than an alcohol, because its O lone pair is shared with the ring. Phenoxide reacts faster."
   ]
  },
  "alkene-hx": {
