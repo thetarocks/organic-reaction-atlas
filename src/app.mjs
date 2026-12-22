@@ -813,10 +813,10 @@ function renderRoutes(){
  const heading=workedRoute?esc(workedRoute.ref)+' · ':example?'Worked example · ':'';
  const stepCount=count=>`${count} ${count===1?'step':'steps'}`;
  const comparisonStep=step=>`<li><button type="button" class="route-comparison-step" data-reaction="${step.id}" aria-label="${esc('Open '+step.name+' to '+byId[step.to].name)}"><strong>${esc(byId[step.to].name)} <span aria-hidden="true">↗</span></strong>${reactionPartner(step)}<span>${chemical(step.partnerConditions||step.reagent)}</span></button>${reactionCaution(step)}</li>`;
- const comparison=results.length<2?'':`<details class="route-options"><summary>Compare ${results.length} routes</summary><div class="route-comparison">${results.map((path,index)=>
-  `<section><h4>${index===0?'Shown above':`Alternative ${index}`} · ${stepCount(path.length)}</h4><ol>${path.map(comparisonStep).join('')}</ol></section>`
+ const comparison=results.length<2?'':`<details class="route-options"><summary><span class="route-compare-label">Compare ${results.length} routes</span><span class="route-diagram-label">Back to route diagram</span></summary><div class="route-comparison">${results.map((path,index)=>
+  `<section><h4>${index===0?'Main route':`Alternative ${index}`} · ${stepCount(path.length)}</h4><ol>${path.map(comparisonStep).join('')}</ol></section>`
  ).join('')}</div></details>`;
- ui['route-result'].innerHTML=`<div class="route-card"><h3>${heading}${stepCount(route.length)}</h3><div class="flow">${flowNode(byId[route[0].from],true,route[0].requires)}${route.map(r=>flowEdge(r)+flowNode(byId[r.to],true,r.produces)).join('')}</div><ol class="route-notes">${route.map(r=>`<li><b>${esc(r.name)}.</b> ${chemical(r.note)}${reactionPartner(r)}${reactionCaution(r)}</li>`).join('')}</ol>${workedRoute?`<button class="more" type="button" data-clear-worked>Show all routes for this pair</button>`:''}</div>${comparison}`;
+ ui['route-result'].innerHTML=`<div class="route-card"><h3>${heading}${stepCount(route.length)}</h3>${comparison}<div class="route-diagram"><div class="flow">${flowNode(byId[route[0].from],true,route[0].requires)}${route.map(r=>flowEdge(r)+flowNode(byId[r.to],true,r.produces)).join('')}</div><ol class="route-notes">${route.map(r=>`<li><b>${esc(r.name)}.</b> ${chemical(r.note)}${reactionPartner(r)}${reactionCaution(r)}</li>`).join('')}</ol>${workedRoute?`<button class="more" type="button" data-clear-worked>Show all routes for this pair</button>`:''}</div></div>`;
 }
 function usePreset(a,b,exercise){
  workedRoute=exercise;
@@ -902,10 +902,11 @@ function closeReactionDetails(){
  }
 }
 
-function showReaction(r, anchor, selectedChapter){
+function showReaction(r, anchor, selectedChapter, fromComparison=false){
  dialogAnchor=anchor;
  ui['dialog-title'].textContent=r.name;
- ui['dialog-body'].innerHTML=`${reactionScheme(r)}${reactionQuickRules(r)}<p>${chemical(r.note)}</p>${reactionCaution(r)}${mechanismMarkup(r)}${reactionChapter(r, selectedChapter)}<button type="button" class="more show-on-map" data-show-reaction="${r.id}">Show line on map</button>${revisionMarkup(r,true)}${schemeKey}`;
+ const back=fromComparison?`<button class="more" type="button" data-compare-back="${r.id}">← Back to comparison</button>`:'';
+ ui['dialog-body'].innerHTML=`${back}${reactionScheme(r)}${reactionQuickRules(r)}<p>${chemical(r.note)}</p>${reactionCaution(r)}${mechanismMarkup(r)}${reactionChapter(r, selectedChapter)}<button type="button" class="more show-on-map" data-show-reaction="${r.id}">Show line on map</button>${revisionMarkup(r,true)}${schemeKey}`;
  openReactionDetails();
 }
 function showConnection(link,anchor){
@@ -1178,12 +1179,16 @@ function renderCoverage(){
   return `<details class="coverage-unit" ${q||chapter?'open':''}><summary>${esc(chapterLabel(n))} · ${notes.length} topics</summary><div class="coverage-cards">${notes.map(note=>coverageCard(note)).join('')}</div></details>`;
  }).join(''):'<p class="empty">No checklist topics match this search.</p>';
 }
-function showReductionComparison(anchor){
+function showReductionComparison(anchor, returnTo){
  dialogAnchor=anchor;
  const methods=reactions.filter(r=>r.from==='ket'&&r.to==='alkane'&&/Clemmensen|Wolff/.test(r.name));
  ui['dialog-title'].textContent='Clemmensen vs. Wolff–Kishner';
- ui['dialog-body'].innerHTML=`<p>Both replace C=O with two hydrogen atoms. A ketone gives a –CH₂– unit. For an aldehyde, the terminal –CHO becomes –CH₃.</p>${methods.map(r=>`<article class="method-card"><h4>${esc(r.name)} · ${r.name.startsWith('Clemmensen')?'acidic':'basic'} medium</h4>${reactionScheme(r)}<p>${chemical(r.note)}</p>${mechanismMarkup(r)}${reactionChapter(r)}${revisionMarkup(r)}</article>`).join('')}${schemeKey}`;
- openReactionDetails();
+ ui['dialog-body'].innerHTML=`<p>Both convert a ketone’s C=O to –CH₂–. An aldehyde’s terminal –CHO becomes –CH₃.</p>
+ <div class="reduction-comparison">${methods.map(r=>`<section><h3>${esc(r.name)}</h3><p class="comparison-medium">${r.name.startsWith('Clemmensen')?'Acidic':'Basic'} medium</p>
+ <p class="comparison-reagents">${reagentLines(r.reagent)}</p>
+ <button class="more" type="button" data-compare-reaction="${r.id}" aria-label="Open ${esc(r.name)} details">Reaction details ↗</button></section>`).join('')}</div>`;
+ if(returnTo) ui['dialog-body'].querySelector(`[data-compare-reaction="${returnTo}"]`)?.focus();
+ else openReactionDetails();
 }
 
 function renderNamedReactions(){
@@ -1259,9 +1264,11 @@ function renderTestPair(left,right,[test,first,second,same,example]){
  const [, , ,reagent, , ,reaction,from]=identificationTests.find(entry=>entry[1]===test);
  const entry=reactions.find(r=>r.name===reaction&&(!(example||from)||r.from===(example||from)));
  const verdict=same?'Same observation · does not distinguish this pair':'Distinguishes this pair';
- return `<article class="test-card"><h3>${esc(test)}</h3><p class="pair-verdict ${same?'same':''}">${verdict}</p><dl><div><dt>Reagent</dt><dd>${chemical(reagent)}</dd></div>
- <div><dt>${esc(left)}</dt><dd>${chemical(first)}</dd></div><div><dt>${esc(right)}</dt><dd>${chemical(second)}</dd></div></dl>
- ${entry?`<button class="more" type="button" data-reaction="${entry.id}">Open related reaction ↗</button>`:''}</article>`;
+ return `<section class="test-pair-row"><h3>${esc(test)}</h3><p class="pair-verdict ${same?'same':''}">${verdict}</p>
+ <p class="comparison-reagents">${chemical(reagent)}</p>
+ <dl class="test-pair-observations"><div><dt>${esc(left)}</dt><dd>${chemical(first)}</dd></div>
+ <div><dt>${esc(right)}</dt><dd>${chemical(second)}</dd></div></dl>
+ ${entry?`<button class="more" type="button" data-reaction="${entry.id}">Open related reaction ↗</button>`:''}</section>`;
 }
 function matchingIdentificationTests(query,group){
  return identificationTests.filter(test=>{
@@ -1385,6 +1392,12 @@ document.addEventListener('click',event=>{
   if(d.studyMode==='reagent') ui['study-reagent'].focus();
  }
  if(d.compare==='carbonyl') showReductionComparison(button);
+ if(d.compareReaction) showReaction(reactions[Number(d.compareReaction)],dialogAnchor,undefined,true);
+ if(d.compareBack){
+  flushRevisionDrafts();
+  releaseRevisionPictures();
+  showReductionComparison(dialogAnchor,d.compareBack);
+ }
  if(d.close!==undefined) detail.close();
  if(d.mapMode){
   setPathOverview(false);

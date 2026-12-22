@@ -61,4 +61,15 @@ test('explicit co-reactants work from either input and retain the required partn
   assert.equal(ester[0].with, 'acetic');
   const [grignard] = findRoutes('methylbromide', 'phenylethanol', {adjacency: graph});
   assert.equal(grignard.at(-1).with, 'benzaldehyde');
+  for (const [left, right, product, id] of [
+    ['benzoylchloride', 'benzene', 'benzophenone', 238],
+    ['benzaldehyde', 'phenylmgbr', 'diphenylmethanol', 242],
+    ['phenylmgbr', 'acetaldehyde', 'phenylethanol', 245],
+  ]) {
+    for (const [start, partner] of [[left, right], [right, left]]) {
+      const route = findRoutes(start, product, {adjacency: graph}).find(steps => steps[0].id === id);
+      assert.equal(route?.length, 1);
+      assert.equal(route[0].with, partner);
+    }
+  }
 });

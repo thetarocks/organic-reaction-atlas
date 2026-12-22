@@ -10,6 +10,8 @@
 #quiz-round { margin-top: 1rem; }
 .quiz-card { background: var(--white); border: 1px solid var(--line); border-radius: 14px; padding: clamp(.85rem, 3vw, 1.6rem); }
 .quiz-progress { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .3rem 1rem; }
+.quiz-procedure { margin:.75rem 0; padding-inline-start:1.45rem; }
+.quiz-procedure li { padding-block:.2rem; overflow-wrap:anywhere; }
 .quiz-prompt { margin-top: .75rem; font-size: clamp(1.15rem, 2.7vw, 1.45rem); line-height: 1.35; scroll-margin-top: calc(var(--atlas-nav-height, 0px) + 12px); }
 .quiz-source-line { margin-top: .3rem; }
 .quiz-scheme { display: grid; grid-template-columns: minmax(0, 1fr) fit-content(45%) minmax(0, 1fr); align-items: center; gap: .5rem; margin-block: .8rem; padding: .7rem; background: var(--sky); border: 1px solid var(--line); border-radius: 9px; }
