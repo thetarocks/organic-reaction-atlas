@@ -61,15 +61,10 @@ add('nitro-reduction','Nitrobenzene to aniline','Nitrobenzene: 1. Sn / HCl  2. N
  twoLine('Net change of the acid step','2 C6H5NO2 + 3 Sn + 14 HCl','→ 2 C6H5NH3^+ Cl^− + 3 SnCl4 + 4 H2O','Aniline is freed by NaOH. Fe/HCl is a classical method (only a little HCl is needed, because the FeCl2 formed hydrolyses and gives HCl back). Modern industrial production of aniline mainly uses catalytic hydrogenation of nitrobenzene.')
  ],'Six electrons are needed for each NO2 group: NO2 → NO → NHOH → NH2.','Nitrosobenzene and N-phenylhydroxylamine are intermediates that do not build up in acid. In neutral solution the reaction can be stopped at the hydroxylamine.');
 
-/* 7 chloroform and air */
-add('chloroform-oxidation','Chloroform to phosgene','CHCl3 + O2, light',[
- step('Initiation: light makes radicals','Light splits a few C–Cl bonds evenly.',142,formula('CHCl3 → •CHCl2 + Cl•')),
- step('A chlorine atom takes H','Half-headed arrows move one electron each.',160,g=>{const c=g.at(150,110,'Cl','f',lg),p=g.rad(c,0,32,lg),h=g.at(340,110,'H'),k=g.at(470,110,'CCl3'),m=g.b(h,k);g.fh([p[0],p[1]-3],[252,86],10);g.fh([m.x-6,m.y-9],[270,86],-24,-1);g.fh([m.x+6,m.y-9],[474,82],14,1);},['','− HCl']),
- step('Propagation: O2 joins','The new radical bonds to one end of O2.',160,g=>{const c=g.at(170,110,'Cl3C','l'),p=g.rad(c,0,28),a=g.at(350,110,'O','f',nu),b=g.at(470,110,'O','f',nu),m=g.b(a,b,2);g.fh([p[0],p[1]-3],[262,86],8);g.fh([m.x-8,m.y-12],[280,84],-26,-1);g.fh([m.x+8,m.y-12],[474,82],12,1);}),
- step('Propagation: H is taken','A new •CCl3 radical forms, so the chain goes on.',142,formula('Cl3C–O–O• + CHCl3 → Cl3C–O–O–H + •CCl3','',27)),
- step('The peroxide breaks down','Cl3C–O–O–H is unstable. The other products include HCl and Cl2.',142,formula('Cl3C–O–O–H → O=CCl2 + other products','',28)),
- answer('Net change','2 CHCl3 + O2 → 2 COCl2 + 2 HCl','Phosgene, a very poisonous gas. This is the textbook equation and leaves out side products.')
- ],'The chain needs O2 and is started by light, so chloroform is kept in full, closed, dark bottles.','A little ethanol is often added. It slows the decomposition and removes phosgene.');
+/* 7 storage safety */
+add('chloroform-oxidation','Chloroform storage safety','CHCl3',[
+ {h:'Why storage matters',cap:'Chloroform can form highly toxic phosgene on exposure to air and light.',H:0,end:1,d(){}}
+ ],'Keep the container tightly closed and protected from light.','Follow the storage instructions in the supplier’s safety data sheet.');
 
 /* 8-9 nucleic acids */
 add('phosphodiester-link','Joining two nucleotides','3′-OH of the chain + a nucleoside triphosphate',[

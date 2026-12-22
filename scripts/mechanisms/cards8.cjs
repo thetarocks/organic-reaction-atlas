@@ -80,7 +80,7 @@ add('acid-neutralisation','Carboxylic acid with a base','Ethanoic acid + NaOH',[
   const p=d(170,2,1);g.ch('−',286,114,lg);g.ar(g.lp(p.r,-90,27,lg),[p.n.x,p.n.y-10],-18);g.ar([p.m.x-10,p.m.y],[148,56],20);d(520,1,2);g.ch('−',550,22,lg);
   g.ln(334,140,372,140);for(const[x,k]of[[324,1],[382,-1]])g.o.push(`<path d="M${x} 140 l${15*k} -8 v16Z" fill="${ink}"/>`);}),
  answer('Net change','CH3COOH + NaOH → CH3COONa + H2O','Sodium ethanoate. Adding HCl frees the acid again. Compare: NaHCO3 also works and gives off CO2, which most phenols cannot do.')
- ],'The acid gives up H^+ because the carboxylate ion is stabilised by resonance.','In a phenoxide ion the charge is shared mostly with carbon atoms, not a second oxygen, so phenol is a weaker acid.');
+ ],'The acid gives up H^+ because the carboxylate ion is stabilised by resonance.','In phenoxide, most of the negative charge stays on oxygen and some spreads into the ring. In a carboxylate, two oxygens share the charge equally.');
 
 /* 11-14 biomolecules */
 add('peptide-bond','Making a peptide bond','Two glycine molecules (simplified)',[

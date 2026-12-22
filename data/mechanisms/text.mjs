@@ -1091,7 +1091,7 @@ export const mechanismText = {
    ],
    [
     "Water work-up (formal count)",
-    "This line only counts electrons and protons. No free N2− ion is present: N is bonded to aluminium until water replaces those bonds with N–H."
+    "This line only counts electrons and protons. No free N²⁻ ion is present: N is bonded to aluminium until water replaces those bonds with N–H."
    ],
    [
     "Product",
@@ -1278,7 +1278,7 @@ export const mechanismText = {
  "acid-socl2": {
   "title": "Acid chloride formation with SOCl2",
   "example": "Ethanoic acid + SOCl2",
-  "height": 2913,
+  "height": 2947,
   "steps": [
    [
     "The OH oxygen attacks sulphur",
@@ -1290,11 +1290,11 @@ export const mechanismText = {
    ],
    [
     "The O–H proton is lost",
-    "An acyl chlorosulfite forms. The H⁺ and the Cl⁻ from step 2 stay in the mixture as HCl."
+    "An acyl chlorosulfite forms. We show the proton separately for bookkeeping. Chloride from step 2 attacks next."
    ],
    [
     "Chloride attacks the carbonyl carbon",
-    "This is the Cl⁻ set free in step 2. The C=O π pair moves to oxygen."
+    "Chloride adds to the acyl group. The C=O π pair moves to oxygen."
    ],
    [
     "SO2 and Cl⁻ leave",
@@ -1421,7 +1421,7 @@ export const mechanismText = {
    ],
    [
     "Products",
-    "Cr goes from +6 to +4. Further steps reduce it to green Cr3+."
+    "Cr goes from +6 to +4. Further steps reduce it to green Cr³⁺."
    ]
   ],
   "key": "The key step is loss of the C–H next to oxygen.",
@@ -2918,7 +2918,7 @@ export const mechanismText = {
    ],
    [
     "Products",
-    "Ethanoic acid. Cr goes from +6 to +4 here, and later steps give green Cr3+."
+    "Ethanoic acid. Cr goes from +6 to +4 here, and later steps give green Cr³⁺."
    ]
   ],
   "key": "The hydrate has an O–H and a C–H on the same carbon, so it is oxidised like an alcohol.",
@@ -2929,7 +2929,7 @@ export const mechanismText = {
  "acid-neutralisation": {
   "title": "Carboxylic acid with a base",
   "example": "Ethanoic acid + NaOH",
-  "height": 1526,
+  "height": 1559,
   "steps": [
    [
     "Base takes the O–H proton",
@@ -2946,7 +2946,7 @@ export const mechanismText = {
   ],
   "key": "The acid gives up H⁺ because the carboxylate ion is stabilised by resonance.",
   "beyond": [
-   "In a phenoxide ion the charge is shared mostly with carbon atoms, not a second oxygen, so phenol is a weaker acid."
+   "In phenoxide, most of the negative charge stays on oxygen and some spreads into the ring. In a carboxylate, two oxygens share the charge equally."
   ]
  },
  "peptide-bond": {
@@ -3077,7 +3077,7 @@ export const mechanismText = {
   "steps": [
    [
     "The carbide ion takes a proton",
-    "CaC2 contains Ca2+ and the ion ⁻C≡C⁻, which is a strong base."
+    "CaC2 contains Ca²⁺ and the ion ⁻C≡C⁻, which is a strong base."
    ],
    [
     "The second carbon does the same",
@@ -3431,38 +3431,18 @@ export const mechanismText = {
   ]
  },
  "chloroform-oxidation": {
-  "title": "Chloroform to phosgene",
-  "example": "CHCl3 + O2, light",
-  "height": 2309,
+  "title": "Chloroform storage safety",
+  "example": "CHCl3",
+  "height": 547,
   "steps": [
    [
-    "Initiation: light makes radicals",
-    "Light splits a few C–Cl bonds evenly."
-   ],
-   [
-    "A chlorine atom takes H",
-    "Half-headed arrows move one electron each."
-   ],
-   [
-    "Propagation: O2 joins",
-    "The new radical bonds to one end of O2."
-   ],
-   [
-    "Propagation: H is taken",
-    "A new •CCl3 radical forms, so the chain goes on."
-   ],
-   [
-    "The peroxide breaks down",
-    "Cl3C–O–O–H is unstable. The other products include HCl and Cl2."
-   ],
-   [
-    "Net change",
-    "Phosgene, a very poisonous gas. This is the textbook equation and leaves out side products."
+    "Why storage matters",
+    "Chloroform can form highly toxic phosgene on exposure to air and light."
    ]
   ],
-  "key": "The chain needs O2 and is started by light, so chloroform is kept in full, closed, dark bottles.",
+  "key": "Keep the container tightly closed and protected from light.",
   "beyond": [
-   "A little ethanol is often added. It slows the decomposition and removes phosgene."
+   "Follow the storage instructions in the supplier’s safety data sheet."
   ]
  },
  "phosphodiester-link": {
@@ -3486,7 +3466,7 @@ export const mechanismText = {
   "key": "The link is a phosphodiester: one phosphorus atom with two ester C–O–P bonds.",
   "beyond": [
    "DNA and RNA chains both grow in this way, from the 5′ end to the 3′ end.",
-   "In cells an enzyme and Mg2+ ions hold the groups in place, and later hydrolysis of the diphosphate to two phosphate ions drives the reaction."
+   "In cells an enzyme and Mg²⁺ ions hold the groups in place, and later hydrolysis of the diphosphate to two phosphate ions drives the reaction."
   ]
  },
  "rna-hydrolysis": {
@@ -3872,7 +3852,7 @@ export const mechanismText = {
   ],
   "key": "Acid makes C=O more positive; water leaves from the tetrahedral intermediate. Every step is reversible.",
   "beyond": [
-   "A labelling test shows where the oxygens go. With ethanol labelled with 18O, the 18O ends up in the ester, not in the water. So the water’s oxygen comes from the acid, and the ester keeps the oxygen of the alcohol.",
+   "A labelling test shows where the oxygens go. With ethanol labelled with ¹⁸O, the ¹⁸O ends up in the ester, not in the water. So the water’s oxygen comes from the acid, and the ester keeps the oxygen of the alcohol.",
    "Run backwards, the same steps are acid-catalysed ester hydrolysis. Excess alcohol or removing water pushes the equilibrium towards the ester."
   ]
  },
@@ -3996,7 +3976,7 @@ export const mechanismText = {
    ],
    [
     "Step 5: hydrolysis (summarised)",
-    "OH⁻ adds to the N=C=O carbon, and CO2 is lost from the carbamate. In the basic solution CO2 is held as carbonate. Net: CH3NCO + 2 OH⁻ → CH3NH2 + CO32−."
+    "OH⁻ adds to the N=C=O carbon, and CO2 is lost from the carbamate. In the basic solution CO2 is held as carbonate. Net: CH3NCO + 2 OH⁻ → CH3NH2 + CO3²⁻."
    ],
    [
     "Product: methanamine (one carbon fewer)",

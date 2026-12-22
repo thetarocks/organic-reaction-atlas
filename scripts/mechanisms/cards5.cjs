@@ -212,8 +212,8 @@ function loseCl(g,left){
 add('acid-socl2','Acid chloride formation with SOCl2','Ethanoic acid + SOCl2',[
  step('The OH oxygen attacks sulphur','One S=O π pair moves to oxygen.',265,g=>attackS(g,'CH3CO')),
  step('Chloride leaves','S=O reforms and one Cl leaves with its bond pair.',265,g=>loseCl(g,'CH3CO'),['','− Cl^−']),
- step('The O–H proton is lost','An acyl chlorosulfite forms. The H^+ and the Cl^− from step 2 stay in the mixture as HCl.',146,formula('CH3C(=O)–O–S(=O)Cl  +  H^+  +  Cl^−')),
- step('Chloride attacks the carbonyl carbon','This is the Cl^− set free in step 2. The C=O π pair moves to oxygen.',292,g=>{const a=S(g,{u:['O',2,lg],l:['H3C'],r:['OS(O)Cl']});below(g,'Cl','−',lg);pi(g,a.mu,a.u);}),
+ step('The O–H proton is lost','An acyl chlorosulfite forms. We show the proton separately for bookkeeping. Chloride from step 2 attacks next.',146,formula('CH3C(=O)–O–S(=O)Cl  +  H^+  +  Cl^−')),
+ step('Chloride attacks the carbonyl carbon','Chloride adds to the acyl group. The C=O π pair moves to oxygen.',292,g=>{const a=S(g,{u:['O',2,lg],l:['H3C'],r:['OS(O)Cl']});below(g,'Cl','−',lg);pi(g,a.mu,a.u);}),
  step('SO2 and Cl^− leave','C=O reforms. The C–O pair moves to make S=O. A new Cl^− leaves S and pairs with the H^+ from step 3 as HCl.',280,g=>{
   const c=g.at(250,142,'C'),o=g.at(250,48,'O','f',lg),o2=g.at(380,142,'O','f',lg),s=g.at(490,142,'S'),cl=g.at(600,142,'Cl','f',lg);
   g.b(g.at(140,142,'H3C','l'),c);g.b(c,g.at(250,236,'Cl','f',nu));const co=g.b(c,o),x=g.b(c,o2),os=g.b(o2,s),sc=g.b(s,cl);g.b(s,g.at(490,48,'O','f',lg),2);g.ch('−',282,22,lg);
