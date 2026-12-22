@@ -109,7 +109,7 @@
   <form id="quiz-settings" class="quiz-settings">
    <label class="search">Topic<select id="quiz-topic"></select></label>
    <label class="search">Questions<select id="quiz-mode"><option value="all">All questions</option><option value="edge">Edge cases only</option><option value="multi">Multi-step conversions</option><option value="multi-pyq">Multi-step JEE Main PYQs</option><option value="extension">JEE extensions only</option></select></label>
-   <div class="quiz-settings-actions"><button type="submit" class="primary" id="quiz-start">Start quiz</button><button type="button" class="more" id="quiz-new-round" hidden>Start new round</button></div>
+   <div class="quiz-settings-actions"><button type="submit" class="primary" id="quiz-start">Start quiz</button><button type="button" class="more" id="quiz-new-round" hidden>Start new round</button><button type="button" class="more" id="quiz-resume-round" hidden>Resume saved round</button></div>
   </form>
   <p id="quiz-pool" class="quiz-meta" role="status"></p>
   <div id="quiz-round" hidden></div>
@@ -156,7 +156,7 @@
 <section class="panel" role="tabpanel" id="view-tests" aria-labelledby="tab-tests" hidden>
 <div class="section-head"><div><h2>Identification tests</h2><p>Compare reagents, positive observations, and what distinguishes similar compounds.</p></div></div>
 <div class="study-panel">
-<details class="test-comparison"><summary>Compare two compounds</summary><label class="search">Choose a pair<select id="test-pair"></select></label></details>
+<details class="test-comparison" id="test-comparison"><summary>Compare two compounds</summary><label class="search">Choose a pair<select id="test-pair"></select></label></details>
 <div class="reference-filters"><label class="search">Search by compound, test or observation<input type="search" id="tests-search" placeholder="e.g. benzaldehyde, Tollens, silver mirror" autocomplete="off"></label><label class="search">Compound class<select id="tests-group"></select></label></div>
 <div id="test-pair-result" aria-live="polite"></div>
 <p class="reference-count" id="tests-count" aria-live="polite"></p><div class="test-grid" id="tests-result"></div>

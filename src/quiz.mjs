@@ -9,6 +9,7 @@ export function initializeQuiz({ui, byId, atlasToolbar, structureImage, syncView
   const pool = ui['quiz-pool'];
   const startButton = ui['quiz-start'];
   const newRoundButton = ui['quiz-new-round'];
+  const resumeButton = ui['quiz-resume-round'];
   const restartDialog = ui['quiz-restart'];
   let pendingReplacement;
   const guideSearch = ui['quiz-guide-search'];
@@ -33,6 +34,7 @@ export function initializeQuiz({ui, byId, atlasToolbar, structureImage, syncView
   let exam;
   let view = 'practice';
   let questions = [];
+  let roundFilters;
   let position = 0;
   let results = [];
   let review = false;
@@ -82,7 +84,7 @@ export function initializeQuiz({ui, byId, atlasToolbar, structureImage, syncView
     const state = {
       ids: questions.map(question => question.id), position, review, pending,
       results: results.map(({answer, correct}) => ({answer, correct})),
-      topic: topic.value, mode: mode.value
+      topic: topic.value, mode: mode.value, roundFilters
     };
     const key = roundKey(exam);
     const previous = readSaved(key);
@@ -238,14 +240,16 @@ export function initializeQuiz({ui, byId, atlasToolbar, structureImage, syncView
     syncTimer = setTimeout(() => void syncNow().catch(() => {}), 180);
   }
 
+  function matchesFilters(question) {
+    if (question.exam !== exam || (topic.value && topic.value !== question.topic)) return false;
+    if (mode.value === 'extension') return question.extension;
+    if (mode.value === 'multi-pyq') return question.multiStep && quizData.references[question.id].kind === 'Adapted JEE Main PYQ';
+    if (mode.value === 'multi') return question.multiStep;
+    return mode.value === 'all' || question.edgeCase;
+  }
+
   function available() {
-    return quizData.questions.filter(question => {
-      if (question.exam !== exam || (topic.value && topic.value !== question.topic)) return false;
-      if (mode.value === 'extension') return question.extension;
-      if (mode.value === 'multi-pyq') return question.multiStep && quizData.references[question.id].kind === 'Adapted JEE Main PYQ';
-      if (mode.value === 'multi') return question.multiStep;
-      return mode.value === 'all' || question.edgeCase;
-    });
+    return quizData.questions.filter(matchesFilters);
   }
 
   function shuffle(values) {
@@ -261,6 +265,7 @@ export function initializeQuiz({ui, byId, atlasToolbar, structureImage, syncView
     if (!selected.length) return;
     forget(draftKey(exam));
     questions = selected;
+    roundFilters = {topic: topic.value, mode: mode.value};
     position = 0;
     results = [];
     review = isReview;
@@ -437,14 +442,25 @@ export function initializeQuiz({ui, byId, atlasToolbar, structureImage, syncView
     return position < questions.length;
   }
 
+  function canResumeSelectedRound() {
+    return hasActiveRound()
+      && (!roundFilters || (roundFilters.topic === topic.value && roundFilters.mode === mode.value))
+      && questions.every(matchesFilters);
+  }
+
   function updatePool() {
     const total = available().length;
     const active = hasActiveRound();
-    pool.textContent = total ? `${total} available · ${Math.min(total, 10)} per round` : 'No questions match these filters.';
-    startButton.textContent = active ? 'Resume quiz' : 'Start quiz';
-    startButton.disabled = !active && !total;
-    newRoundButton.hidden = !active;
+    const resume = canResumeSelectedRound();
+    const differentRound = active && !resume;
+    const count = total ? `${total} available · ${Math.min(total, 10)} per round` : 'No questions match these filters.';
+    pool.textContent = differentRound ? count + ' · Saved round uses different questions.' : count;
+    startButton.textContent = resume ? 'Resume quiz' : mode.value === 'multi-pyq' ? 'Start PYQ round' :
+      differentRound ? 'Start round with these filters' : 'Start quiz';
+    startButton.disabled = !resume && !total;
+    newRoundButton.hidden = !resume;
     newRoundButton.disabled = !total;
+    resumeButton.hidden = !differentRound;
   }
 
   function examAttempts() {
@@ -512,7 +528,7 @@ export function initializeQuiz({ui, byId, atlasToolbar, structureImage, syncView
   function selectExam(next) {
     if (!Object.hasOwn(quizData.exams, next)) next = 'jee';
     if (next === exam) return;
-    if (exam) sessions.set(exam, {questions, position, results, review, pending, nodes: [...round.childNodes],
+    if (exam) sessions.set(exam, {questions, position, results, review, pending, roundFilters, nodes: [...round.childNodes],
       topic: topic.value, mode: mode.value});
     exam = next;
     const saved = sessions.get(exam) || loadRound();
@@ -538,6 +554,7 @@ export function initializeQuiz({ui, byId, atlasToolbar, structureImage, syncView
 
   function restoreRound(saved) {
     questions = saved?.questions ?? [];
+    roundFilters = saved?.roundFilters;
     position = saved?.position ?? 0;
     results = saved?.results ?? [];
     review = saved?.review ?? false;
@@ -556,10 +573,11 @@ export function initializeQuiz({ui, byId, atlasToolbar, structureImage, syncView
 
   ui['quiz-settings'].addEventListener('submit', event => {
     event.preventDefault();
-    if (hasActiveRound()) focusQuestion();
-    else start(shuffle(available()).slice(0, 10));
+    if (canResumeSelectedRound()) focusQuestion();
+    else requestRound(shuffle(available()).slice(0, 10));
   });
   newRoundButton.addEventListener('click', () => requestRound(shuffle(available()).slice(0, 10)));
+  resumeButton.addEventListener('click', focusQuestion);
   restartDialog.addEventListener('cancel', () => { pendingReplacement = undefined; });
   restartDialog.querySelector('form').addEventListener('submit', event => {
     event.preventDefault();
