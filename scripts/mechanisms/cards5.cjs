@@ -49,7 +49,7 @@ add('wolff-kishner','Wolff–Kishner reduction','Propanone hydrazone + KOH, ethy
  step('The carbanion is protonated','The carbon anion takes a proton from the solvent. It is very short lived.',180,g=>{
   const c=g.at(210,100,'CH','f'),h=g.at(385,100,'H'),o=g.at(500,100,'OH','f',lg);g.b(g.at(130,45,'H3C','l'),c);g.b(g.at(130,155,'H3C','l'),c);
   const m=g.b(h,o);g.ch('−',242,72,ink);g.ar(g.lp(c,0,42),[362,98],18);g.ar([m.x,m.y+8],[o.x+4,o.y+28],-20);},['','']),
- answer('Overall change','(CH3)2C=O + NH2NH2 → CH3CH2CH3 + N2 + H2O','C=O becomes CH2. Both new C–H hydrogens arrive by proton transfer from the solvent.',29)
+ answer('Overall change','(CH3)2C=O + NH2NH2 → CH3CH2CH3 + N2 + H2O','C=O becomes CH2. Both new C–H hydrogens arrive by proton transfer from the solvent.',26)
  ],'Base and heat turn a hydrazone into an alkane and N2.','Strongly basic conditions suit compounds that would be damaged by the acid of a Clemmensen reduction.');
 
 /* 2 amide, acid */
@@ -126,7 +126,7 @@ add('amide-lialh4','Amide to amine with LiAlH4','Ethanamide + LiAlH4, dry ether,
   hydride(g,'H3Al',[343,153],262,255);g.ar([m.x,m.y-11],[n.x-2,n.y-24],18);}),
  step('The C–O bond breaks, not C–N','The nitrogen lone pair forms C=N and pushes the aluminium-bound oxygen out. The NH^− is in fact held on aluminium.',250,g=>{
   const c=g.at(300,140,'CH'),n=g.at(430,140,'NH','f',nu),o=g.at(300,48,'O[Al]','f',lg);g.b(g.at(185,140,'H3C','l'),c);const co=g.b(c,o),cn=g.b(c,n);g.ch('−',480,116,nu);
-  g.ar(g.lp(n,-90),[cn.x,cn.y-9],20);g.ar([co.x-8,co.y],[o.x-22,o.y+14],20);},['','− [Al]O^−']),
+  g.ar(g.lp(n,-90,27,nu),[cn.x,cn.y-10],-20);g.ar([co.x-8,co.y],[o.x-22,o.y+14],20);},['','− [Al]O^−']),
  step('A third hydride reduces C=N','The imine takes hydride at carbon.',290,g=>{
   const c=g.at(350,120,'CH'),n=g.at(465,120,'NH','f',nu);g.b(g.at(230,120,'H3C','l'),c);const m=g.b(c,n,2);
   hydride(g,'H3Al',[345,143]);g.ar([m.x,m.y-11],[n.x-2,n.y-24],18);}),
@@ -186,7 +186,7 @@ add('nitrile-dibal','Nitrile to aldehyde with DIBAL-H','Ethanenitrile + DIBAL-H,
  step('Hydride moves to carbon','One hydride is delivered and one C≡N π pair moves to nitrogen.',250,g=>{
   const c=g.at(260,190,'C'),n=g.at(380,190,'N','f',nu),al=g.at(400,80,'Al(iBu)2','f',nu),h=g.at(300,80,'H','f',nu);g.b(g.at(150,190,'H3C','l'),c);
   g.b(c,n);g.ln(278,177,362,177);g.ln(278,203,362,203);g.b(n,al);const m=g.b(h,al);g.ch('+',410,172,nu);g.ch('−',480,50,nu);
-  g.ar([m.x,m.y+8],[c.x+4,c.y-24],-14);g.ar([320,210],[n.x-6,n.y+28],22);}),
+  g.ar([m.x,m.y+8],[c.x+4,c.y-24],-14);g.ar([318,214],[n.x-2,n.y+27],-16);}),
  step('The imine salt stays put','The C=N compound on aluminium does not readily accept a second hydride.',130,formula('CH3CH=N–Al(iBu)2')),
  step('Water hydrolyses the imine','Water protonates N, adds to the carbon, and the C–N bond breaks. These steps are summarised.',190,formula('CH3CH=NH  +  H2O  →  CH3CHO  +  NH3','Water removes aluminium, then hydrolyses C=N.')),
  answer('Product','CH3CHO','Ethanal. The nitrogen leaves as ammonia or its salt.')
@@ -204,7 +204,7 @@ function loseCl(g,left){
  g.ar(g.lp(top,180),[so.x-10,so.y+4],-24);g.ar([sc.x,sc.y+8],[cl.x+8,cl.y+27],-24);
 }
 add('acid-socl2','Acid chloride formation with SOCl2','Ethanoic acid + SOCl2',[
- step('The OH oxygen attacks sulfur','One S=O π pair moves to oxygen.',265,g=>attackS(g,'CH3CO')),
+ step('The OH oxygen attacks sulphur','One S=O π pair moves to oxygen.',265,g=>attackS(g,'CH3CO')),
  step('Chloride leaves','S=O reforms and one Cl leaves with its bond pair.',265,g=>loseCl(g,'CH3CO'),['','− Cl^−']),
  step('Remove the proton','Chloride takes it, giving HCl and an acyl chlorosulfite.',146,formula('CH3C(=O)–O–S(=O)Cl  +  HCl')),
  step('Chloride attacks the carbonyl carbon','The C=O π pair moves to oxygen.',292,g=>{const a=S(g,{u:['O',2,lg],l:['H3C'],r:['OS(O)Cl']});below(g,'Cl','−',lg);pi(g,a.mu,a.u);}),
@@ -215,7 +215,7 @@ add('acid-socl2','Acid chloride formation with SOCl2','Ethanoic acid + SOCl2',[
  answer('Products','CH3COCl  +  SO2(g)  +  HCl(g)','Both by-products are gases, so the acid chloride is easy to purify.')
  ],'SOCl2 turns OH into a better leaving group, then Cl replaces it.','A trace of DMF catalyses this reaction through another intermediate, not shown.');
 add('alcohol-socl2','Alcohol to chloride with SOCl2','Ethanol + SOCl2 (pyridine)',[
- step('The alcohol oxygen attacks sulfur','One S=O π pair moves to oxygen.',265,g=>attackS(g,'CH3CH2')),
+ step('The alcohol oxygen attacks sulphur','One S=O π pair moves to oxygen.',265,g=>attackS(g,'CH3CH2')),
  step('Chloride leaves','S=O reforms.',265,g=>loseCl(g,'CH3CH2'),['','− Cl^−']),
  step('Pyridine takes the proton','The product is an alkyl chlorosulfite.',146,formula('CH3CH2–O–S(=O)Cl  +  C5H5NH^+')),
  step('Chloride attacks from the back','It hits the CH2 as the C–O bond breaks. SO2 and Cl^− are formed.',280,g=>{

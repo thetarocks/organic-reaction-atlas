@@ -1272,7 +1272,7 @@ export const mechanismText = {
   "height": 2845,
   "steps": [
    [
-    "The OH oxygen attacks sulfur",
+    "The OH oxygen attacks sulphur",
     "One S=O π pair moves to oxygen."
    ],
    [
@@ -1307,7 +1307,7 @@ export const mechanismText = {
   "height": 2305,
   "steps": [
    [
-    "The alcohol oxygen attacks sulfur",
+    "The alcohol oxygen attacks sulphur",
     "One S=O π pair moves to oxygen."
    ],
    [
