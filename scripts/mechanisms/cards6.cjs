@@ -3,7 +3,7 @@ const {C,figure}=require('./lib.cjs');
 const {nu,lg,ink,mute}=C;
 const step=(h,cap,H,d,down=['',''])=>({h,cap,H,d,down});
 const answer=(h,formula,cap,z=31)=>({h,cap,H:92,end:1,d(g){g.text(formula,360,56,z,ink,'middle',true)}});
-const add=(id,title,ex,panels,key,extra)=>figure(id,title,ex,panels,key,[extra]);
+const add=(id,title,ex,panels,key,extra)=>figure(id,title,ex,panels,key,[].concat(extra));
 const formula=(s,cap='',z=30)=>g=>{g.text(s,360,58,z,ink,'middle');if(cap)g.text(cap,360,106,25,mute,'middle')};
 // Triple bond between two atoms on the same height.
 const tri=(g,a,b)=>{const m=g.b(a,b),x1=a.x+a.r,x2=b.x-b.l;for(const s of[-10,10])g.ln(x1,a.y+s,x2,a.y+s);return m;};
@@ -25,7 +25,7 @@ function lose(g,d,label,base,lost){
  g.b(V[2],g.at(410,142,label,'f',lg));const h=g.at(355,252,'H'),m=g.b(V[2],h);
  const b=g.at(505,252,base[0],'f',nu);if(base[3])g.b(b,g.at(600,252,base[3],'f',nu));if(base[1])g.ch(base[1],base[2],226,nu);
  if(!d)g.ch('+',250,186,ink);
- g.ar(g.lp(b,180,27,nu),[377,250],16);g.ar([m.x-7,m.y+5],mid(V,2),14);
+ if(base[3])g.ar([552,243],[372,236],-34);else g.ar(g.lp(b,180,27,nu),[377,250],16);g.ar([m.x-7,m.y+5],mid(V,2),14);
  if(D){g.ar(mid(V,3),mid(V,4),13);g.ar([D.m.x+4,D.m.y-9],[D.a.x+18,D.a.y-20],-14);}}
 function product(g,d,label){const V=g.ring(300,110,[0,2,4],55);if(d)g.b(g.at(190,50,d,'l',nu),V[5]);g.b(V[2],g.at(420,170,label,'f',lg));}
 const EE=(a,b)=>g=>{const x=g.at(420,180,a,'f',lg),y=g.at(540,180,b,'f',lg),m=g.b(x,y,1,lg);g.ar([m.x,m.y-8],[y.x+4,y.y-25],20);return x;};
@@ -57,19 +57,19 @@ add('hydroboration','Hydroboration–oxidation','Propene: 1. BH3·THF  2. H2O2 /
   const m=g.b(a,b,2),n=g.b(bo,h);g.b(b,g.at(520,220,'CH3'));
   g.ar([m.x-20,m.y-11],[270,111],16);g.ar([n.x+20,n.y+9],[402,194],16);}),
  step('Repeat with two more alkenes','Each B–H adds in the same way.',142,formula('3 CH3CH=CH2 + BH3 → (CH3CH2CH2)3B','A trialkylborane',28),['H2O2, OH^−','']),
- step('HOO^− bonds to boron','Boron has an empty orbital. R is CH3CH2CH2.',255,g=>{
+ step('HOO^− bonds to boron','OH^− takes H^+ from H2O2 to give HOO^−. Boron has an empty orbital and accepts its lone pair. R is CH3CH2CH2.',255,g=>{
   const o=g.at(210,130,'HOO','l',nu),b=g.at(400,130,'B','f',lg);g.b(b,g.at(400,38,'R'));g.b(b,g.at(400,222,'R'));g.b(b,g.at(505,130,'R'));
   g.ch('−',232,96,nu);g.ar(g.lp(o,0,27,nu),[378,128],20);}),
  step('R moves from B to O','The B–C pair shifts to the next oxygen as the weak O–O bond breaks. The group keeps its shape as it moves.',260,g=>{
   const b=g.at(290,140,'B','f',lg),r=g.at(290,46,'R'),o=g.at(410,140,'O','f',nu),oh=g.at(525,140,'OH','f',nu);
   const m=g.b(b,r);g.b(b,g.at(290,232,'R'));g.b(g.at(190,140,'R'),b);g.b(b,o);const n=g.b(o,oh);g.ch('−',262,112,lg);
   g.ar([m.x+9,m.y],[402,115],24);g.ar([n.x,n.y+8],[531,167],-20);},['','− OH^−']),
- step('Free the alcohol','The other two R groups move in the same way. Base and water then cut the B–O bonds. This is summarised.',142,formula('B(OR)3 + 3 H2O → 3 ROH + H3BO3','B–O bonds break, not C–O bonds.')),
+ step('Free the alcohol','The other two R groups move in the same way. Base and water then cut the B–O bonds, not the C–O bonds. This is summarised.',142,formula('B(OR)3 + 3 H2O → 3 ROH + H3BO3','Boric acid is present as borate in base.')),
  answer('Product','CH3CH2CH2OH','Propan-1-ol. OH is on the end carbon, where B was.')
  ],'B goes to the less crowded carbon, and OH takes its place.','In a ring alkene, H and OH end up on the same face (cis), because the addition is one step and the group moves with retention.');
 
 /* 3 Baeyer */
-add('baeyer-dihydroxylation','Baeyer test: a cis diol forms','Ethene + cold, dilute, alkaline KMnO4',[
+add('baeyer-dihydroxylation','Baeyer test: a diol forms','Ethene + cold, dilute, alkaline KMnO4',[
  step('Permanganate adds in one step','Both C–O bonds form on the same face. Mn gains two electrons.',290,g=>{
   const a=g.at(270,230,'H2C','l'),b=g.at(450,230,'CH2'),o1=g.at(270,115,'O','f',nu),mn=g.at(360,75,'Mn','f',lg),o2=g.at(450,115,'O','f',nu);
   const m=g.b(a,b,2),l=g.b(o1,mn,2),r=g.b(mn,o2,2);g.b(mn,g.at(300,18,'O'),2);g.b(mn,g.at(425,18,'O'));g.ch('−',455,8,ink);
@@ -77,9 +77,9 @@ add('baeyer-dihydroxylation','Baeyer test: a cis diol forms','Ethene + cold, dil
  step('A cyclic manganate ester','Mn has gone from +7 to +5. Both oxygens sit on the same side of the C–C bond.',275,g=>{
   const a=g.at(270,225,'H2C','l'),b=g.at(450,225,'CH2'),o1=g.at(270,120,'O','f',nu),mn=g.at(360,75,'Mn','f',lg),o2=g.at(450,120,'O','f',nu);
   g.b(a,b);g.b(a,o1);g.b(b,o2);g.b(o1,mn);g.b(mn,o2);g.b(mn,g.at(300,18,'O'),2);g.b(mn,g.at(425,18,'O'));g.ch('−',455,8,ink);},['H2O','']),
- step('Water breaks the Mn–O bonds','The C–O bonds stay, so the two OH groups are on the same face. Mn ends as brown MnO2. These steps are summarised.',142,formula('cyclic ester + H2O → HOCH2–CH2OH','Purple colour fades, brown MnO2 appears.')),
+ step('Water breaks the Mn–O bonds','The C–O bonds stay, so both O atoms remain where they were added. Mn ends as brown MnO2. These steps are summarised.',142,formula('cyclic ester + H2O → HOCH2–CH2OH','Purple colour fades, brown MnO2 appears.')),
  answer('Overall change','3 C2H4 + 2 KMnO4 + 4 H2O → 3 C2H4(OH)2 + 2 MnO2 + 2 KOH','Ethane-1,2-diol (ethylene glycol) forms.',22)
- ],'Two OH groups add to the same face of C=C.','Hot or acidic KMnO4 goes further and cuts the carbon chain.');
+ ],'Syn addition: both O atoms join the same face of C=C.',['With a ring alkene such as cyclohexene the syn addition shows, because the diol is cis.','Hot or acidic KMnO4 goes further and cuts the carbon chain.']);
 
 /* 4 alkyne + HBr */
 add('alkyne-hbr','Adding HBr twice to an alkyne','Ethyne + 2 HBr',[
@@ -131,7 +131,7 @@ add('dissolving-metal','Alkyne to trans alkene with sodium','But-2-yne + Na in l
 
 /* 7 double dehydrohalogenation */
 add('double-dehydrohalogenation','Dihalide to alkyne: HBr lost twice','1,2-Dibromoethane: 1. alcoholic KOH  2. NaNH2',[
- step('First loss of HBr','Base takes H as Br leaves from the next carbon. Both happen in one step (elimination).',260,g=>{
+ step('First loss of HBr','KOH in ethanol gives some C2H5O^−. It takes H as Br leaves from the next carbon, all in one step.',260,g=>{
   const a=g.at(310,150,'CH'),b=g.at(450,150,'CH2'),h=g.at(310,55,'H'),x=g.at(450,240,'Br','f',lg);g.b(g.at(200,150,'Br','l'),a);
   const m=g.b(a,b),n=g.b(a,h),q=g.b(b,x);const o=g.at(170,55,'C2H5O','l',nu);g.ch('−',190,24,nu);
   g.ar(g.lp(o,0,28,nu),[288,55],16);g.ar([n.x+8,n.y],[m.x+4,m.y-9],18);g.ar([q.x+8,q.y],[476,232],16);},['','− C2H5OH, Br^−']),
@@ -184,7 +184,7 @@ add('friedel-rearrangement','Friedel–Crafts with rearrangement','Benzene + 1-c
   g.b(m0,c);g.b(c,e);const q=g.b(e,x);g.b(x,t);const m=g.b(c,h);g.ch('+',490,122,lg);g.ch('−',592,122);
   g.ar([m.x+9,m.y],[372,134],28);g.ar([q.x,q.y+8],[492,188],-18);},['','− AlCl4^−']),
  step('The ring attacks the secondary cation','A ring π pair makes the new C–C bond.',300,g=>attack(g,'',iPr),['slow','']),
- step('H^+ is lost','One resonance form is drawn. The C–H pair restores the ring.',285,g=>lose(g,'','CH(CH3)2',['Cl','−',602,'AlCl3']),['','− HCl, AlCl3']),
+ step('H^+ is lost','One resonance form is drawn. The Al–Cl pair takes H, which gives HCl and AlCl3 again. The C–H pair restores the ring.',285,g=>lose(g,'','CH(CH3)2',['Cl','−',602,'AlCl3']),['','− HCl, AlCl3']),
  {h:'Main product: cumene',cap:'2-Phenylpropane. Some propylbenzene also forms.',H:200,end:1,d(g){product(g,'','CH(CH3)2');}}
  ],'The chain rearranges before it reaches the ring.','Use acylation followed by reduction of C=O to attach a straight chain. The acylium ion does not rearrange.');
 
@@ -201,9 +201,9 @@ add('sulphonation','Sulphonation of benzene','Benzene + oleum (SO3 in H2SO4), he
 for(const [id,title,ex,d,after,pd,cond,prod,H,prodCap,key,extra] of [
  ['phenol-bromination','Bromination of phenol','Phenol + Br2 in CS2, low temperature','HO','HO','HO','para position','4-bromophenol','The ortho product, 2-bromophenol, also forms in smaller amount.','','OH pushes electrons into the ring, so no Lewis acid is needed.','Bromine water goes further: C6H5OH + 3 Br2 → 2,4,6-tribromophenol (white solid) + 3 HBr. In water some phenol is present as phenoxide, which is even more reactive.'],
  ['anisole-bromination','Bromination of anisole','Anisole + Br2 in ethanoic acid','H3CO','H3CO','H3CO','para position','4-bromoanisole','The para product is the major one (about 90%). The ortho product also forms.','','OCH3 activates the ring, so no FeBr3 is needed.','The ether O lone pair is shared with the ring. This stabilises attack at the ortho and para positions, not meta.'],
- ['acetanilide-bromination','Bromination of acetanilide','Acetanilide + Br2 in ethanoic acid','amide','amide','AcHN','para position','4-bromoacetanilide','Ac is CH3CO. Hydrolysis then gives 4-bromoaniline.','','The NHCOCH3 group is large and only moderately activating, so one Br goes in, mainly para.','Aniline itself reacts with bromine water to give 2,4,6-tribromoaniline. In the amide, C=O also pulls on the N lone pair, so the ring is less reactive.']
+ ['acetanilide-bromination','Bromination of acetanilide','Acetanilide + Br2 in ethanoic acid','amide','amide','AcHN','para position','4-bromoacetanilide','Hydrolysis then gives 4-bromoaniline.','','The NHCOCH3 group is large and only moderately activating, so one Br goes in, mainly para.','Aniline itself reacts with bromine water to give 2,4,6-tribromoaniline. In the amide, C=O also pulls on the N lone pair, so the ring is less reactive.']
 ]) add(id,title,ex,[
- step('The ring attacks bromine','The '+(d==='amide'?'N':'O')+' lone pair feeds the ring, so the '+cond+' becomes electron-rich. The Br–Br bond breaks.',d==='amide'?265:260,g=>attack(g,d,EE('Br','Br')),['','− Br^−']),
+ step('The ring attacks bromine','The '+(d==='amide'?'N':'O')+' lone pair feeds the ring, so the '+cond+' becomes electron-rich. The Br–Br bond breaks.'+(d==='amide'?' Ac is CH3CO.':''),d==='amide'?265:260,g=>attack(g,d,EE('Br','Br')),['','− Br^−']),
  step('H^+ is lost','The C–H pair and the ring π electrons move back. The lone pair returns to '+(d==='amide'?'N':'O')+', and the ring is aromatic again.',290,g=>lose(g,after,'Br',['Br','−',537]),['','− HBr']),
  {h:'Product: '+prod,cap:H,H:205,end:1,d(g){product(g,pd,'Br');}}
  ],key,extra);
@@ -228,7 +228,7 @@ add('sandmeyer','Sandmeyer reaction','Benzenediazonium chloride + CuCl / HCl',[
   g.fh([m.x-6,m.y-8],[232,80],-14,1);g.fh([m.x+6,m.y-8],[400,92],14,-1);g.fh([p[0]-6,p[1]-8],[424,90],-24,1);},['','− N2']),
  step('The phenyl radical takes Cl','It takes a chlorine atom from CuCl2. This gives back copper(I), so CuCl is a catalyst.',165,g=>{
   const c=g.at(170,105,'H5C6','l'),p=g.rad(c,0,42),x=g.at(330,105,'Cl','f',lg),u=g.at(450,105,'CuCl'),m=g.b(x,u,1,lg);
-  g.fh([p[0],p[1]-3],[306,80],16,1);g.fh([m.x-6,m.y-8],[340,79],-10,1);g.fh([m.x+6,m.y-8],[450,79],12,-1);},['','CuCl is made again']),
+  g.fh([p[0],p[1]-3],[258,86],8,1);g.fh([m.x-6,m.y-9],[276,86],-20,-1);g.fh([m.x+6,m.y-8],[450,79],12,-1);},['','CuCl is made again']),
  answer('Products','C6H5Cl + N2','Chlorobenzene. CuBr with HBr gives bromobenzene in the same way.')
  ],'Cu(I) starts it, N2 leaves, and Cu(II) hands over the halogen.','CuCN gives benzonitrile. Copper powder with HCl or HBr (the Gattermann reaction) gives the same halides, usually in lower yield.');
 
@@ -258,9 +258,9 @@ add('side-chain-chlorination','Side-chain chlorination of toluene','Toluene + Cl
   g.rx(360,y,420,y);g.text('light',390,y-18,24,mute,'middle');const c=g.at(490,y,'Cl','f',lg);g.rad(c,0,30,lg);g.text('+',560,y+12,33,ink,'middle');const e=g.at(635,y,'Cl','f',lg);g.rad(e,180,26,lg);}),
  step('Cl• takes a benzylic H','The CH3 hydrogen is lost, not a ring H, because the benzylic radical is stabilised by the ring.',150,g=>{
   const y=105,cl=g.at(110,y,'Cl','f',lg),p=g.rad(cl,0,30,lg),h=g.at(270,y,'H'),c=g.at(390,y,'CH2'),m=g.b(h,c);g.b(c,g.at(505,y,'C6H5'));
-  g.fh([p[0],y-3],[252,y-24],14);g.fh([m.x+8,m.y-8],[388,y-28],10);g.fh([m.x-8,m.y-10],[288,y-27],-8);},['','− HCl']),
+  g.fh([p[0],y-3],[200,y-19],8);g.fh([m.x+8,m.y-8],[388,y-28],10);g.fh([m.x-8,m.y-10],[218,y-19],-20,-1);},['','− HCl']),
  step('The benzylic radical takes Cl','A new Cl• forms and the chain goes on.',150,g=>{
   const y=105,c=g.at(230,y,'CH2'),a=g.at(400,y,'Cl','f',lg),b=g.at(520,y,'Cl','f',lg),m=g.b(a,b,1,lg);g.b(g.at(125,y,'H5C6','l'),c);const p=g.rad(c,0,64);
-  g.fh([p[0],y-3],[382,y-26],14);g.fh([m.x+8,m.y-8],[b.x,y-28],12);g.fh([m.x-8,m.y-10],[420,y-28],-8);},['','Cl• is made again']),
+  g.fh([p[0],y-3],[340,y-19],6);g.fh([m.x+8,m.y-8],[b.x,y-28],12);g.fh([m.x-8,m.y-10],[358,y-19],-20,-1);},['','Cl• is made again']),
  answer('Product','C6H5CH2Cl','Benzyl chloride (chloromethylbenzene).')
  ],'Light: chlorine goes to the side chain. Lewis acid: chlorine goes to the ring.','With more Cl2 the same steps repeat, giving C6H5CHCl2 (benzal chloride) and then C6H5CCl3.');

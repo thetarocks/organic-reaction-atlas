@@ -1624,7 +1624,7 @@ export const mechanismText = {
  "hydroboration": {
   "title": "Hydroboration–oxidation",
   "example": "Propene: 1. BH3·THF  2. H2O2 / OH⁻",
-  "height": 2777,
+  "height": 2845,
   "steps": [
    [
     "B and H add together",
@@ -1636,7 +1636,7 @@ export const mechanismText = {
    ],
    [
     "HOO⁻ bonds to boron",
-    "Boron has an empty orbital. R is CH3CH2CH2."
+    "OH⁻ takes H⁺ from H2O2 to give HOO⁻. Boron has an empty orbital and accepts its lone pair. R is CH3CH2CH2."
    ],
    [
     "R moves from B to O",
@@ -1644,7 +1644,7 @@ export const mechanismText = {
    ],
    [
     "Free the alcohol",
-    "The other two R groups move in the same way. Base and water then cut the B–O bonds. This is summarised."
+    "The other two R groups move in the same way. Base and water then cut the B–O bonds, not the C–O bonds. This is summarised."
    ],
    [
     "Product",
@@ -1657,9 +1657,9 @@ export const mechanismText = {
   ]
  },
  "baeyer-dihydroxylation": {
-  "title": "Baeyer test: a cis diol forms",
+  "title": "Baeyer test: a diol forms",
   "example": "Ethene + cold, dilute, alkaline KMnO4",
-  "height": 1947,
+  "height": 2056,
   "steps": [
    [
     "Permanganate adds in one step",
@@ -1671,15 +1671,16 @@ export const mechanismText = {
    ],
    [
     "Water breaks the Mn–O bonds",
-    "The C–O bonds stay, so the two OH groups are on the same face. Mn ends as brown MnO2. These steps are summarised."
+    "The C–O bonds stay, so both O atoms remain where they were added. Mn ends as brown MnO2. These steps are summarised."
    ],
    [
     "Overall change",
     "Ethane-1,2-diol (ethylene glycol) forms."
    ]
   ],
-  "key": "Two OH groups add to the same face of C=C.",
+  "key": "Syn addition: both O atoms join the same face of C=C.",
   "beyond": [
+   "With a ring alkene such as cyclohexene the syn addition shows, because the diol is cis.",
    "Hot or acidic KMnO4 goes further and cuts the carbon chain."
   ]
  },
@@ -1783,7 +1784,7 @@ export const mechanismText = {
   "steps": [
    [
     "First loss of HBr",
-    "Base takes H as Br leaves from the next carbon. Both happen in one step (elimination)."
+    "KOH in ethanol gives some C2H5O⁻. It takes H as Br leaves from the next carbon, all in one step."
    ],
    [
     "Second loss needs a stronger base",
@@ -1879,7 +1880,7 @@ export const mechanismText = {
  "friedel-rearrangement": {
   "title": "Friedel–Crafts with rearrangement",
   "example": "Benzene + 1-chloropropane, anhydrous AlCl3",
-  "height": 2446,
+  "height": 2480,
   "steps": [
    [
     "AlCl3 binds chlorine",
@@ -1895,7 +1896,7 @@ export const mechanismText = {
    ],
    [
     "H⁺ is lost",
-    "One resonance form is drawn. The C–H pair restores the ring."
+    "One resonance form is drawn. The Al–Cl pair takes H, which gives HCl and AlCl3 again. The C–H pair restores the ring."
    ],
    [
     "Main product: cumene",
@@ -1983,11 +1984,11 @@ export const mechanismText = {
  "acetanilide-bromination": {
   "title": "Bromination of acetanilide",
   "example": "Acetanilide + Br2 in ethanoic acid",
-  "height": 1764,
+  "height": 1798,
   "steps": [
    [
     "The ring attacks bromine",
-    "The N lone pair feeds the ring, so the para position becomes electron-rich. The Br–Br bond breaks."
+    "The N lone pair feeds the ring, so the para position becomes electron-rich. The Br–Br bond breaks. Ac is CH3CO."
    ],
    [
     "H⁺ is lost",
@@ -1995,7 +1996,7 @@ export const mechanismText = {
    ],
    [
     "Product: 4-bromoacetanilide",
-    "Ac is CH3CO. Hydrolysis then gives 4-bromoaniline."
+    "Hydrolysis then gives 4-bromoaniline."
    ]
   ],
   "key": "The NHCOCH3 group is large and only moderately activating, so one Br goes in, mainly para.",
