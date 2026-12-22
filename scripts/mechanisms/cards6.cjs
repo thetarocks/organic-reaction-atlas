@@ -270,3 +270,5 @@ add('side-chain-chlorination','Side-chain chlorination of toluene','Toluene + Cl
   g.fh([p[0],y-3],[340,y-19],6);g.fh([m.x+8,m.y-8],[b.x,y-28],12);g.fh([m.x-8,m.y-10],[358,y-19],-20,-1);},['','Cl• is made again']),
  answer('Product','C6H5CH2Cl','Benzyl chloride (chloromethylbenzene).')
  ],'Light: chlorine goes to the side chain. Lewis acid: chlorine goes to the ring.',['The chain ends when two radicals meet, for example 2 Cl• → Cl2.','With more Cl2 the same steps repeat, giving C6H5CHCl2 (benzal chloride) and then C6H5CCl3.']);
+
+module.exports={attack,lose,product,tri,EE,step,answer,add,formula};
