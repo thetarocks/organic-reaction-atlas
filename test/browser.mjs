@@ -249,6 +249,10 @@ try {
   assert.equal(await phone.evaluate('location.hash'), filteredPairHash);
   await phone.navigate(base + '?reload=filtered-pair' + filteredPairHash);
   assert.equal(await phone.evaluate("document.querySelector('#test-pair').value"), '8');
+  assert(await phone.evaluate("document.querySelector('#test-search-field').hidden"));
+  await phone.click('#test-comparison > summary');
+  assert(await phone.evaluate("document.querySelector('#test-selected-pair').getClientRects().length > 0"));
+  await phone.click('#test-comparison > summary');
   assert.equal(await phone.text('#test-pair-result h3'), 'Carbylamine test');
   assert(await phone.evaluate("document.querySelectorAll('#test-pair-result h3').length === 1"));
   await phone.set('#tests-group', 'Alcohols', 'change');
@@ -256,6 +260,8 @@ try {
   assert.match(await phone.text('#test-pair-result'), /No tests in this class for the selected pair/);
   assert(await phone.evaluate("document.querySelector('#tests-result').hidden"));
   await phone.set('#tests-group', '', 'change');
+  await phone.set('#test-pair', '', 'change');
+  assert(await phone.evaluate("!document.querySelector('#test-search-field').hidden"));
   await phone.set('#tests-search', 'aniline and phenol');
   const typedPairHash = await phone.evaluate('location.hash');
   assert.equal(typedPairHash, '#tests?q=aniline+and+phenol');
@@ -263,7 +269,10 @@ try {
   assert.match(await phone.text('#test-pair-result'), /Phenol.*Aniline.*does not distinguish/s);
   await phone.navigate(base + '#compounds?mode=reagent&reagent=PCC');
   assert.match(await phone.text('#study-result'), /Uses of PCC/);
+  assert(await phone.evaluate("document.querySelector('#study-inputs').hidden && document.querySelector('#study-reagent').getClientRects().length > 0"));
+  assert(await phone.evaluate("document.querySelector('#study-filters > summary').getClientRects().length === 0"));
   await phone.click('[data-study-mode=starting]');
+  assert(await phone.evaluate("!document.querySelector('#study-inputs').hidden && document.querySelector('#study-filters > summary').getClientRects().length > 0"));
   assert.equal(await phone.evaluate("document.querySelector('#study-reagent').value"), '');
   assert(!new URLSearchParams((await phone.evaluate('location.hash')).split('?')[1]).has('reagent'));
   await phone.set('#study-search', 'acetone');
