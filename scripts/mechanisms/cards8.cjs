@@ -20,7 +20,7 @@ add('chlorobenzene-substitution','Chlorination of chlorobenzene','Chlorobenzene 
  ],'Cl slows the ring down by pulling on σ electrons, but its lone pair still directs to ortho and para.','The para product is favoured over ortho because the two groups are further apart.');
 const linear=(top,down,o='O')=>g=>{const c=g.at(420,180,'C','f',lg),x=g.at(420,82,o,'f',lg);const m=g.b(c,x);for(const s of[-10,10])g.ln(420+s,162,420+s,101);g.b(c,g.at(420,268,down));g.ch('+',450,60,lg);g.ar([436,m.y],[448,90],-14);return c;};
 add('gattermann-koch','Gattermann–Koch reaction','Benzene + CO + HCl, anhydrous AlCl3 / CuCl',[
- step('A formyl cation forms','CO, HCl and AlCl3 together supply this electrophile. CuCl helps by holding CO.',142,formula('CO + HCl + AlCl3 → H–C≡O^+ + AlCl4^−')),
+ step('A formyl cation forms','HCO^+ is a simplified picture of the formylating electrophile that CO, HCl and AlCl3 supply together. CuCl helps by holding CO.',142,formula('CO + HCl + AlCl3 → H–C≡O^+ + AlCl4^−')),
  step('The ring attacks carbon','A ring π pair makes the C–C bond, and one C≡O π pair moves to oxygen.',300,g=>attack(g,'',linear('O','H'))),
  step('H^+ is lost','One resonance form is drawn. The Al–Cl pair takes H, which gives HCl and AlCl3 again.',285,g=>lose(g,'','CHO',['Cl','−',602,'AlCl3']),['','− HCl, AlCl3']),
  {h:'Product: benzaldehyde',cap:'Net change: C6H6 + CO → C6H5CHO. HCl and AlCl3 are used and formed again.',H:200,end:1,d(g){product(g,'','CHO');}}
@@ -84,8 +84,9 @@ add('acid-neutralisation','Carboxylic acid with a base','Ethanoic acid + NaOH',[
 
 /* 11-14 biomolecules */
 add('peptide-bond','Making a peptide bond','Two glycine molecules (simplified)',[
- step('N attacks the C=O of the next acid','The free NH2 form is needed. This direct step is simplified: in cells and in the laboratory the COOH group is activated first.',292,g=>{const a=S(g,{u:['O',2,lg],l:['H2NCH2'],r:['OH',1,lg]});below(g,'NH2CH2COOH','');pi(g,a.mu,a.u);}),
- step('Proton transfers','Protons move from N to O. Another COOH group lends one more, so that water can leave. It is returned at the end.',142,formula('H2NCH2–C(OH)(OH2^+)–NHCH2COOH')),
+ step('Read this first','This diagram tracks the bonds that change overall. Mixing two glycine molecules in water does not readily form a peptide. Cells and laboratory syntheses normally activate the carboxyl group first.',142,formula('R–CO–OH → R–CO–X','Activation: X is a better leaving group than OH')),
+ step('N attacks the C=O of the next acid','The free NH2 form is needed. The direct attack on COOH is simplified.',292,g=>{const a=S(g,{u:['O',2,lg],l:['H2NCH2'],r:['OH',1,lg]});below(g,'NH2CH2COOH','');pi(g,a.mu,a.u);}),
+ step('Proton transfers','One proton moves from N to O^−. Another COOH group lends one more, so that water can leave. It is returned at the end.',142,formula('H2NCH2–C(OH)(OH2^+)–NHCH2COOH')),
  step('Water leaves','An OH lone pair reforms C=O.',250,g=>{const a=S(g,{u:['OH',1,lg],l:['H2NCH2'],r:['OH2',1,lg],d:['NHCH2COOH',1,nu]},330);g.ch('+',466,114,lg);back(g,a.u,a.mu);leave(g,a.mr,a.r);},['','− H2O, H^+']),
  answer('Net change','2 H2NCH2COOH → H2NCH2CO–NHCH2COOH + H2O','Glycylglycine, a dipeptide. The CO–NH link is the peptide bond.',24)
  ],'A peptide bond is an amide bond between two amino acids.','Two different amino acids can join in either order, so AB and BA are different dipeptides. Protecting groups control the order in the laboratory.');
@@ -100,7 +101,7 @@ add('peptide-hydrolysis','Breaking a peptide bond','Peptide + aqueous acid, heat
 add('zwitterion','Amino acid to zwitterion','Glycine in water',[
  step('The COOH group gives up H^+','Water takes the proton.',215,g=>{const c=g.at(260,145,'C'),o=g.at(360,145,'O','f',lg),h=g.at(455,145,'H'),b=g.at(595,145,'OH2','f',nu);g.b(g.at(165,145,'H2NCH2','l'),c);g.b(c,g.at(260,52,'O','f',lg),2);g.b(c,o);const m=g.b(o,h);g.ar(g.lp(b,180,28,nu),[477,143],18);g.ar([m.x,m.y+9],[367,172],20);}),
  step('The NH2 group takes H^+','The N lone pair picks up a proton from H3O^+.',190,g=>{const n=g.at(190,140,'H2N','l',nu);g.b(n,g.at(300,140,'CH2COO','f'));g.ch('−',425,112,lg);const h=g.at(270,40,'H'),w=g.at(385,40,'OH2'),m=g.b(h,w);g.ch('+',446,14);g.ar(g.lp(n,-80,28,nu),[250,48],18);g.ar([m.x,m.y+8],[388,68],-18);},['','− H2O']),
- answer('Net change','H2NCH2COOH → ^+H3NCH2COO^−','The zwitterion has no overall charge. In strong acid the ion is ^+H3NCH2COOH, and in strong alkali H2NCH2COO^−.')
+ answer('Net change','H2NCH2COOH → ^+H3NCH2COO^−','The zwitterion is the main form near neutral pH. Its two formal charges give zero net charge. In strong acid the ion is ^+H3NCH2COOH, and in strong alkali H2NCH2COO^−.')
  ],'An acid group and a basic group in one molecule neutralise each other.','At the isoelectric pH the amino acid does not move in an electric field.');
 const gly=(g,lab,plus,dbl)=>{const c=g.at(330,150,'C'),o=g.at(235,90,'O','f',nu),k=g.at(235,210,'C');const m=g.b(c,o,dbl||1);g.b(c,k);g.b(o,g.at(130,90,'',''),'d');g.b(k,g.at(130,210,'',''),'d');g.b({x:130,y:90},{x:130,y:210},'d');g.b(c,g.at(330,240,'H'));g.text('ring',150,158,24,mute);return{c,o,m};};
 add('glycoside-hydrolysis','Splitting a disaccharide','Glycosidic bond + dilute acid',[
@@ -118,11 +119,13 @@ add('calcium-carbide','Ethyne from calcium carbide','CaC2 + H2O',[
  answer('Net change','CaC2 + 2 H2O → HC≡CH + Ca(OH)2','Ethyne gas.')
  ],'Water is a stronger acid than ethyne, so the carbide ion takes its protons.','The smell of ethyne made this way comes from impurities such as phosphine.');
 add('ethene-polymerisation','Ethene to polythene','Ethene + a trace of peroxide, heat, pressure',[
- step('Initiation: a radical adds','A peroxide splits into two R• radicals. One adds to ethene. Half-headed arrows move one electron each.',160,g=>{
-  const r=g.at(130,110,'R','f',nu),p=g.rad(r,0,28,nu),a=g.at(330,110,'H2C','l'),b=g.at(460,110,'CH2'),m=g.b(a,b,2);g.fh([p[0],p[1]-3],[232,86],8);g.fh([m.x-8,m.y-12],[252,84],-26,-1);g.fh([m.x+8,m.y-12],[464,82],12,1);}),
+ step('Initiation: the peroxide splits','Heat breaks the weak O–O bond evenly. Half-headed arrows move one electron each.',142,g=>{
+  const a=g.at(290,85,'RO','l',nu),b=g.at(430,85,'OR','f',nu),m=g.b(a,b);g.fh([m.x-6,m.y-8],[a.x+6,a.y-28],-14,-1);g.fh([m.x+6,m.y-8],[b.x-6,b.y-28],14,1);},['heat','2 RO•']),
+ step('Initiation: RO• adds to ethene','One electron from RO• and one from the π bond make the new O–C bond.',160,g=>{
+  const r=g.at(130,110,'RO','l',nu),p=g.rad(r,0,28,nu),a=g.at(330,110,'H2C','l'),b=g.at(460,110,'CH2'),m=g.b(a,b,2);g.fh([p[0],p[1]-3],[232,86],8);g.fh([m.x-8,m.y-12],[252,84],-26,-1);g.fh([m.x+8,m.y-12],[464,82],12,1);}),
  step('Propagation: the chain grows','The new radical adds to another ethene. This repeats many times.',160,g=>{
-  const r=g.at(180,110,'RCH2CH2','l'),p=g.rad(r,0,54),a=g.at(420,110,'H2C','l'),b=g.at(550,110,'CH2'),m=g.b(a,b,2);g.fh([p[0],p[1]-3],[318,86],8);g.fh([m.x-8,m.y-12],[338,84],-26,-1);g.fh([m.x+8,m.y-12],[554,82],12,1);}),
- step('Termination: two chains meet','Two radicals join and the growth stops.',142,formula('R–(CH2)_n–CH2• + •CH2–(CH2)_m–R → one long chain','',26)),
+  const r=g.at(205,110,'ROCH2CH2','l'),p=g.rad(r,0,54),a=g.at(445,110,'H2C','l'),b=g.at(575,110,'CH2'),m=g.b(a,b,2);g.fh([p[0],p[1]-3],[343,86],8);g.fh([m.x-8,m.y-12],[363,84],-26,-1);g.fh([m.x+8,m.y-12],[579,82],12,1);}),
+ step('Termination: two chains meet','Two radicals join and the growth stops.',142,formula('RO–(CH2)_n–CH2• + •CH2–(CH2)_m–OR','→ one long chain',28)),
  answer('Net change','n CH2=CH2 → –(CH2–CH2)_n–','Polythene. Each C=C becomes a C–C single bond in the chain.')
  ],'Each new σ bond is stronger than the π bond it replaces, so the chain keeps growing.','High pressure and radicals give branched, low-density polythene. Ziegler–Natta catalysts work by a different path and give the straighter, high-density form.');
 add('benzene-chlorine-light','Chlorine adds to benzene in light','Benzene + 3 Cl2, ultraviolet light',[
@@ -138,19 +141,25 @@ add('benzene-chlorine-light','Chlorine adds to benzene in light','Benzene + 3 Cl
 
 /* 18-20 */
 add('ethyl-hydrogensulphate','Ethyl hydrogen sulphate to ethanol','C2H5OSO3H + H2O, heat',[
- step('Water attacks carbon','Hydrogen sulphate is a good leaving group.',225,g=>sn2(g,g.at(240,140,'H2O','l',nu),{x:'OSO3H'}),['','− HSO4^−']),
- step('The oxonium ion loses H^+','Another water molecule takes the proton.',215,g=>depro(g,{c:'O',col:nu,l:['CH3CH2'],r:['H']},'OH2'),['','− H3O^+']),
- answer('Net change','C2H5OSO3H + H2O → C2H5OH + H2SO4','Ethanol. The sulphuric acid used in the first stage is formed again.',28)
- ],'With the first stage, H2SO4 has added water across C=C.','Ethanol is primary, so S_N2 is drawn. Secondary and tertiary hydrogen sulphates can react through a carbocation.');
+ step('Acid protonates the bridging oxygen','In water the ester is mostly present as its ion. The O that joins C to S takes up H^+.',215,g=>{
+  const o=g.at(300,150,'O','f',nu);g.b(g.at(190,150,'C2H5','l'),o);g.b(o,g.at(420,150,'SO3','f',lg));g.ch('−',490,118,lg);
+  const h=g.at(330,48,'H'),a=g.at(455,48,'OH2'),m=g.b(h,a);g.ch('+',516,22);g.ar(g.lp(o,-90,28,nu),[322,74],14);g.ar([m.x,m.y+8],[460,76],-18);},['','− H2O']),
+ step('The S–O bond breaks','The S–O pair stays on the ethanol oxygen. The C–O bond is not touched.',292,g=>{
+  const o=g.at(250,145,'O','f',nu),s=g.at(385,145,'S','f',lg),q=g.at(500,145,'O','f',lg);g.b(g.at(140,145,'C2H5','l'),o);g.b(o,g.at(250,50,'H'));g.ch('+',222,112,nu);
+  const m=g.b(o,s),n=g.b(s,q);g.b(s,g.at(385,50,'O','f',lg),2);g.b(s,g.at(385,240,'O','f',lg),2);g.ch('−',532,116,lg);
+  g.ar([m.x,m.y+9],[257,173],24);g.ar(g.lp(q,90,28,lg),[n.x+2,n.y+11],20);},['','C2H5OH + SO3']),
+ step('Water takes up SO3','This gives back the sulphuric acid.',142,formula('SO3 + H2O → H2SO4')),
+ answer('Net change','C2H5–O–SO3H + H2O → C2H5OH + H2SO4','Ethanol. The sulphuric acid used in the first stage is formed again.',28)
+ ],'The oxygen in ethanol is the one already bonded to the ethyl group. With the first stage, H2SO4 has added water across C=C.','Labelling with oxygen-18 showed that the S–O bond breaks in acid. In alkali the C–O bond breaks instead. Free SO3 is a simplification, since water takes it up at once.');
 add('kolbe-electrolysis','Kolbe electrolysis','Aqueous sodium ethanoate, electric current',[
  step('Anode: the ion loses an electron','Oxidation gives a carboxyl radical.',142,formula('CH3COO^− → CH3COO• + e^−')),
  step('CO2 breaks away','The C–C bond splits evenly. Half-headed arrows move one electron each.',240,g=>{
   const a=g.at(190,145,'H3C','l'),c=g.at(320,145,'C'),o=g.at(450,145,'O','f',lg),m=g.b(a,c),n=g.b(c,o);g.b(c,g.at(320,52,'O','f',lg),2);const p=g.rad(o,0,28,lg);
   g.fh([m.x-6,m.y-8],[196,117],-14,-1);g.fh([m.x+6,m.y+9],[n.x-10,n.y+12],-26,-1);g.fh([p[0]-4,p[1]+8],[n.x+10,n.y+12],22,1);},['','− CO2']),
  step('Two methyl radicals join','Each gives one electron to the new C–C bond.',142,g=>{const a=g.at(280,85,'H3C','l'),b=g.at(440,85,'CH3'),p=g.rad(a,0,26),q=g.rad(b,180,26);g.fh([p[0],p[1]-3],[353,60],12);g.fh([q[0],q[1]-3],[367,60],-12,-1);}),
- step('Cathode: water is reduced','Hydrogen gas forms here, not sodium.',142,formula('2 H2O + 2 e^− → H2 + 2 OH^−')),
- answer('Net change','2 CH3COO^− + 2 H2O → C2H6 + 2 CO2 + H2 + 2 OH^−','Ethane. Methane cannot be made this way, because two R groups always join.',25)
- ],'Two R groups join after each loses CO2, so the product has an even number of carbons.','Two different carboxylates give a mixture of three alkanes, so the method suits symmetrical products.');
+ step('Cathode: water is reduced','Water is reduced here, not Na^+. This gives H2 and OH^−, so the solution near the cathode becomes more alkaline.',142,formula('2 H2O + 2 e^− → H2 + 2 OH^−')),
+ answer('Net change','2 CH3COO^− + 2 H2O → C2H6 + 2 CO2 + H2 + 2 OH^−','Ethane. Methane cannot be made this way, because two R groups join.',25)
+ ],'When two identical alkyl radicals couple, the alkane is symmetrical and has an even number of carbon atoms.','With mixed salts, unlike radicals can also couple. Ethanoate and propanoate can give ethane, propane and butane. Propane has an odd number of carbons.');
 add('phenol-acylation','Phenol to an ester','Phenol + CH3COCl, pyridine',[
  step('The phenol oxygen attacks C=O','The C=O π pair moves to oxygen.',300,g=>{const o=g.at(240,150,'O','f',nu);g.b(g.at(135,150,'H5C6','l'),o);g.b(o,g.at(240,56,'H'));acyl(g,o);}),
  step('Chloride leaves','C=O reforms.',260,g=>{const a=S(g,{u:['O',1,lg],l:['H3C'],r:['Cl',1,lg],d:['O(H)C6H5',1,nu]},340);g.ch('−',370,22,lg);g.ch('+',306,218,nu);back(g,a.u,a.mu);leave(g,a.mr,a.r);},['','− Cl^−']),

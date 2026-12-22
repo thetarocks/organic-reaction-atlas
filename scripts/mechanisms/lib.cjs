@@ -71,7 +71,7 @@ function figure(name,title,sub,steps,foot,extra){const g=pen();let y=56;
     g.o.push(`<rect x="20" y="${y}" width="680" height="${H}" rx="14" fill="${C.gold}" stroke="${C.goldRule}" stroke-width="2"/>`);g.text('Beyond NCERT',44,y+37,27,C.goldInk,'start',true);
     let yy=y+72;for(const l of L){g.o.push(`<circle cx="50" cy="${yy-9}" r="4.5" fill="${C.goldRule}"/>`);for(const t of l){g.text(t,66,yy,26);yy+=33;}yy+=8;}y+=H;}
   const h=Math.ceil(y+24);fs.writeFileSync(`${process.env.OUT}/${name.replace(/^\d+_/,'').replace(/_/g,'-')}-${theme}.svg`,`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 ${h}" width="720" height="${h}" font-family="Arial, Helvetica, 'Liberation Sans', sans-serif" role="img"><title>${esc(title.replace(/[_^{}]/g,''))}</title><rect width="720" height="${h}" fill="${C.bg}"/>${g.o.join('\n')}</svg>`);
-  cards[name.replace(/^\d+_/,'').replace(/_/g,'-')]={title:plain(title),example:plain(sub),height:h,steps:steps.flatMap(s=>s.rows?s.rows.map(([k,a,b])=>[plain(k),plain(`${s.names[0]}: ${a.join(' ')}. ${s.names[1]}: ${b.join(' ')}.`)]):s.h?[[plain(s.h),plain(s.cap||'')]]:[]),key:plain(foot||''),beyond:(extra||[]).map(plain)};}
+  cards[name.replace(/^\d+_/,'').replace(/_/g,'-')]={title:plain(title),example:plain(sub),height:h,steps:steps.flatMap(s=>s.rows?s.rows.map(([k,a,b])=>[plain(k),plain(`${s.names[0]}: ${a.join(' ')}. ${s.names[1]}: ${b.join(' ')}.`)]):s.h?[[plain(s.h),plain(s.alt||s.cap||'')]]:[]),key:plain(foot||''),beyond:(extra||[]).map(plain)};}
 const up={'−':'⁻','+':'⁺','2':'²'};
 const plain=s=>s.replace(/S_N(\d)/g,'SN\u200b$1').replace(/\^(.)/g,(_,c)=>up[c]||c).replace(/[_{}]/g,'');
 module.exports={C,figure,tw,cards};

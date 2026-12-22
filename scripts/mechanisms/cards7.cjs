@@ -24,26 +24,26 @@ const invert='Backside S_N2 attack inverts a chiral carbon. Ethyl bromide itself
 
 /* 1-3 ambident ions */
 add('isocyanide-agcn','Haloalkane to isocyanide','Bromoethane + AgCN (alcoholic)',[
- step('Nitrogen attacks carbon','AgCN is mainly covalent, with silver on carbon. The free lone pair is on nitrogen, so N attacks and Br leaves.',225,g=>{
+ step('Nitrogen attacks carbon','Simplified textbook model. AgCN is mainly covalent, with silver on carbon. The free lone pair is on nitrogen, so N attacks and Br leaves.',225,g=>{
   const s=g.at(65,140,'Ag'),c=g.at(150,140,'C'),n=g.at(240,140,'N','f',nu);g.b(s,c);tri(g,c,n);sn2(g,n);},['','− Br^−']),
- step('Bromide takes silver','The Ag–C pair stays on carbon.',150,g=>{
+ step('Bromide takes silver','Simplified textbook model. The Ag–C pair stays on carbon.',150,g=>{
   const r=g.at(150,95,'CH3CH2','l'),n=g.at(255,95,'N','f',nu),c=g.at(355,95,'C'),s=g.at(460,95,'Ag'),b=g.at(610,95,'Br','f',lg);g.b(r,n);tri(g,n,c);const m=g.b(c,s);g.ch('+',255,60,nu);g.ch('−',640,66,lg);
   g.ar(g.lp(b,180,28,lg),[485,95],18);g.ar([m.x,m.y-8],[362,68],-18);},['','− AgBr']),
- answer('Net change','CH3CH2Br + AgCN → CH3CH2NC + AgBr','Compare: KCN is ionic. Its carbon end attacks and gives the nitrile CH3CH2CN. An ion with two attacking atoms is called ambident.',28)
- ],'The atom with the free lone pair decides the product.',['The product is written CH3CH2–N^+≡C^−.',invert,'Tertiary halides tend to eliminate or ionise instead.']);
+ answer('Net change','CH3CH2Br + AgCN → CH3CH2NC + AgBr','Ethyl isocyanide. An ion with two attacking atoms, such as cyanide, is called ambident.',28)
+ ],'With AgCN, attack through nitrogen favours the isocyanide, CH3CH2–N^+≡C^−. With KCN, attack through carbon favours the nitrile, CH3CH2–C≡N.',[invert,'Tertiary halides tend to eliminate or ionise instead.']);
 add('nitroalkane-agno2','Haloalkane to nitroalkane','Bromoethane + AgNO2',[
- step('Nitrogen attacks carbon','AgNO2 is mainly covalent, with silver on oxygen. The lone pair on N attacks as Br leaves.',290,g=>{
+ step('Nitrogen attacks carbon','Simplified textbook model. AgNO2 is mainly covalent, with silver on oxygen. The lone pair on N attacks as Br leaves.',290,g=>{
   const n=g.at(240,140,'N','f',nu);g.b(n,g.at(190,58,'O'),2);g.b(n,g.at(190,222,'OAg'));sn2(g,n);},['','− Br^−']),
- step('Bromide takes silver','The O–Ag pair stays on oxygen, which leaves the nitro group.',290,g=>{
+ step('Bromide takes silver','The O–Ag pair stays on oxygen. This leaves the nitro group.',290,g=>{
   const n=g.at(260,130,'N','f',nu),o=g.at(310,212,'O'),s=g.at(425,212,'Ag'),b=g.at(570,212,'Br','f',lg);g.b(g.at(152,130,'CH3CH2','l'),n);g.b(n,g.at(310,48,'O'),2);g.b(n,o);const m=g.b(o,s);g.ch('+',250,94,nu);g.ch('−',600,183,lg);
   g.ar(g.lp(b,180,28,lg),[450,212],18);g.ar([m.x,m.y+8],[316,239],20);},['','− AgBr']),
- answer('Net change','CH3CH2Br + AgNO2 → CH3CH2NO2 + AgBr','Nitroethane. Compare: KNO2 gives mainly the alkyl nitrite.',28)
- ],'With AgNO2 the new bond is C–N.',['The nitro group has two equal N–O bonds. N is +, and each O carries part of the −.',invert,'Tertiary halides tend to eliminate or ionise instead.']);
+ answer('Net change','CH3CH2Br + AgNO2 → CH3CH2NO2 + AgBr','Nitroethane.',28)
+ ],'Nitrite can react through N or O. In this textbook example, AgNO2 favours nitroethane (CH3CH2–NO2), while KNO2 favours ethyl nitrite (CH3CH2–O–N=O). Both products can form.',['The nitro group has two equal N–O bonds. N is +, and each O carries part of the −.',invert,'Tertiary halides tend to eliminate or ionise instead.']);
 add('alkyl-nitrite','Haloalkane to alkyl nitrite','Bromoethane + KNO2',[
  step('Oxygen attacks carbon','KNO2 is ionic, so the nitrite ion is free. Its negative oxygen attacks as Br leaves.',225,g=>{
   const a=g.at(110,64,'O'),n=g.at(155,140,'N'),o=g.at(240,140,'O','f',nu);g.b(a,n,2);g.b(n,o);g.ch('−',240,104,nu);sn2(g,o);},['','− Br^−']),
- answer('Net change','CH3CH2Br + KNO2 → CH3CH2–O–N=O + KBr','Ethyl nitrite. Compare: AgNO2 gives mainly nitroethane.',28)
- ],'With KNO2 the new bond is C–O.',['This is the textbook preference. Real mixtures can contain both products.',invert,'Tertiary halides tend to eliminate or ionise instead.']);
+ answer('Net change','CH3CH2Br + KNO2 → CH3CH2–O–N=O + KBr','Ethyl nitrite.',28)
+ ],'Nitrite can react through N or O. In this textbook example, KNO2 favours ethyl nitrite (CH3CH2–O–N=O), while AgNO2 favours nitroethane (CH3CH2–NO2). Both products can form.',[invert,'Tertiary halides tend to eliminate or ionise instead.']);
 
 /* 4-7 oxygen, hydride and sulphur nucleophiles */
 add('carboxylate-alkylation','Ester from a silver carboxylate','Bromoethane + CH3COOAg',[
@@ -124,16 +124,24 @@ add('aliphatic-deamination','Aliphatic amine to alcohol','Benzylamine + NaNO2 / 
 
 /* 16-17 Hinsberg */
 const sulf=(g,n)=>{const s=g.at(420,140,'S','f',lg);g.b(s,g.at(350,66,'O'),2);g.b(s,g.at(490,66,'O'),2);g.b(s,g.at(420,234,'C6H5'));const x=g.at(550,140,'Cl','f',lg),m=g.b(s,x);g.ar(g.lp(n,0,28,nu),[397,140],22);g.ar([m.x,m.y-9],[556,112],18);};
+// Side-by-side Hinsberg observations for the three classes of amine.
+const hinsbergTable={h:'Compare the three amines',H:222,alt:'Primary: the sulphonamide dissolves in alkali, and a solid separates on adding acid. Secondary: a solid sulphonamide that stays undissolved in alkali and in acid. Tertiary: no sulphonamide forms, and the amine dissolves in dilute acid as an ammonium salt.',d(g){
+ const X=[265,430,595],row=(y,k,v,b)=>{k.forEach((t,i)=>g.text(t,44,y+i*30,25,mute,'start',true));v.forEach((c,i)=>c.forEach((t,j)=>g.text(t,X[i],y+j*30,25,ink,'middle',b)));};
+ row(36,['Amine'],[['Primary'],['Secondary'],['Tertiary']],true);g.ln(44,54,676,54,C.rule,2);
+ row(92,['With KOH'],[['clear','solution'],['solid','forms'],['no','sulphonamide']]);g.ln(44,142,676,142,C.rule,2);
+ row(180,['Then','dilute acid'],[['solid','separates'],['solid','remains'],['amine','dissolves']]);}};
 add('hinsberg-primary','Hinsberg test: primary amine','Ethylamine + C6H5SO2Cl, aqueous KOH',[
  step('Nitrogen attacks sulphur','The N lone pair bonds to S and Cl leaves. This is drawn as one step for simplicity.',290,g=>{const n=g.at(240,140,'N','f',nu);g.b(g.at(135,140,'C2H5','l'),n);g.b(n,g.at(240,46,'H'));g.b(n,g.at(240,234,'H'));sulf(g,n);},['','− Cl^−']),
  step('Base removes the first N–H','This gives the sulphonamide.',270,g=>depro(g,{c:'N',col:nu,l:['C2H5'],r:['SO2C6H5',1,lg],d:['H']},'OH','−'),['','− H2O']),
  step('Base removes the second N–H','The SO2 group shares the negative charge, so this N–H is acidic. The salt dissolves in alkali.',215,g=>{const a=S(g,{c:'N',col:nu,l:['C2H5'],r:['SO2C6H5',1,lg],u:['H']},330,150);const b=g.at(490,56,'OH','f',nu);g.ch('−',524,28,nu);g.ar(g.lp(b,180,28,nu),[353,54],18);g.ar([a.mu.x+8,a.mu.y],[352,141],22);},['','− H2O']),
- twoLine('Net change','C2H5NH2 + C6H5SO2Cl + 2 KOH','→ C6H5SO2N^−(C2H5) K^+ + KCl + 2 H2O','A clear solution. Adding acid brings back the solid sulphonamide. p-Toluenesulphonyl chloride behaves in the same way.')
+ twoLine('Net change','C2H5NH2 + C6H5SO2Cl + 2 KOH','→ C6H5SO2N^−(C2H5) K^+ + KCl + 2 H2O','A clear solution. Adding acid brings back the solid sulphonamide. p-Toluenesulphonyl chloride behaves in the same way.'),
+ hinsbergTable
  ],'Primary amine: the product still has an acidic N–H, so it dissolves in alkali.','The attack on S may go through a short-lived five-bonded intermediate, not shown.');
 add('hinsberg-secondary','Hinsberg test: secondary amine','Diethylamine + C6H5SO2Cl, aqueous KOH',[
  step('Nitrogen attacks sulphur','The N lone pair bonds to S and Cl leaves. This is drawn as one step for simplicity.',290,g=>{const n=g.at(240,140,'N','f',nu);g.b(g.at(135,140,'C2H5','l'),n);g.b(n,g.at(240,46,'H'));g.b(n,g.at(240,234,'C2H5'));sulf(g,n);},['','− Cl^−']),
  step('Base removes the only N–H','No N–H is left after this.',270,g=>depro(g,{c:'N',col:nu,l:['C2H5'],r:['SO2C6H5',1,lg],d:['C2H5']},'OH','−'),['','− H2O']),
- twoLine('Net change','(C2H5)2NH + C6H5SO2Cl + KOH','→ C6H5SO2N(C2H5)2 + KCl + H2O','A solid that does not dissolve in alkali. Compare: a tertiary amine has no N–H and gives no sulphonamide.')
+ twoLine('Net change','(C2H5)2NH + C6H5SO2Cl + KOH','→ C6H5SO2N(C2H5)2 + KCl + H2O','A solid that does not dissolve in alkali.'),
+ hinsbergTable
  ],'Secondary amine: no N–H remains, so the product stays insoluble in alkali.','A tertiary amine can attack S, but it cannot lose H^+. Water in the alkali then breaks the salt up and the amine is recovered.');
 
 /* 18 tertiary amide, 19 amide, 20 cyclic anhydride */
@@ -147,11 +155,12 @@ add('tertiary-amide','Secondary amine to amide','Dimethylamine + CH3COCl, pyridi
 add('amide-from-acid','Acid to amide with ammonia','Ethanoic acid + NH3, then heat',[
  step('A salt forms first','Proton transfer is fast. On strong heating a little free acid and NH3 are present again.',142,formula('CH3COOH + NH3 → CH3COO^− NH4^+','reversible on heating'),['heat','']),
  step('Ammonia attacks C=O','The C=O π pair moves to oxygen.',292,g=>{const a=S(g,{u:['O',2,lg],l:['H3C'],r:['OH',1,lg]});below(g,'NH3','');pi(g,a.mu,a.u);}),
- step('Proton transfers','Protons move from N to O. An NH4^+ ion from the salt lends one more, so that water can leave. It is returned at the end.',142,formula('CH3C(OH)(NH2)–OH2^+')),
+ {h:'The adduct just after attack',cap:'Nitrogen now has four bonds and a + charge. Oxygen has gained the π pair and a − charge.',H:250,down:['',''],d(g){S(g,{u:['O',1,lg],l:['H3C'],r:['OH',1,lg],d:['NH3',1,nu]},345);g.ch('−',375,22,lg);g.ch('+',405,206,nu);}},
+ step('Proton transfers','One proton moves from N to O^−. An NH4^+ ion from the salt lends one more, so that water can leave. It is returned at the end.',142,formula('CH3C(OH)(NH2)–OH2^+')),
  step('Water leaves','An OH lone pair reforms C=O.',250,g=>{const a=S(g,{u:['OH',1,lg],l:['H3C'],r:['OH2',1,lg],d:['NH2',1,nu]},330);g.ch('+',466,114,lg);back(g,a.u,a.mu);leave(g,a.mr,a.r);},['','− H2O']),
  step('The last proton is lost','A base such as NH3 takes it.',142,formula('CH3C(=OH^+)NH2 + NH3 → CH3CONH2 + NH4^+')),
  answer('Net change','CH3COOH + NH3 → CH3CONH2 + H2O','Ethanamide. Heating drives off the water.')
- ],'Heat is needed because the carboxylate salt is not attacked by NH3.','The proton-transfer order is simplified. Acid chlorides give amides much faster, without heating.');
+ ],'NH3 does not attack the carboxylate salt. Heating gives back some free acid, which reacts, and drives off water.','The proton-transfer order is simplified. Acid chlorides give amides much faster, without heating.');
 const two=(g,{a='O',b='O',ao=2,top=''}={})=>{const V=g.ring(140,170,[0,2,4],55);const p=g.at(270,110,'C'),q=g.at(270,230,'C');g.b(V[1],p);g.b(V[2],q);return{p,q};};
 add('phthalic-anhydride','Phthalic acid to its anhydride','Benzene-1,2-dicarboxylic acid, heat',[
  step('One OH attacks the next C=O','The two COOH groups are side by side, so the attack closes a five-membered ring.',335,g=>{

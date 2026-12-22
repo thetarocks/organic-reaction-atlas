@@ -2164,24 +2164,23 @@ export const mechanismText = {
  "isocyanide-agcn": {
   "title": "Haloalkane to isocyanide",
   "example": "Bromoethane + AgCN (alcoholic)",
-  "height": 1519,
+  "height": 1548,
   "steps": [
    [
     "Nitrogen attacks carbon",
-    "AgCN is mainly covalent, with silver on carbon. The free lone pair is on nitrogen, so N attacks and Br leaves."
+    "Simplified textbook model. AgCN is mainly covalent, with silver on carbon. The free lone pair is on nitrogen, so N attacks and Br leaves."
    ],
    [
     "Bromide takes silver",
-    "The Ag–C pair stays on carbon."
+    "Simplified textbook model. The Ag–C pair stays on carbon."
    ],
    [
     "Net change",
-    "Compare: KCN is ionic. Its carbon end attacks and gives the nitrile CH3CH2CN. An ion with two attacking atoms is called ambident."
+    "Ethyl isocyanide. An ion with two attacking atoms, such as cyanide, is called ambident."
    ]
   ],
-  "key": "The atom with the free lone pair decides the product.",
+  "key": "With AgCN, attack through nitrogen favours the isocyanide, CH3CH2–N⁺≡C⁻. With KCN, attack through carbon favours the nitrile, CH3CH2–C≡N.",
   "beyond": [
-   "The product is written CH3CH2–N⁺≡C⁻.",
    "Backside SN​2 attack inverts a chiral carbon. Ethyl bromide itself is not chiral.",
    "Tertiary halides tend to eliminate or ionise instead."
   ]
@@ -2189,22 +2188,22 @@ export const mechanismText = {
  "nitroalkane-agno2": {
   "title": "Haloalkane to nitroalkane",
   "example": "Bromoethane + AgNO2",
-  "height": 1723,
+  "height": 1828,
   "steps": [
    [
     "Nitrogen attacks carbon",
-    "AgNO2 is mainly covalent, with silver on oxygen. The lone pair on N attacks as Br leaves."
+    "Simplified textbook model. AgNO2 is mainly covalent, with silver on oxygen. The lone pair on N attacks as Br leaves."
    ],
    [
     "Bromide takes silver",
-    "The O–Ag pair stays on oxygen, which leaves the nitro group."
+    "The O–Ag pair stays on oxygen. This leaves the nitro group."
    ],
    [
     "Net change",
-    "Nitroethane. Compare: KNO2 gives mainly the alkyl nitrite."
+    "Nitroethane."
    ]
   ],
-  "key": "With AgNO2 the new bond is C–N.",
+  "key": "Nitrite can react through N or O. In this textbook example, AgNO2 favours nitroethane (CH3CH2–NO2), while KNO2 favours ethyl nitrite (CH3CH2–O–N=O). Both products can form.",
   "beyond": [
    "The nitro group has two equal N–O bonds. N is +, and each O carries part of the −.",
    "Backside SN​2 attack inverts a chiral carbon. Ethyl bromide itself is not chiral.",
@@ -2214,7 +2213,7 @@ export const mechanismText = {
  "alkyl-nitrite": {
   "title": "Haloalkane to alkyl nitrite",
   "example": "Bromoethane + KNO2",
-  "height": 1156,
+  "height": 1153,
   "steps": [
    [
     "Oxygen attacks carbon",
@@ -2222,12 +2221,11 @@ export const mechanismText = {
    ],
    [
     "Net change",
-    "Ethyl nitrite. Compare: AgNO2 gives mainly nitroethane."
+    "Ethyl nitrite."
    ]
   ],
-  "key": "With KNO2 the new bond is C–O.",
+  "key": "Nitrite can react through N or O. In this textbook example, KNO2 favours ethyl nitrite (CH3CH2–O–N=O), while AgNO2 favours nitroethane (CH3CH2–NO2). Both products can form.",
   "beyond": [
-   "This is the textbook preference. Real mixtures can contain both products.",
    "Backside SN​2 attack inverts a chiral carbon. Ethyl bromide itself is not chiral.",
    "Tertiary halides tend to eliminate or ionise instead."
   ]
@@ -2523,7 +2521,7 @@ export const mechanismText = {
  "hinsberg-primary": {
   "title": "Hinsberg test: primary amine",
   "example": "Ethylamine + C6H5SO2Cl, aqueous KOH",
-  "height": 2086,
+  "height": 2388,
   "steps": [
    [
     "Nitrogen attacks sulphur",
@@ -2540,6 +2538,10 @@ export const mechanismText = {
    [
     "Net change",
     "A clear solution. Adding acid brings back the solid sulphonamide. p-Toluenesulphonyl chloride behaves in the same way."
+   ],
+   [
+    "Compare the three amines",
+    "Primary: the sulphonamide dissolves in alkali, and a solid separates on adding acid. Secondary: a solid sulphonamide that stays undissolved in alkali and in acid. Tertiary: no sulphonamide forms, and the amine dissolves in dilute acid as an ammonium salt."
    ]
   ],
   "key": "Primary amine: the product still has an acidic N–H, so it dissolves in alkali.",
@@ -2550,7 +2552,7 @@ export const mechanismText = {
  "hinsberg-secondary": {
   "title": "Hinsberg test: secondary amine",
   "example": "Diethylamine + C6H5SO2Cl, aqueous KOH",
-  "height": 1692,
+  "height": 1940,
   "steps": [
    [
     "Nitrogen attacks sulphur",
@@ -2562,7 +2564,11 @@ export const mechanismText = {
    ],
    [
     "Net change",
-    "A solid that does not dissolve in alkali. Compare: a tertiary amine has no N–H and gives no sulphonamide."
+    "A solid that does not dissolve in alkali."
+   ],
+   [
+    "Compare the three amines",
+    "Primary: the sulphonamide dissolves in alkali, and a solid separates on adding acid. Secondary: a solid sulphonamide that stays undissolved in alkali and in acid. Tertiary: no sulphonamide forms, and the amine dissolves in dilute acid as an ammonium salt."
    ]
   ],
   "key": "Secondary amine: no N–H remains, so the product stays insoluble in alkali.",
@@ -2600,7 +2606,7 @@ export const mechanismText = {
  "amide-from-acid": {
   "title": "Acid to amide with ammonia",
   "example": "Ethanoic acid + NH3, then heat",
-  "height": 2565,
+  "height": 3062,
   "steps": [
    [
     "A salt forms first",
@@ -2611,8 +2617,12 @@ export const mechanismText = {
     "The C=O π pair moves to oxygen."
    ],
    [
+    "The adduct just after attack",
+    "Nitrogen now has four bonds and a + charge. Oxygen has gained the π pair and a − charge."
+   ],
+   [
     "Proton transfers",
-    "Protons move from N to O. An NH4⁺ ion from the salt lends one more, so that water can leave. It is returned at the end."
+    "One proton moves from N to O⁻. An NH4⁺ ion from the salt lends one more, so that water can leave. It is returned at the end."
    ],
    [
     "Water leaves",
@@ -2627,7 +2637,7 @@ export const mechanismText = {
     "Ethanamide. Heating drives off the water."
    ]
   ],
-  "key": "Heat is needed because the carboxylate salt is not attacked by NH3.",
+  "key": "NH3 does not attack the carboxylate salt. Heating gives back some free acid, which reacts, and drives off water.",
   "beyond": [
    "The proton-transfer order is simplified. Acid chlorides give amides much faster, without heating."
   ]
@@ -2708,11 +2718,11 @@ export const mechanismText = {
  "gattermann-koch": {
   "title": "Gattermann–Koch reaction",
   "example": "Benzene + CO + HCl, anhydrous AlCl3 / CuCl",
-  "height": 2110,
+  "height": 2144,
   "steps": [
    [
     "A formyl cation forms",
-    "CO, HCl and AlCl3 together supply this electrophile. CuCl helps by holding CO."
+    "HCO⁺ is a simplified picture of the formylating electrophile that CO, HCl and AlCl3 supply together. CuCl helps by holding CO."
    ],
    [
     "The ring attacks carbon",
@@ -2942,15 +2952,19 @@ export const mechanismText = {
  "peptide-bond": {
   "title": "Making a peptide bond",
   "example": "Two glycine molecules (simplified)",
-  "height": 2026,
+  "height": 2448,
   "steps": [
    [
+    "Read this first",
+    "This diagram tracks the bonds that change overall. Mixing two glycine molecules in water does not readily form a peptide. Cells and laboratory syntheses normally activate the carboxyl group first."
+   ],
+   [
     "N attacks the C=O of the next acid",
-    "The free NH2 form is needed. This direct step is simplified: in cells and in the laboratory the COOH group is activated first."
+    "The free NH2 form is needed. The direct attack on COOH is simplified."
    ],
    [
     "Proton transfers",
-    "Protons move from N to O. Another COOH group lends one more, so that water can leave. It is returned at the end."
+    "One proton moves from N to O⁻. Another COOH group lends one more, so that water can leave. It is returned at the end."
    ],
    [
     "Water leaves",
@@ -3004,7 +3018,7 @@ export const mechanismText = {
  "zwitterion": {
   "title": "Amino acid to zwitterion",
   "example": "Glycine in water",
-  "height": 1434,
+  "height": 1468,
   "steps": [
    [
     "The COOH group gives up H⁺",
@@ -3016,7 +3030,7 @@ export const mechanismText = {
    ],
    [
     "Net change",
-    "The zwitterion has no overall charge. In strong acid the ion is ⁺H3NCH2COOH, and in strong alkali H2NCH2COO⁻."
+    "The zwitterion is the main form near neutral pH. Its two formal charges give zero net charge. In strong acid the ion is ⁺H3NCH2COOH, and in strong alkali H2NCH2COO⁻."
    ]
   ],
   "key": "An acid group and a basic group in one molecule neutralise each other.",
@@ -3082,11 +3096,15 @@ export const mechanismText = {
  "ethene-polymerisation": {
   "title": "Ethene to polythene",
   "example": "Ethene + a trace of peroxide, heat, pressure",
-  "height": 1803,
+  "height": 2123,
   "steps": [
    [
-    "Initiation: a radical adds",
-    "A peroxide splits into two R• radicals. One adds to ethene. Half-headed arrows move one electron each."
+    "Initiation: the peroxide splits",
+    "Heat breaks the weak O–O bond evenly. Half-headed arrows move one electron each."
+   ],
+   [
+    "Initiation: RO• adds to ethene",
+    "One electron from RO• and one from the π bond make the new O–C bond."
    ],
    [
     "Propagation: the chain grows",
@@ -3140,30 +3158,34 @@ export const mechanismText = {
  "ethyl-hydrogensulphate": {
   "title": "Ethyl hydrogen sulphate to ethanol",
   "example": "C2H5OSO3H + H2O, heat",
-  "height": 1468,
+  "height": 1991,
   "steps": [
    [
-    "Water attacks carbon",
-    "Hydrogen sulphate is a good leaving group."
+    "Acid protonates the bridging oxygen",
+    "In water the ester is mostly present as its ion. The O that joins C to S takes up H⁺."
    ],
    [
-    "The oxonium ion loses H⁺",
-    "Another water molecule takes the proton."
+    "The S–O bond breaks",
+    "The S–O pair stays on the ethanol oxygen. The C–O bond is not touched."
+   ],
+   [
+    "Water takes up SO3",
+    "This gives back the sulphuric acid."
    ],
    [
     "Net change",
     "Ethanol. The sulphuric acid used in the first stage is formed again."
    ]
   ],
-  "key": "With the first stage, H2SO4 has added water across C=C.",
+  "key": "The oxygen in ethanol is the one already bonded to the ethyl group. With the first stage, H2SO4 has added water across C=C.",
   "beyond": [
-   "Ethanol is primary, so SN​2 is drawn. Secondary and tertiary hydrogen sulphates can react through a carbocation."
+   "Labelling with oxygen-18 showed that the S–O bond breaks in acid. In alkali the C–O bond breaks instead. Free SO3 is a simplification, since water takes it up at once."
   ]
  },
  "kolbe-electrolysis": {
   "title": "Kolbe electrolysis",
   "example": "Aqueous sodium ethanoate, electric current",
-  "height": 2084,
+  "height": 2220,
   "steps": [
    [
     "Anode: the ion loses an electron",
@@ -3179,16 +3201,16 @@ export const mechanismText = {
    ],
    [
     "Cathode: water is reduced",
-    "Hydrogen gas forms here, not sodium."
+    "Water is reduced here, not Na⁺. This gives H2 and OH⁻, so the solution near the cathode becomes more alkaline."
    ],
    [
     "Net change",
-    "Ethane. Methane cannot be made this way, because two R groups always join."
+    "Ethane. Methane cannot be made this way, because two R groups join."
    ]
   ],
-  "key": "Two R groups join after each loses CO2, so the product has an even number of carbons.",
+  "key": "When two identical alkyl radicals couple, the alkane is symmetrical and has an even number of carbon atoms.",
   "beyond": [
-   "Two different carboxylates give a mixture of three alkanes, so the method suits symmetrical products."
+   "With mixed salts, unlike radicals can also couple. Ethanoate and propanoate can give ethane, propane and butane. Propane has an odd number of carbons."
   ]
  },
  "phenol-acylation": {
