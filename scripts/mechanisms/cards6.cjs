@@ -109,7 +109,7 @@ add('alkyne-br2','Adding Br2 twice to an alkyne','Ethyne + excess Br2',[
  step('trans-1,2-Dibromoethene','The two Br atoms are on opposite sides. This is usually the main product with one Br2.',230,g=>{
   const a=g.at(295,120,'C'),b=g.at(425,120,'C');g.b(a,b,2);g.b(g.at(225,50,'Br','f',lg),a);g.b(g.at(225,190,'H'),a);g.b(b,g.at(495,50,'H'));g.b(b,g.at(495,190,'Br','f',lg));},['Br2','']),
  step('A second Br2 adds','It follows the same path as bromine addition to an alkene.',142,formula('BrCH=CHBr + Br2 → Br2CH–CHBr2','A second bromonium ion forms and opens.')),
- answer('Product','Br2CH–CHBr2','1,1,2,2-Tetrabromoethane. The orange bromine colour fades.')
+ answer('Product','Br2CH–CHBr2','1,1,2,2-Tetrabromoethane. Bromine is consumed during addition. Excess bromine leaves a residual orange colour.')
  ],'Each Br2 uses up one π bond.','Alkynes usually react with Br2 more slowly than alkenes do.');
 
 /* 6 dissolving metal */
@@ -192,7 +192,7 @@ add('friedel-rearrangement','Friedel–Crafts with rearrangement','Benzene + 1-c
 /* 12 sulphonation */
 add('sulphonation','Sulphonation of benzene','Benzene + oleum (SO3 in H2SO4), heat',[
  step('The ring attacks SO3','Sulphur is electron-poor because three oxygens pull on it. One S=O π pair moves to oxygen.',300,g=>attack(g,'',g=>{
-  const s=g.at(420,180,'S','f',lg);g.b(s,g.at(420,88,'O'),2);g.b(s,g.at(420,270,'O'),2);const o=g.at(520,180,'O'),m=g.b(s,o,2);g.ar([m.x,m.y-11],[524,154],16);return s;})),
+  const s=g.at(450,170,'S','f',lg);g.b(s,g.at(367,122,'O'),2);g.b(s,g.at(450,266,'O'),2);const o=g.at(533,122,'O'),m=g.b(s,o,2);g.ar([m.x+7,m.y+12],[540,148],-14);return s;})),
  step('H^+ is lost','One resonance form is drawn. HSO4^− takes H, and the C–H pair restores the ring.',285,g=>{lose(g,'','SO3',['OSO3H','−',513]);g.ch('−',476,112,lg);}),
  step('The sulphonate takes a proton','Acid in the mixture gives the final product.',142,formula('C6H5SO3^− + H2SO4 → C6H5SO3H + HSO4^−')),
  {h:'Product: benzenesulphonic acid',cap:'The ring H is replaced by SO3H.',H:200,end:1,d(g){product(g,'','SO3H');}}

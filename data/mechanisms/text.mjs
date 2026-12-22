@@ -1720,7 +1720,7 @@ export const mechanismText = {
  "alkyne-br2": {
   "title": "Adding Br2 twice to an alkyne",
   "example": "Ethyne + excess Br2",
-  "height": 2383,
+  "height": 2417,
   "steps": [
    [
     "A π pair attacks bromine",
@@ -1740,7 +1740,7 @@ export const mechanismText = {
    ],
    [
     "Product",
-    "1,1,2,2-Tetrabromoethane. The orange bromine colour fades."
+    "1,1,2,2-Tetrabromoethane. Bromine is consumed during addition. Excess bromine leaves a residual orange colour."
    ]
   ],
   "key": "Each Br2 uses up one π bond.",
