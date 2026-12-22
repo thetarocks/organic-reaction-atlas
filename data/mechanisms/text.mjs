@@ -1593,7 +1593,7 @@ export const mechanismText = {
  "ozonolysis": {
   "title": "Ozonolysis of an alkene",
   "example": "But-2-ene: 1. O3  2. Zn / H2O",
-  "height": 2638,
+  "height": 2713,
   "steps": [
    [
     "Ozone adds across C=C",
@@ -1605,7 +1605,7 @@ export const mechanismText = {
    ],
    [
     "The two pieces join again",
-    "The carbonyl oxide turns round and adds to the aldehyde. This closes the ozonide ring."
+    "The carbonyl oxide on the left is called the Criegee intermediate. It turns round and adds to the aldehyde, which closes the ozonide ring."
    ],
    [
     "Zinc and water open the ozonide",
@@ -1618,13 +1618,14 @@ export const mechanismText = {
   ],
   "key": "Cut the C=C and put O on each end.",
   "beyond": [
-   "This is the usual textbook path (the Criegee mechanism). An alkene carbon with two alkyl groups gives a ketone instead of an aldehyde."
+   "Oxidative work-up with H2O2 gives two molecules of ethanoic acid instead.",
+   "An alkene carbon with two alkyl groups gives a ketone."
   ]
  },
  "hydroboration": {
   "title": "Hydroboration–oxidation",
   "example": "Propene: 1. BH3·THF  2. H2O2 / OH⁻",
-  "height": 2845,
+  "height": 2886,
   "steps": [
    [
     "B and H add together",
@@ -1653,7 +1654,8 @@ export const mechanismText = {
   ],
   "key": "B goes to the less crowded carbon, and OH takes its place.",
   "beyond": [
-   "In a ring alkene, H and OH end up on the same face (cis), because the addition is one step and the group moves with retention."
+   "The alcohol oxygen comes from H2O2. No free carbocation forms.",
+   "With 1-methylcyclohexene the added H and OH are cis, so CH3 and OH are trans."
   ]
  },
  "baeyer-dihydroxylation": {
@@ -1663,15 +1665,15 @@ export const mechanismText = {
   "steps": [
    [
     "Permanganate adds in one step",
-    "Both C–O bonds form on the same face. Mn gains two electrons."
+    "Both C–O bonds form on the same face. Mn goes from +7 to +5."
    ],
    [
     "A cyclic manganate ester",
-    "Mn has gone from +7 to +5. Both oxygens sit on the same side of the C–C bond."
+    "Mn is now +5. Both oxygens sit on the same side of the C–C bond."
    ],
    [
     "Water breaks the Mn–O bonds",
-    "The C–O bonds stay, so both O atoms remain where they were added. Mn ends as brown MnO2. These steps are summarised."
+    "The C–O bonds stay, so both O atoms remain where they were added. Mn ends at +4 in brown MnO2. These steps are summarised."
    ],
    [
     "Overall change",
@@ -1686,8 +1688,8 @@ export const mechanismText = {
  },
  "alkyne-hbr": {
   "title": "Adding HBr twice to an alkyne",
-  "example": "Ethyne + 2 HBr",
-  "height": 2234,
+  "example": "Ethyne + 2 HBr, no peroxide",
+  "height": 2300,
   "steps": [
    [
     "A π pair takes H from H–Br",
@@ -1712,17 +1714,17 @@ export const mechanismText = {
   ],
   "key": "Both Br atoms end on the same carbon.",
   "beyond": [
-   "With propyne, H goes to the end carbon both times and the product is 2,2-dibromopropane."
+   "Ethyne is symmetric, so the first H can join either carbon. With propyne, H goes to the end carbon both times (Markovnikov) and the product is 2,2-dibromopropane."
   ]
  },
  "alkyne-br2": {
   "title": "Adding Br2 twice to an alkyne",
   "example": "Ethyne + excess Br2",
-  "height": 2315,
+  "height": 2383,
   "steps": [
    [
     "A π pair attacks bromine",
-    "The Br–Br pair leaves with the far bromine."
+    "Three pairs move together. The π pair and a Br lone pair make the two C–Br bonds of the ring, and the Br–Br pair leaves with the far bromine."
    ],
    [
     "Bromide attacks from the other side",
@@ -1749,7 +1751,7 @@ export const mechanismText = {
  "dissolving-metal": {
   "title": "Alkyne to trans alkene with sodium",
   "example": "But-2-yne + Na in liquid NH3",
-  "height": 2669,
+  "height": 2846,
   "steps": [
    [
     "Na gives one electron",
@@ -1757,7 +1759,7 @@ export const mechanismText = {
    ],
    [
     "It takes H from NH3",
-    "The lone pair on carbon takes a proton, and the N–H pair stays on N."
+    "The radical anion is bent, with the CH3 groups apart. The lone pair on carbon takes a proton, and the N–H pair stays on N."
    ],
    [
     "A second Na gives an electron",
@@ -1769,21 +1771,22 @@ export const mechanismText = {
    ],
    [
     "Product: trans-but-2-ene",
-    "Overall: CH3C≡CCH3 + 2 Na + 2 NH3 → trans-but-2-ene + 2 NaNH2."
+    "Overall: CH3C≡CCH3 + 2 Na + 2 NH3 → trans-but-2-ene + 2 NaNH2. Compare: H2 with Lindlar catalyst gives the cis alkene."
    ]
   ],
   "key": "Two electrons from Na and two protons from NH3.",
   "beyond": [
-   "H2 with Lindlar catalyst gives the cis alkene instead, because both H atoms come from the metal surface."
+   "With Lindlar catalyst both H atoms come from the metal surface, so they add to the same side.",
+   "Under these conditions a terminal alkyne tends to form its acetylide ion, so this reduction is mainly useful for internal alkynes."
   ]
  },
  "double-dehydrohalogenation": {
   "title": "Dihalide to alkyne: HBr lost twice",
-  "example": "1,2-Dibromoethane: 1. alcoholic KOH  2. NaNH2",
-  "height": 2245,
+  "example": "1. Alcoholic KOH  2. excess NaNH2  3. H2O",
+  "height": 2319,
   "steps": [
    [
-    "First loss of HBr",
+    "1,2-Dibromoethane loses HBr",
     "KOH in ethanol gives some C2H5O⁻. It takes H as Br leaves from the next carbon, all in one step."
    ],
    [
@@ -1805,26 +1808,31 @@ export const mechanismText = {
   ],
   "key": "Each loss of HBr adds one π bond.",
   "beyond": [
+   "Excess NaNH2 can also carry out both eliminations under suitable conditions.",
    "A dihalide with both Br atoms on one carbon (gem) also gives an alkyne this way."
   ]
  },
  "zinc-dehalogenation": {
   "title": "Dihalide to alkene with zinc",
   "example": "1,2-Dibromoethane + Zn, heat",
-  "height": 1124,
+  "height": 1440,
   "steps": [
    [
-    "Zinc pushes out both bromines",
-    "Zn gives two electrons to one Br. That C–Br pair becomes the π bond, and the other Br leaves with its pair."
+    "Zinc supplies two electrons",
+    "Zn is oxidised at the metal surface."
    ],
    [
-    "Products",
-    "Ethene forms."
+    "Both C–Br bonds break",
+    "Zn supplies two electrons overall. Both C–Br bonds break and a C=C bond forms. This is a simplified net picture: no curved arrows are drawn because the surface steps are not fully settled."
+   ],
+   [
+    "Net change",
+    "Ethene and zinc bromide form."
    ]
   ],
-  "key": "Zn is oxidised to Zn2+ and the two Br atoms leave.",
+  "key": "Zn loses two electrons, and the two Br atoms leave as Br⁻.",
   "beyond": [
-   "This drawing is a simplified summary. The reaction takes place on the zinc surface and may go through a C–Zn bond."
+   "A C–Zn intermediate on the metal surface is one possible pathway."
   ]
  },
  "alkene-h2so4": {
@@ -1887,7 +1895,7 @@ export const mechanismText = {
     "This weakens the C–Cl bond."
    ],
    [
-    "H shifts as the C–Cl bond breaks",
+    "1,2-Hydride shift as C–Cl breaks",
     "H moves with its bond pair to the end carbon. A free primary cation is not formed."
    ],
    [
@@ -1938,7 +1946,7 @@ export const mechanismText = {
  "phenol-bromination": {
   "title": "Bromination of phenol",
   "example": "Phenol + Br2 in CS2, low temperature",
-  "height": 1826,
+  "height": 1861,
   "steps": [
    [
     "The ring attacks bromine",
@@ -1950,12 +1958,12 @@ export const mechanismText = {
    ],
    [
     "Product: 4-bromophenol",
-    "The ortho product, 2-bromophenol, also forms in smaller amount."
+    "2-Bromophenol also forms in smaller amount. Compare: bromine water gives 2,4,6-tribromophenol, a white solid (C6H5OH + 3 Br2 → C6H2Br3OH + 3 HBr)."
    ]
   ],
   "key": "OH pushes electrons into the ring, so no Lewis acid is needed.",
   "beyond": [
-   "Bromine water goes further: C6H5OH + 3 Br2 → 2,4,6-tribromophenol (white solid) + 3 HBr. In water some phenol is present as phenoxide, which is even more reactive."
+   "In water some phenol is present as phenoxide. It pushes electrons into the ring even more strongly, so three Br atoms go in."
   ]
  },
  "anisole-bromination": {
@@ -1984,7 +1992,7 @@ export const mechanismText = {
  "acetanilide-bromination": {
   "title": "Bromination of acetanilide",
   "example": "Acetanilide + Br2 in ethanoic acid",
-  "height": 1798,
+  "height": 1866,
   "steps": [
    [
     "The ring attacks bromine",
@@ -1996,12 +2004,12 @@ export const mechanismText = {
    ],
    [
     "Product: 4-bromoacetanilide",
-    "Hydrolysis then gives 4-bromoaniline."
+    "Hydrolysis then gives 4-bromoaniline. Compare: aniline itself with bromine water gives 2,4,6-tribromoaniline."
    ]
   ],
   "key": "The NHCOCH3 group is large and only moderately activating, so one Br goes in, mainly para.",
   "beyond": [
-   "Aniline itself reacts with bromine water to give 2,4,6-tribromoaniline. In the amide, C=O also pulls on the N lone pair, so the ring is less reactive."
+   "In the amide, C=O also pulls on the N lone pair, so less electron density reaches the ring than in aniline."
   ]
  },
  "azo-phenol": {
@@ -2034,7 +2042,7 @@ export const mechanismText = {
  "azo-aniline": {
   "title": "Azo coupling with aniline",
   "example": "Benzenediazonium chloride + aniline, weak acid",
-  "height": 1759,
+  "height": 1899,
   "steps": [
    [
     "The ring attacks the end nitrogen",
@@ -2051,7 +2059,8 @@ export const mechanismText = {
   ],
   "key": "Free aniline is the nucleophile, so the solution must be only weakly acidic.",
   "beyond": [
-   "In strong acid, aniline becomes C6H5NH3⁺. It has no free lone pair to feed the ring, so coupling is very slow."
+   "In strong acid, aniline becomes C6H5NH3⁺. It has no free lone pair to feed the ring, so coupling is very slow.",
+   "Coupling at N can come first. In acid that diazoamino compound can change into the para dye. The direct ring attack shown is a simplified path."
   ]
  },
  "sandmeyer": {
@@ -2061,7 +2070,7 @@ export const mechanismText = {
   "steps": [
    [
     "Copper(I) gives one electron",
-    "Cu goes from +1 to +2. This one-electron path is the accepted outline, but some details are still discussed."
+    "Cu goes from +1 to +2. This radical sequence is a simplified model, and some details are still discussed."
    ],
    [
     "Nitrogen gas is lost",
@@ -2084,7 +2093,7 @@ export const mechanismText = {
  "cumene-process": {
   "title": "Cumene to phenol and propanone",
   "example": "Cumene: 1. O2 (air)  2. dilute acid",
-  "height": 3176,
+  "height": 3633,
   "steps": [
    [
     "Air oxidises the benzylic C–H",
@@ -2099,8 +2108,12 @@ export const mechanismText = {
     "The C–C6H5 pair shifts to oxygen while the O–O bond breaks. An electron-poor oxygen is never set free."
    ],
    [
+    "Oxygen shares the + charge",
+    "These are two drawings of one cation. An O lone pair forms the C=O⁺ bond."
+   ],
+   [
     "Water adds to the cation",
-    "The + charge is shared with the neighbouring oxygen."
+    "Water attacks the carbon that carries the + charge."
    ],
    [
     "Phenol leaves",
@@ -2115,7 +2128,7 @@ export const mechanismText = {
     "Phenol, with propanone as a useful co-product."
    ]
   ],
-  "key": "The phenyl group migrates from carbon to oxygen.",
+  "key": "The phenyl group migrates from carbon to oxygen (Hock rearrangement).",
   "beyond": [
    "Phenyl moves more readily than methyl here, because the ring helps to share the + charge as it shifts."
   ]
@@ -2123,18 +2136,18 @@ export const mechanismText = {
  "side-chain-chlorination": {
   "title": "Side-chain chlorination of toluene",
   "example": "Toluene + Cl2, light (no Lewis acid)",
-  "height": 1623,
+  "height": 1697,
   "steps": [
    [
-    "Light splits Cl–Cl",
+    "Initiation: light splits Cl–Cl",
     "Half-headed arrows move one electron each."
    ],
    [
-    "Cl• takes a benzylic H",
+    "Propagation 1: Cl• takes a benzylic H",
     "The CH3 hydrogen is lost, not a ring H, because the benzylic radical is stabilised by the ring."
    ],
    [
-    "The benzylic radical takes Cl",
+    "Propagation 2: the radical takes Cl",
     "A new Cl• forms and the chain goes on."
    ],
    [
@@ -2144,6 +2157,7 @@ export const mechanismText = {
   ],
   "key": "Light: chlorine goes to the side chain. Lewis acid: chlorine goes to the ring.",
   "beyond": [
+   "The chain ends when two radicals meet, for example 2 Cl• → Cl2.",
    "With more Cl2 the same steps repeat, giving C6H5CHCl2 (benzal chloride) and then C6H5CCl3."
   ]
  },

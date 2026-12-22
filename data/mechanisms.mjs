@@ -357,7 +357,7 @@ export const mechanisms = [
     ncert: {chapter: 13, pages: 'p. 316 (background)', pdfPage: 22},
     reference: openStax('9.2', '9-2-preparation-of-alkynes-elimination-reactions-of-dihalides')},
   {id: 'zinc-dehalogenation', approved: false, reactions: [373],
-    scope: 'A simplified electron count for a reaction on a metal surface.',
+    scope: 'A net electron count for a reaction on a metal surface. The ethene example does not show stereochemistry.',
     ncert: {chapter: 13, pages: 'p. 310 (background)', pdfPage: 16}},
   {id: 'alkene-h2so4', approved: false, reactions: [382], relatedReactions: [383, 384],
     scope: 'Propene is drawn. Ethene gives ethyl hydrogen sulphate. The OpenStax page covers the Markovnikov orientation.',
