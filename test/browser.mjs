@@ -115,6 +115,7 @@ try {
   assert.deepEqual(await desktop.evaluate("[...document.querySelectorAll('#tests-result h3')].map(card => card.textContent)"), ['2,4-DNPH test']);
   await desktop.set('#tests-search', 'phenol and aniline');
   assert.match(await desktop.text('#test-pair-result'), /does not distinguish this pair/);
+  assert.match(await desktop.text('#test-pair-result .test-pair-observations'), /Phenol.*Aniline/s);
   await desktop.set('#tests-search', 'ethanol and methanol');
   assert.match(await desktop.text('#test-pair-result'), /No side-by-side comparison/);
   assert.match(await desktop.text('#test-pair-result'), /Ethanol.*Iodoform test/s);
@@ -122,6 +123,18 @@ try {
   assert.match(await desktop.text('#tests-result'), /Iodoform test/);
   assert(await desktop.evaluate("!document.querySelector('#tests-result').hidden"));
 
+  await desktop.click('#tab-named');
+  await desktop.click('[data-compare=carbonyl]');
+  assert.match(await desktop.text('#dialog-body'), /Clemmensen reduction.*Acidic medium.*Wolff–Kishner reduction.*Basic medium/s);
+  const method = '#dialog-body [data-compare-reaction]';
+  const firstMethod = await desktop.evaluate("document.querySelector('" + method + "').dataset.compareReaction");
+  await desktop.click(method);
+  assert.match(await desktop.text('#dialog-title'), /Clemmensen reduction/);
+  assert(await desktop.evaluate("!!document.querySelector('#dialog-body [data-bookmark]')"));
+  await desktop.click('[data-compare-back]');
+  assert.equal(await desktop.text('#dialog-title'), 'Clemmensen vs. Wolff–Kishner');
+  assert.equal(await desktop.evaluate('document.activeElement.dataset.compareReaction'), firstMethod);
+  await desktop.click('#reaction-detail [data-close]');
   await desktop.click('#tab-mechanisms');
   assert.equal(await desktop.evaluate('location.hash'), '#mechanisms');
   assert.deepEqual(await desktop.evaluate("Array.from(document.querySelectorAll('#mechanism-list .mechanism-card'), card => card.dataset.mechanism)"),
@@ -173,6 +186,8 @@ try {
   assert.match(await desktop.text('#route-result .flow'), /Ethanoic acid.*Ethanoyl chloride.*Benzene.*Acetophenone/s);
   await desktop.click('.route-options summary');
   assert.match(await desktop.text('.route-comparison'), /Ethanoic anhydride.*Benzene/s);
+  assert.equal(await desktop.evaluate("getComputedStyle(document.querySelector('.route-diagram')).display"), 'none');
+  assert.equal(await desktop.evaluate("document.querySelector('.route-options').closest('#route-result').id"), 'route-result');
   await desktop.click('.route-comparison-step[data-reaction="422"]');
   assert(await desktop.evaluate("document.querySelector('#reaction-detail').open"));
   assert.match(await desktop.text('#dialog-title'), /Friedel–Crafts acylation with ethanoic anhydride/);
@@ -320,7 +335,8 @@ try {
   await phone.click('[data-quiz-mode="practice"]');
   assert.equal(await phone.text('#quiz-question'), questionBeforeGuide);
   await phone.set('#quiz-mode', 'multi', 'change');
-  assert.match(await phone.text('#quiz-pool'), /8 available/);
+  const multiStepCount = quizData.questions.filter(({exam, multiStep}) => exam === 'jee' && multiStep).length;
+  assert.match(await phone.text('#quiz-pool'), new RegExp(multiStepCount + ' available'));
   await phone.set('#quiz-topic', 'carbonyls', 'change');
   const practiceHash = await phone.evaluate('location.hash');
   assert.equal(practiceHash, '#quiz?mode=multi&topic=carbonyls');
@@ -328,11 +344,26 @@ try {
   assert.equal(await phone.evaluate("document.querySelector('#quiz-mode').value"), 'multi');
   assert.equal(await phone.evaluate("document.querySelector('#quiz-topic').value"), 'carbonyls');
   assert.equal(await phone.text('#quiz-question'), questionBeforeGuide);
-  assert.match(await phone.text('#quiz-pool'), /2 available/);
-  await phone.set('#quiz-topic', '', 'change');
+  const carbonylCount = quizData.questions.filter(({exam, multiStep, topic}) =>
+    exam === 'jee' && multiStep && topic === 'carbonyls').length;
+  assert.match(await phone.text('#quiz-pool'), new RegExp(carbonylCount + ' available'));
+  await phone.set('#quiz-mode', 'multi-pyq', 'change');
+  const pyqHash = await phone.evaluate('location.hash');
+  assert.equal(pyqHash, '#quiz?mode=multi-pyq&topic=carbonyls');
+  await phone.navigate(base + '?reload=multi-pyq' + pyqHash);
+  assert.equal(await phone.evaluate("document.querySelector('#quiz-mode').value"), 'multi-pyq');
   await phone.click('#quiz-new-round');
   await phone.click('#quiz-restart [value=restart]');
-  await phone.waitFor("document.querySelector('.quiz-source-line')?.textContent.includes('Original Atlas practice')");
+  await phone.waitFor("document.querySelector('.quiz-source-line')?.textContent.includes('Adapted JEE Main PYQ')");
+  assert(await phone.evaluate("document.querySelectorAll('.quiz-procedure li').length >= 2"));
+  const sourcedPrompt = await phone.text('#quiz-question');
+  const shown = quizData.questions.find(q => q.prompt === sourcedPrompt);
+  assert(shown);
+  await phone.click(`#quiz-answer input[value="${shown.answer}"]`);
+  await phone.click('#quiz-answer button[type=submit]');
+  assert.match(await phone.text('#quiz-feedback h4'), /Correct/);
+  assert.equal(await phone.evaluate("document.querySelector('#quiz-feedback .quiz-references a').href"),
+    quizData.references[shown.id].url);
   await phone.navigate(base + '#quiz?exam=cbse&view=guide');
   const writtenExample = '[data-quiz-question=cbse-meta-acetophenone]';
   await phone.click(writtenExample);

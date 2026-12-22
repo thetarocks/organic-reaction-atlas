@@ -242,6 +242,7 @@ export function initializeQuiz({ui, byId, atlasToolbar, structureImage, syncView
     return quizData.questions.filter(question => {
       if (question.exam !== exam || (topic.value && topic.value !== question.topic)) return false;
       if (mode.value === 'extension') return question.extension;
+      if (mode.value === 'multi-pyq') return question.multiStep && quizData.references[question.id].kind === 'Adapted JEE Main PYQ';
       if (mode.value === 'multi') return question.multiStep;
       return mode.value === 'all' || question.edgeCase;
     });
@@ -318,6 +319,7 @@ export function initializeQuiz({ui, byId, atlasToolbar, structureImage, syncView
       <div class="quiz-progress quiz-meta"><span>${review ? 'Retry · ' : ''}Question ${position + 1} of ${questions.length}</span><span>${esc(quizTitle(question.topic))}${question.multiStep ? ' · Multi-step' : question.extension ? ' · JEE extension' : question.edgeCase ? ' · Edge case' : ''}</span></div>
       <h3 class="quiz-prompt" id="quiz-question" tabindex="-1">${chemical(question.prompt)}</h3>
       <p class="quiz-meta quiz-source-line">${esc(source.kind || 'Related PYQ')} · ${esc(source.label)}</p>
+      ${question.procedure?.length ? `<ol class="quiz-procedure" aria-label="Reaction steps">${question.procedure.map(step => `<li>${chemical(step)}</li>`).join('')}</ol>` : ''}
       ${scheme(question)}
       <form id="quiz-answer">${response}<div class="quiz-actions"><button type="submit" class="primary">${question.written ? 'Show model answer' : 'Check answer'}</button></div></form>
       <div id="quiz-feedback" class="quiz-feedback" hidden></div>
@@ -526,7 +528,7 @@ export function initializeQuiz({ui, byId, atlasToolbar, structureImage, syncView
     guideTopic.innerHTML = topic.innerHTML;
     guideTopic.value = guideSelection;
     if (guideTopic.selectedIndex < 0) guideTopic.value = '';
-    for (const value of ['extension', 'multi']) mode.querySelector('[value="' + value + '"]').hidden = exam !== 'jee';
+    for (const value of ['extension', 'multi', 'multi-pyq']) mode.querySelector('[value="' + value + '"]').hidden = exam !== 'jee';
     restoreRound(saved);
     showMode(view);
     renderHistory();

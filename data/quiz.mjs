@@ -1,5 +1,15 @@
 export const quizData = {
   "references": {
+    "pyq-bromobenzene-hofmann": {"kind": "Adapted JEE Main PYQ", "label": "2024 30 Jan Shift 1", "url": "https://time4education.com/api/uploads/JEE-Main-Previous-Year-Questions-and-Solutions/2024/JEE-Main-2024-Shift-1-Exam-held-on-30.01.2024.pdf#page=32"},
+    "pyq-butane-chain-hydration": {"kind": "Adapted JEE Main PYQ", "label": "2025 02 Apr Shift 1", "url": "https://www.ayjr.in/wp-content/uploads/JEE-Mains-02-April-2025-Paper-Shift-1.pdf#page=17", "paper": "https://cdnbbsr.s3waas.gov.in/s388a839f2f6f1427879fc33ee4acf4f66/uploads/2026/11/2026112046597796.pdf"},
+    "pyq-benzene-phenol-zinc": {"kind": "Adapted JEE Main PYQ", "label": "2025 04 Apr Shift 1", "url": "https://www.molsynapse.com/pyq/jee-main/hydrocarbons/benzene-and-electrophilic-aromatic-substitution/", "paper": "https://cdnbbsr.s3waas.gov.in/s3f8e59f4b2fe7c5705bf878bbd494ccdf/uploads/2026/11/2026112022376238.pdf"},
+    "pyq-ortho-bromoaniline-block": {"kind": "Adapted JEE Main PYQ", "label": "2025 24 Jan Shift 2", "url": "https://www.allenoverseas.com/wp-content/themes/ALLENOverseas/lp-assets/exam-page/2025/chemistry/2401-Chemistry_Paper_With_Solution_Evening.pdf#page=2"},
+    "pyq-dibal-aldol-fusion": {"kind": "Adapted JEE Main PYQ", "label": "2024 29 Jan Shift 2", "url": "https://abhyudayup.in/storage/dashboard/abhyuday-pdf/iit-jee/pyq/mains/jab-feb-2024/29-jan-2024-Paper-2.pdf#page=22"},
+    "pyq-acyl-chloride-deamination": {"kind": "Adapted JEE Main PYQ", "label": "2021 27 Aug Shift 1", "url": "https://www.toppwise.com/question/y-7446a8cd0348"},
+    "pyq-nitroaniline-nitrogen": {"kind": "Adapted JEE Main PYQ", "label": "2026 21 Jan Shift 1 · Q73", "url": "https://www.esaral.com/media/uploads/2026/11/26/162526-21%20Jan%202026%20Shift%201%20JEE%20Main%202026%20Chemistry%20Question%20Paper%20with%20solutions.pdf#page=8"},
+    "pyq-cyanohydrin-grignard-diol": {"kind": "Adapted JEE Main PYQ", "label": "2023 29 Jan Shift 2", "url": "https://srichaitanya.net/wp-content/uploads/2023/01/JEEMain-29JanShift2.pdf#page=20"},
+    "path-diphenylmethanol-oxidation": {"kind": "Original Atlas practice", "label": "NCERT background", "url": "https://ncert.nic.in/textbook/pdf/lech203.pdf"},
+    "path-phenol-phenetole": {"kind": "Original Atlas practice", "label": "NCERT background", "url": "https://ncert.nic.in/textbook/pdf/lech202.pdf"},
     "path-acetophenone-acid": {"kind": "Original Atlas practice", "label": "NCERT background", "url": "https://ncert.nic.in/textbook/pdf/lech203.pdf"},
     "path-propanoic-acid": {"kind": "Original Atlas practice", "label": "NCERT background", "url": "https://ncert.nic.in/textbook/pdf/lech203.pdf"},
     "path-benzoic-acid": {"kind": "Original Atlas practice", "label": "NCERT background", "url": "https://ncert.nic.in/textbook/pdf/lech204.pdf"},
@@ -3295,6 +3305,210 @@ export const quizData = {
       "chapter": "8",
       "extension": false,
       "edgeCase": false
+    },
+    {
+      "id": "pyq-bromobenzene-hofmann",
+      "exam": "jee",
+      "multiStep": true,
+      "topic": "amines",
+      "chapter": "9",
+      "title": "From bromobenzene through an amide",
+      "prompt": "What final organic product is obtained when bromobenzene follows this sequence?",
+      "procedure": [
+        "Mg in dry ether, then CO2 and acidic workup",
+        "NH3, then heat",
+        "Br2 and aqueous NaOH"
+      ],
+      "options": [
+        "Benzoic acid",
+        "Aniline",
+        "Benzamide",
+        "Benzylamine"
+      ],
+      "answer": 1,
+      "explanation": "Phenylmagnesium bromide adds to CO2. Acid workup gives benzoic acid, and heating its ammonium salt gives benzamide. Hofmann bromamide degradation removes the carbonyl carbon and leaves aniline."
+    },
+    {
+      "id": "pyq-butane-chain-hydration",
+      "exam": "jee",
+      "multiStep": true,
+      "topic": "hydrocarbons",
+      "chapter": "13",
+      "title": "Follow a four-carbon chain to the carbonyl",
+      "prompt": "An optically active C4H9Br gives a major alkene, then a vicinal dibromide, then an alkyne. Which compound is isolated after the final stage?",
+      "procedure": [
+        "Hot ethanolic KOH",
+        "Br2",
+        "Excess NaNH2",
+        "HgSO4 and dilute acid in water"
+      ],
+      "options": [
+        "Butanal",
+        "But-2-yne",
+        "Butan-2-ol",
+        "Butan-2-one"
+      ],
+      "answer": 3,
+      "explanation": "The chiral halide is 2-bromobutane. Elimination favours but-2-ene, bromine gives 2,3-dibromobutane, and double elimination gives but-2-yne. Its hydration initially gives an enol that tautomerises to butan-2-one."
+    },
+    {
+      "id": "pyq-benzene-phenol-zinc",
+      "exam": "jee",
+      "multiStep": true,
+      "topic": "oxygen",
+      "chapter": "7",
+      "title": "Sulphonation, alkaline fusion, and zinc dust",
+      "prompt": "Starting with benzene, identify Y and Z after the second and third stages.",
+      "procedure": [
+        "Treat with oleum",
+        "Heat with molten NaOH, then acidify to obtain Y",
+        "Heat Y with zinc dust to obtain Z"
+      ],
+      "options": [
+        "Phenol; benzene",
+        "Benzoic acid; toluene",
+        "Phenol; cyclohexanol",
+        "Benzenesulphonic acid; phenol"
+      ],
+      "answer": 0,
+      "explanation": "Oleum gives benzenesulphonic acid. Alkaline fusion replaces the sulphonic acid group with oxygen, and acidification gives phenol. Zinc dust removes the phenolic oxygen, regenerating benzene."
+    },
+    {
+      "id": "pyq-ortho-bromoaniline-block",
+      "exam": "jee",
+      "multiStep": true,
+      "topic": "amines",
+      "chapter": "9",
+      "title": "Make ortho-bromoaniline by blocking para",
+      "prompt": "Which order directs bromination to an ortho position of aniline, then removes both temporary groups to give 2-bromoaniline?",
+      "options": [
+        "Acetylate, brominate, then hydrolyse",
+        "Brominate in water, then sulphonate and hydrolyse",
+        "Sulphonate para, acetylate, brominate, then desulphonate and hydrolyse",
+        "Diazotise, replace diazonium with Br, then hydrolyse"
+      ],
+      "answer": 2,
+      "explanation": "The para sulphonic acid group blocks the usual major position and also directs bromination meta to itself. Acetylation moderates the amino group’s activation. Bromine goes ortho to the protected amino group, and desulphonation followed by amide hydrolysis gives 2-bromoaniline."
+    },
+    {
+      "id": "pyq-dibal-aldol-fusion",
+      "exam": "jee",
+      "multiStep": true,
+      "topic": "carbonyls",
+      "chapter": "8",
+      "title": "Choose reagents for a fused-ring synthesis",
+      "prompt": "The paper starts with a substituted cyclohexanol bearing both an ester side chain and an aldehyde side chain. Which reagent order matches the three changes?",
+      "procedure": [
+        "Convert the ester side chain to an aldehyde",
+        "Close a fused five-membered ring by aldol condensation",
+        "Replace the remaining formyl group with methyl and lose the ring OH by dehydration"
+      ],
+      "options": [
+        "LiAlH4; alcoholic NaOH; Zn/HCl",
+        "DIBAL-H; aqueous NaOH; NH2NH2/KOH",
+        "DIBAL-H; alcoholic NaOH; Zn/HCl",
+        "LiAlH4; aqueous NaOH; NH2NH2/KOH"
+      ],
+      "answer": 2,
+      "explanation": "The exam route uses controlled DIBAL-H reduction to reach the dialdehyde. Alcoholic NaOH promotes intramolecular aldol condensation. The final acidic zinc treatment accounts for deoxygenation of the aldehyde and acid-promoted loss of the ring OH."
+    },
+    {
+      "id": "pyq-acyl-chloride-deamination",
+      "exam": "jee",
+      "multiStep": true,
+      "topic": "amines",
+      "chapter": "9",
+      "title": "Track the carbon lost before deamination",
+      "prompt": "Which alcohol is the expected exam answer when 4-methylpentanoyl chloride follows this sequence?",
+      "procedure": [
+        "Alcoholic NH3",
+        "Br2 and aqueous NaOH",
+        "NaNO2 and HCl, followed by water"
+      ],
+      "options": [
+        "4-Methylpentan-1-ol",
+        "3-Methylbutan-1-ol",
+        "3-Methylbutan-2-ol",
+        "Butan-1-ol"
+      ],
+      "answer": 1,
+      "explanation": "NH3 gives 4-methylpentanamide. The Hofmann step removes the carbonyl carbon and gives 3-methylbutan-1-amine. In the textbook scheme, nitrous acid replaces NH2 with OH at that same position.",
+      "edge": "The aliphatic deamination can give a mixture in practice. The answer is the textbook conversion expected in this question.",
+      "edgeCase": true
+    },
+    {
+      "id": "pyq-nitroaniline-nitrogen",
+      "exam": "jee",
+      "multiStep": true,
+      "topic": "amines",
+      "chapter": "9",
+      "title": "Calculate nitrogen after protection and nitration",
+      "prompt": "Start with benzene and follow the major product through all five stages. What percentage of its final mass is nitrogen, rounded to the nearest integer? Use C = 12, H = 1, N = 14 and O = 16.",
+      "procedure": [
+        "Nitrate with concentrated HNO3 and H2SO4",
+        "Reduce with Sn/HCl, then neutralise",
+        "Acetylate with ethanoic anhydride",
+        "Nitrate again with concentrated HNO3 and H2SO4",
+        "Hydrolyse the protecting group with hot HCl in ethanol, then neutralise"
+      ],
+      "options": [],
+      "answer": 20,
+      "explanation": "Benzene gives nitrobenzene, aniline and then acetanilide. Nitration mainly gives the para isomer. Removing the acetyl group leaves 4-nitroaniline, C6H6N2O2, so the nitrogen mass percentage is 100 × 28/138 = 20.29%, which rounds to 20."
+    },
+    {
+      "id": "pyq-cyanohydrin-grignard-diol",
+      "exam": "jee",
+      "multiStep": true,
+      "topic": "carbonyls",
+      "chapter": "8",
+      "title": "Cyanohydrin, ester, then vicinal diol",
+      "prompt": "4-Chloroacetophenone undergoes the sequence below. Which side chain is attached to the ring in the final product?",
+      "procedure": [
+        "NaCN, followed by ethanol and acidic treatment as shown in the paper",
+        "Excess CH3MgBr, then acidic workup"
+      ],
+      "options": [
+        "–C(OH)(CH3)–CO2Et",
+        "–C(OH)(CH3)–C(OH)(CH3)2",
+        "–C(OH)(CH3)–CN",
+        "–C(OH)(CH3)–CH(OH)CH3"
+      ],
+      "answer": 1,
+      "explanation": "Cyanide adds to the ketone. Acidic alcoholysis with ethanol converts the new nitrile group into an ethyl ester. Excess methylmagnesium bromide first consumes the acidic OH proton and can then add twice at the ester carbonyl. Acid workup gives the vicinal diol with the aryl chlorine still attached."
+    },
+    {
+      "id": "path-diphenylmethanol-oxidation",
+      "exam": "jee",
+      "multiStep": true,
+      "topic": "carbonyls",
+      "chapter": "8",
+      "title": "Two phenyl groups in benzophenone",
+      "prompt": "Benzaldehyde is treated with phenylmagnesium bromide and then aqueous acid. The product is oxidised with PCC. Which intermediate and final product form in that order?",
+      "options": [
+        "Benzyl alcohol; benzaldehyde",
+        "Benzhydrol; benzophenone",
+        "1-Phenylethanol; acetophenone",
+        "Benzoic acid; benzoyl chloride"
+      ],
+      "answer": 1,
+      "explanation": "The Grignard reagent supplies the second phenyl group. Workup gives the secondary alcohol diphenylmethanol, also called benzhydrol. PCC oxidises it to benzophenone."
+    },
+    {
+      "id": "path-phenol-phenetole",
+      "exam": "jee",
+      "multiStep": true,
+      "topic": "oxygen",
+      "chapter": "7",
+      "title": "Make an aryl ether from phenol",
+      "prompt": "A benzenediazonium salt is warmed with water, then the product is treated with NaOH and bromoethane. Which intermediate immediately reacts with bromoethane, and which ether forms?",
+      "options": [
+        "Benzene; ethoxybenzene",
+        "Sodium phenoxide; ethoxybenzene",
+        "Phenol; diethyl ether",
+        "Sodium ethoxide; ethoxybenzene"
+      ],
+      "answer": 1,
+      "explanation": "Warming gives phenol after loss of nitrogen. NaOH produces sodium phenoxide, which attacks primary bromoethane by SN2 to give ethoxybenzene."
     },
     {
       "id": "path-acetophenone-acid",

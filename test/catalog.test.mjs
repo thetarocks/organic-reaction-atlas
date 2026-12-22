@@ -75,7 +75,13 @@ test('quiz IDs, answers, sources and linked reactions are valid', () => {
     ids.add(id);
     assert(quizData.exams[exam] && quizData.topics[topic], `Invalid quiz group for ${id}`);
     assert(question.prompt && question.explanation, `Incomplete question ${id}`);
-    assert.match(quizData.references[id]?.url ?? '', /^https:\/\//, `Missing source for ${id}`);
+    const reference = quizData.references[id];
+    assert.match(reference?.url ?? '', /^https:\/\//, `Missing source for ${id}`);
+    if (reference.kind === 'Adapted JEE Main PYQ') {
+      assert(exam === 'jee' && question.multiStep, `Invalid sourced quiz group for ${id}`);
+      assert.match(reference.label, /^\d{4} \d{2} [A-Z][a-z]{2} Shift [12](?: · Q\d+)?$/);
+    }
+    if (question.procedure) assert(question.procedure.length > 1 && question.procedure.every(step => step.trim()));
     if (options.length) assert(Object.hasOwn(options, answer), `Invalid answer for ${id}`);
     else assert(String(answer).trim(), `Missing answer for ${id}`);
     if (reaction !== undefined) assert(reactions[reaction], `Invalid linked reaction for ${id}`);

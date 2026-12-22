@@ -2720,7 +2720,9 @@ export const reactions = [
     "reagent": "Benzene, anhydrous AlCl3; then H2O",
     "note": "Benzoylation of benzene gives the diaryl ketone benzophenone.",
     "exclude": false,
-    "carbonChange": 6
+    "carbonChange": 6,
+    "with": "benzene",
+    "partnerConditions": "Anhydrous AlCl3; then H2O"
   },
   {
     "id": 239,
@@ -2763,7 +2765,9 @@ export const reactions = [
     "reagent": "1. C6H5MgBr, dry ether  2. H3O⁺",
     "note": "Phenyl adds to the carbonyl carbon to give diphenylmethanol after workup.",
     "exclude": false,
-    "carbonChange": 6
+    "carbonChange": 6,
+    "with": "phenylmgbr",
+    "partnerConditions": "1. Dry ether  2. H3O⁺"
   },
   {
     "id": 243,
@@ -2794,7 +2798,9 @@ export const reactions = [
     "reagent": "1. CH3CHO, dry ether  2. H3O⁺",
     "note": "Ethanal supplies the two-carbon side chain. Acidic workup yields 1-phenylethanol.",
     "exclude": false,
-    "carbonChange": 2
+    "carbonChange": 2,
+    "with": "acetaldehyde",
+    "partnerConditions": "1. Dry ether  2. H3O⁺"
   },
   {
     "id": 246,
