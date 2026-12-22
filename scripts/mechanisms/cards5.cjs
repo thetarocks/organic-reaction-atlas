@@ -34,22 +34,22 @@ add('wolff-kishner','Wolff–Kishner reduction','Propanone hydrazone + KOH, ethy
  step('Base removes an N–H proton','The hydrazone is made first from propanone and hydrazine. Hydroxide takes one H from the terminal nitrogen.',250,g=>{
   const c=g.at(190,150,'C'),a=g.at(305,150,'N','f',nu),b=g.at(420,150,'N','f',nu),h=g.at(420,60,'H'),h2=g.at(420,235,'H'),o=g.at(575,60,'OH','f',lg);
   g.b(g.at(105,95,'H3C','l'),c);g.b(g.at(105,205,'H3C','l'),c);g.b(c,a,2);g.b(a,b);g.b(b,h2);const m=g.b(b,h);g.ch('−',602,34,lg);
-  g.ar(g.lp(o,180),[443,54],16);g.ar([m.x+8,m.y],[443,138],-18);},['','− H2O']),
- step('The anion picks up H on carbon','The electrons move through the N=N system, and the carbon takes a proton from water. The two moves are drawn together.',300,g=>{
+  g.ar(g.lp(o,180),[443,54],16);g.ar([m.x+8,m.y],[444,136],24);},['','− H2O']),
+ step('The anion picks up H on carbon','The electrons move through the N–N=C system, and the carbon takes a proton from water. The two moves are drawn together.',300,g=>{
   const {c,a,b}=chain(g,{x:205});const cn=g.b(c,a,2),nn=g.b(a,b);g.ch('−',458,123,nu);
   const h=g.at(205,268,'H'),o=g.at(330,268,'OH','f',lg);const oh=g.b(h,o);
-  g.ar(g.lp(b,-90),[nn.x,nn.y-9],20);g.ar([cn.x-12,cn.y+9],[h.x+4,h.y-24],16);g.ar([oh.x,oh.y+8],[o.x+4,o.y+28],-20);},['','− OH^−']),
+  g.ar(g.lp(b,-90),[nn.x,nn.y-9],-22);g.ar([cn.x-12,cn.y+9],[h.x+4,h.y-24],16);g.ar([oh.x,oh.y+8],[o.x+4,o.y+28],-20);},['','− OH^−']),
  step('Base takes the second N–H','This gives an anion on the end nitrogen.',220,g=>{
   const c=g.at(150,150,'CH'),a=g.at(270,150,'N','f',nu),b=g.at(385,150,'N','f',nu),h=g.at(385,60,'H'),o=g.at(545,60,'OH','f',lg);
   g.b(g.at(80,95,'H3C','l'),c);g.b(g.at(80,205,'H3C','l'),c);g.b(c,a);g.b(a,b,2);const m=g.b(b,h);g.ch('−',572,34,lg);
-  g.ar(g.lp(o,180),[408,54],16);g.ar([m.x+8,m.y],[408,138],-18);},['','− H2O']),
+  g.ar(g.lp(o,180),[408,54],16);g.ar([m.x+8,m.y],[409,136],24);},['','− H2O']),
  step('Nitrogen gas leaves','N2 forms and the C–N pair stays on carbon. Loss of this very stable molecule drives the reaction.',240,g=>{
   const c=g.at(245,150,'CH'),a=g.at(385,150,'N','f',nu),b=g.at(500,150,'N','f',nu);g.b(g.at(165,95,'H3C','l'),c);g.b(g.at(165,205,'H3C','l'),c);
-  const cn=g.b(c,a),nn=g.b(a,b,2);g.ch('−',527,124,nu);g.ar(g.lp(b,-90),[nn.x,nn.y-12],22);g.ar([cn.x,cn.y+8],[c.x+14,c.y+28],24);},['','− N2']),
+  const cn=g.b(c,a),nn=g.b(a,b,2);g.ch('−',527,124,nu);g.ar(g.lp(b,-90),[nn.x-2,nn.y-13],-22);g.ar([cn.x,cn.y+8],[c.x+14,c.y+28],24);},['','− N2']),
  step('The carbanion is protonated','The carbon anion takes a proton from the solvent. It is very short lived.',180,g=>{
   const c=g.at(210,100,'CH','f'),h=g.at(385,100,'H'),o=g.at(500,100,'OH','f',lg);g.b(g.at(130,45,'H3C','l'),c);g.b(g.at(130,155,'H3C','l'),c);
   const m=g.b(h,o);g.ch('−',242,72,ink);g.ar(g.lp(c,0,42),[362,98],18);g.ar([m.x,m.y+8],[o.x+4,o.y+28],-20);},['','']),
- answer('Overall change','(CH3)2C=O  →  CH3CH2CH3  +  N2','C=O becomes CH2. NH2NH2 supplies the two hydrogens through proton transfers.')
+ answer('Overall change','(CH3)2C=O + NH2NH2 → CH3CH2CH3 + N2 + H2O','C=O becomes CH2. Both new C–H hydrogens arrive by proton transfer from the solvent.',29)
  ],'Base and heat turn a hydrazone into an alkane and N2.','Strongly basic conditions suit compounds that would be damaged by the acid of a Clemmensen reduction.');
 
 /* 2 amide, acid */
@@ -63,7 +63,7 @@ add('amide-acid-hydrolysis','Amide hydrolysis in acid','Ethanamide + dilute HCl,
  step('Move a proton onto nitrogen','Proton transfers through the solvent are summarised. The nitrogen becomes a good leaving group as NH3.',146,formula('CH3C(OH)2–NH3^+','One OH came from water.')),
  step('Ammonia leaves','An OH lone pair reforms C=O as the C–N pair goes to nitrogen.',250,g=>{
   const a=S(g,{u:['OH',1,lg],l:['H3C'],r:['NH3',1,nu],d:['OH']});g.ch('+',498,115,nu);back(g,a.u,a.mu);leave(g,a.mr,a.r);},['','− NH3']),
- step('Neutralise the leftover protons','Water takes the O–H proton. In acid the freed NH3 is at once protonated to NH4^+, so this hydrolysis does not reverse.',146,formula('CH3C(=OH^+)OH  +  H2O  +  NH3','→ CH3COOH and NH4^+')),
+ step('Neutralise the leftover protons','Water takes the O–H proton. In acid the freed NH3 is at once protonated to NH4^+, so this hydrolysis does not reverse.',146,formula('CH3C(=OH^+)OH + NH3 → CH3COOH + NH4^+','Water carries the proton from one to the other.')),
  answer('Overall change','CH3CONH2 + H3O^+ → CH3COOH + NH4^+','The acid is used up, one mole for each amide group.',29)
  ],'Water adds to the protonated amide, then NH3 leaves.','Amides are the least reactive acid derivatives here and usually need prolonged heating.');
 
@@ -84,7 +84,7 @@ add('nitrile-acid-hydrolysis','Nitrile hydrolysis in acid','Ethanenitrile + dilu
   g.ar(g.lp(w,180),[392,93],18);g.ar([oh.x,oh.y-8],[co.x-10,co.y],34);g.ar([cn.x,cn.y+12],[n.x+4,n.y+30],-22);},['','− H3O^+']),
  step('The amide is hydrolysed further','Acid-catalysed attack of water and loss of NH3 follow the amide hydrolysis mechanism.',146,formula('CH3CONH2  →  CH3COOH  +  NH4^+','H2O, H3O^+, heat')),
  answer('Overall change','CH3CN + 2 H2O + H^+ → CH3COOH + NH4^+','Stopping at the amide needs milder, controlled conditions.',29)
- ],'A nitrile is hydrolysed through the amide to the acid.','This step follows nitrile formation from R–X to lengthen a chain by one carbon.');
+ ],'A nitrile is hydrolysed through the amide to the acid.','This reaction often follows nitrile formation from R–X to lengthen a chain by one carbon.');
 
 /* 4 nitrile, base */
 add('nitrile-base-hydrolysis','Nitrile hydrolysis in base','Ethanenitrile + aqueous NaOH, heat',[
@@ -120,16 +120,16 @@ add('amide-lialh4','Amide to amine with LiAlH4','Ethanamide + LiAlH4, dry ether,
   const c=g.at(220,160,'C'),n=g.at(340,160,'N','f',nu),h=g.at(340,70,'H'),o=g.at(220,66,'O','f',lg);
   g.b(g.at(110,160,'H3C','l'),c);g.b(c,o,2);g.b(c,n);g.b(n,g.at(340,245,'H'));const nh=g.b(n,h);
   const al=g.at(450,70,'H','f',nu),a=g.at(545,70,'AlH3','f',nu),m=g.b(al,a);g.ch('−',590,40,nu);
-  g.ar([m.x,m.y-8],[h.x+4,h.y-26],24);g.ar([nh.x+9,nh.y],[n.x+22,n.y-12],-18);},['','− H2']),
+  g.ar([m.x,m.y-9],[h.x+10,h.y-22],-28);g.ar([nh.x+8,nh.y-6],[n.x+20,n.y-8],28);},['','− H2']),
  step('A second hydride adds to C','Oxygen is now bonded to aluminium, written [Al]. The C=N π pair moves to nitrogen.',300,g=>{
   const c=g.at(350,130,'C'),n=g.at(465,130,'NH','f',nu),o=g.at(350,40,'O[Al]','f',lg);g.b(g.at(235,130,'H3C','l'),c);g.b(c,o);const m=g.b(c,n,2);
-  hydride(g,'H2Al',[343,153],262,255);g.ar([m.x,m.y-11],[n.x-2,n.y-24],18);}),
+  hydride(g,'H3Al',[343,153],262,255);g.ar([m.x,m.y-11],[n.x-2,n.y-24],18);}),
  step('The C–O bond breaks, not C–N','The nitrogen lone pair forms C=N and pushes the aluminium-bound oxygen out. The NH^− is in fact held on aluminium.',250,g=>{
   const c=g.at(300,140,'CH'),n=g.at(430,140,'NH','f',nu),o=g.at(300,48,'O[Al]','f',lg);g.b(g.at(185,140,'H3C','l'),c);const co=g.b(c,o),cn=g.b(c,n);g.ch('−',480,116,nu);
   g.ar(g.lp(n,-90),[cn.x,cn.y-9],20);g.ar([co.x-8,co.y],[o.x-22,o.y+14],20);},['','− [Al]O^−']),
  step('A third hydride reduces C=N','The imine takes hydride at carbon.',290,g=>{
   const c=g.at(350,120,'CH'),n=g.at(465,120,'NH','f',nu);g.b(g.at(230,120,'H3C','l'),c);const m=g.b(c,n,2);
-  hydride(g,'H2Al',[345,143]);g.ar([m.x,m.y-11],[n.x-2,n.y-24],18);}),
+  hydride(g,'H3Al',[345,143]);g.ar([m.x,m.y-11],[n.x-2,n.y-24],18);}),
  step('Water work-up','Water gives the nitrogen its last proton.',146,formula('CH3CH2–NH^−  +  H2O','→ CH3CH2NH2 + OH^−')),
  answer('Product','CH3CH2NH2','The C=O oxygen is lost and CH2 remains. Nitrogen stays.')
  ],'Amide reduction removes the oxygen and keeps the C–N bond.','Aluminium species change during the reaction. [Al] stands for whichever is present.');
@@ -140,7 +140,7 @@ add('ester-lialh4','Ester to alcohols with LiAlH4','Ethyl ethanoate + LiAlH4, dr
  step('Hydride adds to the carbonyl','The C=O π pair moves to oxygen, giving a tetrahedral anion.',290,g=>esterAdd(g)),
  step('Ethoxide leaves','C=O reforms. The intermediate is ethanal, which is more reactive than the ester.',260,g=>{
   const a=S(g,{u:['O',1,lg],l:['H3C'],r:['OC2H5',1,nu],d:['H']},340);g.ch('−',370,22,lg);back(g,a.u,a.mu);leave(g,a.mr,a.r);},['','− C2H5O^−']),
- step('A second hydride adds to ethanal','It happens straight away, so ethanal cannot be isolated.',290,g=>{
+ step('A second hydride adds to ethanal','It happens straight away, so ethanal is not usually isolated.',290,g=>{
   const a=S(g,{u:['O',2,lg],l:['H3C'],r:['H']},340,130);hydride(g,'H3Al',[322,153],262,255);pi(g,a.mu,a.u);}),
  step('Acid work-up','Both alkoxides, still bound to aluminium, are protonated.',146,formula('CH3CH2O^−  +  C2H5O^−  +  2 H3O^+','→ 2 CH3CH2OH + 2 H2O',29)),
  answer('Products','2 CH3CH2OH','One alcohol from the acyl part, one from the alkoxy part.')
@@ -151,13 +151,13 @@ add('acid-lialh4','Carboxylic acid to alcohol','Ethanoic acid + LiAlH4, dry ethe
  step('Hydride first removes the acid H','The fast acid–base step gives hydrogen gas and a carboxylate.',200,g=>{g.o.push('<g transform="translate(30 0)">');
   const c=g.at(160,120,'C'),o=g.at(280,120,'O','f',lg),h=g.at(385,120,'H'),top=g.at(160,35,'O','f',lg);g.b(g.at(52,120,'H3C','l'),c);g.b(c,top,2);g.b(c,o);const oh=g.b(o,h);
   const hy=g.at(485,120,'H','f',nu),a=g.at(580,120,'AlH3','f',nu),m=g.b(hy,a);g.ch('−',625,90,nu);
-  g.ar([m.x,m.y-8],[h.x+4,h.y-26],24);g.ar([oh.x,oh.y+8],[o.x+6,o.y+30],-20);g.o.push('</g>');},['','− H2']),
+  g.ar([m.x,m.y-9],[h.x+6,h.y-22],-30);g.ar([oh.x,oh.y+9],[o.x+8,o.y+22],22);g.o.push('</g>');},['','− H2']),
  step('Hydride adds to the Al carboxylate','The carboxylate bonds to aluminium, written [Al]. This makes the carbon open enough to take a hydride.',290,g=>{
-  const a=S(g,{u:['O',2,lg],l:['H3C'],r:['O[Al]',1,lg]},340,130);hydride(g,'H2Al',[322,153],262,255);pi(g,a.mu,a.u);}),
+  const a=S(g,{u:['O',2,lg],l:['H3C'],r:['O[Al]',1,lg]},340,130);hydride(g,'H3Al',[322,153],262,255);pi(g,a.mu,a.u);}),
  step('An aluminium-oxygen group leaves','C=O reforms to give ethanal.',260,g=>{
   const a=S(g,{u:['O',1,lg],l:['H3C'],r:['O[Al]',1,lg],d:['H']},340);g.ch('−',370,22,lg);back(g,a.u,a.mu);leave(g,a.mr,a.r);},['','− [Al]O^−']),
  step('Ethanal takes another hydride','Aldehydes are reduced faster than the acid, so none builds up.',290,g=>{
-  const a=S(g,{u:['O',2,lg],l:['H3C'],r:['H']},340,130);hydride(g,'H2Al',[322,153],262,255);pi(g,a.mu,a.u);}),
+  const a=S(g,{u:['O',2,lg],l:['H3C'],r:['H']},340,130);hydride(g,'H3Al',[322,153],262,255);pi(g,a.mu,a.u);}),
  step('Acid work-up','The alkoxide is freed from aluminium.',146,formula('CH3CH2O^−  +  H3O^+','→ CH3CH2OH + H2O')),
  answer('Product','CH3CH2OH','Both new C–H bonds come from hydride.')
  ],'The acid is first deprotonated, then reduced to a primary alcohol.','This is a simplified path. The real aluminium species are clusters that change as hydrides are used.');
@@ -181,13 +181,13 @@ add('ester-dibal','Ester to aldehyde with DIBAL-H','Ethyl ethanoate + DIBAL-H, �
 /* 10 nitrile DIBAL */
 add('nitrile-dibal','Nitrile to aldehyde with DIBAL-H','Ethanenitrile + DIBAL-H, then H2O',[
  step('Nitrogen binds to aluminium','The nitrogen lone pair fills the empty orbital on Al.',130,g=>{
-  const c=g.at(160,76,'C'),n=g.at(270,76,'N','f',nu),al=g.at(440,76,'Al(iBu)2','f',nu);g.b(g.at(60,76,'H3C','l'),c);g.b(c,n);g.ln(178,63,252,63);g.ln(178,89,252,89);
+  const c=g.at(190,76,'C'),n=g.at(300,76,'N','f',nu),al=g.at(440,76,'Al(iBu)2','f',nu);g.b(g.at(90,76,'H3C','l'),c);g.b(c,n);g.ln(208,63,282,63);g.ln(208,89,282,89);
   g.b(al,g.at(585,76,'H','f',nu));g.ar(g.lp(n,-90),[428,58],34);}),
  step('Hydride moves to carbon','One hydride is delivered and one C≡N π pair moves to nitrogen.',250,g=>{
   const c=g.at(260,190,'C'),n=g.at(380,190,'N','f',nu),al=g.at(400,80,'Al(iBu)2','f',nu),h=g.at(300,80,'H','f',nu);g.b(g.at(150,190,'H3C','l'),c);
   g.b(c,n);g.ln(278,177,362,177);g.ln(278,203,362,203);g.b(n,al);const m=g.b(h,al);g.ch('+',410,172,nu);g.ch('−',480,50,nu);
-  g.ar([m.x,m.y+8],[c.x+4,c.y-24],-14);g.ar([320,212],[n.x-4,n.y+24],16);}),
- step('The imine salt stays put','The C=N compound on aluminium does not accept a second hydride.',130,formula('CH3CH=N–Al(iBu)2')),
+  g.ar([m.x,m.y+8],[c.x+4,c.y-24],-14);g.ar([320,210],[n.x-6,n.y+28],22);}),
+ step('The imine salt stays put','The C=N compound on aluminium does not readily accept a second hydride.',130,formula('CH3CH=N–Al(iBu)2')),
  step('Water hydrolyses the imine','Water protonates N, adds to the carbon, and the C–N bond breaks. These steps are summarised.',190,formula('CH3CH=NH  +  H2O  →  CH3CHO  +  NH3','Water removes aluminium, then hydrolyses C=N.')),
  answer('Product','CH3CHO','Ethanal. The nitrogen leaves as ammonia or its salt.')
  ],'One hydride stops at the imine stage, and water makes the aldehyde.','Excess reducing agent can lower the yield.');
@@ -211,7 +211,7 @@ add('acid-socl2','Acid chloride formation with SOCl2','Ethanoic acid + SOCl2',[
  step('SO2 and Cl^− leave','C=O reforms. The C–O pair moves to make S=O, and the S–Cl bond breaks.',280,g=>{
   const c=g.at(250,142,'C'),o=g.at(250,48,'O','f',lg),o2=g.at(380,142,'O','f',lg),s=g.at(490,142,'S'),cl=g.at(600,142,'Cl','f',lg);
   g.b(g.at(140,142,'H3C','l'),c);g.b(c,g.at(250,236,'Cl','f',nu));const co=g.b(c,o),x=g.b(c,o2),os=g.b(o2,s),sc=g.b(s,cl);g.b(s,g.at(490,48,'O','f',lg),2);g.ch('−',282,22,lg);
-  g.ar(g.lp(o,180),[co.x-10,co.y+4],-24);g.ar([x.x,x.y-8],[os.x,os.y-8],26);g.ar([sc.x,sc.y+8],[cl.x+4,cl.y+27],-20);},['','− SO2, Cl^−']),
+  g.ar(g.lp(o,180),[co.x-10,co.y+4],-24);g.ar([x.x,x.y-8],[os.x,os.y-6],26);g.ar([sc.x,sc.y+8],[cl.x+4,cl.y+27],-20);},['','− SO2, Cl^−']),
  answer('Products','CH3COCl  +  SO2(g)  +  HCl(g)','Both by-products are gases, so the acid chloride is easy to purify.')
  ],'SOCl2 turns OH into a better leaving group, then Cl replaces it.','A trace of DMF catalyses this reaction through another intermediate, not shown.');
 add('alcohol-socl2','Alcohol to chloride with SOCl2','Ethanol + SOCl2 (pyridine)',[
@@ -221,9 +221,9 @@ add('alcohol-socl2','Alcohol to chloride with SOCl2','Ethanol + SOCl2 (pyridine)
  step('Chloride attacks from the back','It hits the CH2 as the C–O bond breaks. SO2 and Cl^− are formed.',280,g=>{
   const cl=g.at(100,142,'Cl','f',nu),c=g.at(245,142,'CH2'),o=g.at(380,142,'O','f',lg),s=g.at(490,142,'S'),c2=g.at(600,142,'Cl','f',lg);
   g.b(g.at(245,52,'CH3'),c);const x=g.b(c,o),os=g.b(o,s),sc=g.b(s,c2);g.b(s,g.at(490,48,'O','f',lg),2);g.ch('−',76,116,nu);
-  g.ar(g.lp(cl,0),[222,142],22);g.ar([x.x,x.y+9],[os.x,os.y+9],-26);g.ar([sc.x,sc.y+8],[c2.x+4,c2.y+27],-20);},['','− SO2, Cl^−']),
- answer('Products','CH3CH2Cl  +  SO2(g)  +  HCl(g)','HCl stays in solution as pyridinium chloride.',29)
- ],'The chlorosulfite is a good leaving group that falls apart into gases.','With pyridine, a chiral carbon is inverted. Without a base the result can be retention, by an ion-pair path.');
+  g.ar(g.lp(cl,0),[222,142],22);g.ar([x.x,x.y+9],[os.x,os.y+6],-26);g.ar([sc.x,sc.y+8],[c2.x+4,c2.y+27],-20);},['','− SO2, Cl^−']),
+ answer('Products','CH3CH2Cl + SO2(g) + C5H5NH^+ Cl^−','The HCl stays in solution as pyridinium chloride.',29)
+ ],'The chlorosulfite leaves as SO2 gas and Cl^−.','With pyridine, a chiral carbon is inverted. Without a base the result can be retention, by an ion-pair path.');
 
 /* 13 PBr3 */
 add('alcohol-pbr3','Alcohol to bromide with PBr3','Ethanol + PBr3',[
@@ -234,10 +234,10 @@ add('alcohol-pbr3','Alcohol to bromide with PBr3','Ethanol + PBr3',[
  step('Bromide attacks from the back','The oxygen is now a good leaving group. Br^− attacks carbon as the C–O bond breaks.',250,g=>{
   const br=g.at(110,140,'Br','f',nu),c=g.at(275,140,'CH2'),o=g.at(415,140,'O','f',lg);g.b(g.at(275,48,'CH3'),c);const m=g.b(c,o);
   g.b(o,g.at(415,48,'H'));g.b(o,g.at(515,140,'PBr2','f',lg));g.ch('+',440,185,lg);g.ch('−',86,114,nu);
-  g.ar(g.lp(br,0),[252,140],22);g.ar([m.x,m.y+9],[o.x+2,o.y+30],-20);},['','']),
+  g.ar(g.lp(br,0),[252,140],22);g.ar([m.x,m.y+9],[o.x+2,o.y+30],-20);},['','− HOPBr2']),
  step('The other two P–Br bonds are used too','HOPBr2 reacts with two more alcohol molecules in the same way.',146,formula('HOPBr2  +  2 ROH  →  2 RBr  +  H3PO3')),
  answer('Overall change','3 CH3CH2OH + PBr3 → 3 CH3CH2Br + H3PO3','One PBr3 can convert three alcohol molecules.',28)
- ],'PBr3 activates OH, then Br^− substitutes in an S_N2 step.','Tertiary alcohols do not follow this well. NCERT also uses red P with Br2 to make PBr3 in the flask.');
+ ],'PBr3 activates OH, then Br^− substitutes in an S_N2 step.','Tertiary alcohols do not follow this well.');
 
 /* 14 Lucas, secondary */
 add('lucas-secondary','Lucas test on a secondary alcohol','Propan-2-ol + conc. HCl, ZnCl2',[
@@ -247,9 +247,9 @@ add('lucas-secondary','Lucas test on a secondary alcohol','Propan-2-ol + conc. H
  step('The C–O bond breaks slowly','A secondary carbocation forms. This is the slow step, so cloudiness takes a few minutes.',230,g=>{
   const c=g.at(190,140,'CH'),o=g.at(320,140,'O','f',lg),zn=g.at(430,140,'ZnCl2','f',lg);g.b(g.at(110,85,'H3C','l'),c);g.b(g.at(110,195,'H3C','l'),c);const m=g.b(c,o);g.b(o,zn);g.b(o,g.at(320,52,'H'));g.ch('+',294,114,lg);g.ch('−',512,114,lg);
   g.ar([m.x,m.y+9],[o.x+2,o.y+28],-20);},['','− [HOZnCl2]^−']),
- step('Chloride captures the cation','Either face of the flat cation can be attacked.',190,g=>{
-  const c=g.at(260,100,'CH'),cl=g.at(430,100,'Cl','f',nu);g.b(g.at(180,45,'H3C','l'),c);g.b(g.at(180,155,'H3C','l'),c);g.ch('+',295,74,ink);g.ch('−',462,72,nu);
-  g.ar(g.lp(cl,180),[295,104],20);}),
+ step('Chloride captures the cation','Either face of the flat cation can be attacked.',225,g=>{
+  const c=g.at(260,100,'C'),cl=g.at(430,100,'Cl','f',nu);g.b(g.at(180,45,'H3C','l'),c);g.b(g.at(180,155,'H3C','l'),c);g.b(c,g.at(260,180,'H'));g.ch('+',285,72,ink);g.ch('−',462,72,nu);
+  g.ar(g.lp(cl,180),[280,101],20);}),
  step('HCl restores the catalyst','The zinc hydroxide complex is protonated to water and ZnCl2 again.',146,formula('[HOZnCl2]^−  +  H^+  →  ZnCl2  +  H2O')),
  answer('Product seen as turbidity','(CH3)2CHCl  +  H2O','The chloride does not dissolve in the reagent, so the mixture turns cloudy, usually in about five minutes.')
  ],'Secondary alcohols turn cloudy after a few minutes.','For a secondary alcohol, the path can have some S_N2 character. The carbocation picture is the usual simplification.');
@@ -291,7 +291,7 @@ const activate=g=>{const c=g.at(200,148,'C'),o=g.at(200,54,'O','f',lg),h=g.at(35
 function aryl(g,cx,cy,sub){const V=g.ring(cx,cy,[0,2,4]);const v=V[1],w=V[2];
  const a=g.at(v.x+60,v.y-34,'COOH','f');g.b(v,a);const o=g.at(w.x+60,w.y+34,sub,'f',nu);g.b(w,o);return o;}
 add('aspirin','Making aspirin','Salicylic acid + ethanoic anhydride, acid catalyst',[
- step('Acid activates the anhydride','One carbonyl oxygen is protonated.',190,activate,['H^+','']),
+ step('Acid activates the anhydride','One carbonyl oxygen is protonated.',190,activate,['','− H2O']),
  step('The phenol oxygen attacks','The OH on the ring is the nucleophile. The COOH oxygen is a much weaker one.',330,g=>{
   const c=g.at(470,200,'C'),o=g.at(470,106,'OH','f',lg);g.b(c,g.at(578,200,'CH3'));g.b(c,g.at(470,292,'OCOCH3','f',lg));const m=g.b(c,o,2);g.ch('+',444,86,lg);
   const O=aryl(g,160,150,'OH');g.ar(g.lp(O,0,44),[448,206],-22);g.ar([m.x+10,m.y],[o.x+44,o.y+14],-22);}),
@@ -299,9 +299,9 @@ add('aspirin','Making aspirin','Salicylic acid + ethanoic anhydride, acid cataly
  step('Ethanoic acid leaves','An OH lone pair reforms C=O.',260,g=>{const a=S(g,{u:['OH',1,lg],l:['ArO'],r:['O(H)COCH3',1,lg],d:['CH3']},300);g.ch('+',433,108,lg);back(g,a.u,a.mu);leave(g,a.mr,a.r);},['','− CH3COOH']),
  step('Lose the last proton','This gives the ester and regenerates H^+.',146,formula('ArO–C(=OH^+)CH3  →  ArOCOCH3  +  H^+')),
  {h:'Aspirin (2-acetoxybenzoic acid)',cap:'Ethanoic acid is the other product.',end:1,H:190,d(g){aryl(g,260,95,'OCOCH3');}}
- ],'Only the phenol OH is acetylated.','Aspirin is an ester, so moisture slowly hydrolyses it back to salicylic acid and ethanoic acid.');
+ ],'Mainly the phenol OH is acetylated.','Aspirin is an ester, so moisture slowly hydrolyses it back to salicylic acid and ethanoic acid.');
 add('alcohol-anhydride','Ester from an alcohol and anhydride','Ethanol + ethanoic anhydride, catalytic H2SO4',[
- step('Acid activates the anhydride','One carbonyl oxygen is protonated.',190,activate,['H^+','']),
+ step('Acid activates the anhydride','One carbonyl oxygen is protonated.',190,activate,['','− H2O']),
  step('Ethanol attacks','The C=O π pair moves onto the positive oxygen.',292,g=>{const a=S(g,{u:['OH',2,lg],l:['H3C'],r:['OCOCH3',1,lg]});g.ch('+',333,28,lg);
   const o=g.at(360,250,'O','f',nu);g.b(g.at(252,250,'C2H5','l'),o);g.b(o,g.at(468,250,'H'));g.ar(g.lp(o,-90),[360,164],16);pi(g,a.mu,a.u);}),
  step('Proton transfers','A proton moves from the ethoxy oxygen to the leaving ethanoate oxygen. This is summarised.',146,formula('CH3C(OH)(OC2H5)–O^+(H)COCH3')),
@@ -328,7 +328,7 @@ add('gabriel','Gabriel synthesis: salt and hydrolysis','Phthalimide + KOH, then 
  step('The ring opens','C=O reforms and the C–N bond breaks. A proton moves so the products are a carboxylate and an amide.',146,formula('2-(C2H5NHCO)C6H4–COO^−','One C–N bond has broken.',28)),
  step('The second C–N bond is hydrolysed','Hydroxide attacks the amide in the same way. Vigorous heating is needed.',146,formula('2-(C2H5NHCO)C6H4COO^− + OH^−','→ C6H4(COO^−)2  +  C2H5NH2',28)),
  answer('Products','C2H5NH2  +  C6H4(COO^−)2','Ethylamine and the phthalate ion.',29)
- ],'Gabriel synthesis gives a clean primary amine.','Aryl halides do not take part in step 2, so aniline cannot be made this way.');
+ ],'Gabriel synthesis gives a clean primary amine.','Ordinary aryl halides do not take part in step 2, so aniline cannot be made this way.');
 
 /* 20 aniline acetylation */
 function phNH(g,x,y,rest){const V=g.ring(x,y,[1,3,5]);const n=g.at(x+130,y-27.5,rest,'f',nu);g.b(V[1],n);return n;}
@@ -338,6 +338,6 @@ add('aniline-acetylation','Acetylation of aniline','Aniline + ethanoic anhydride
  step('Ethanoate leaves','C=O reforms. The nitrogen is positive until it loses a proton.',260,g=>{const a=S(g,{u:['O',1,lg],l:['H3C'],r:['OCOCH3',1,lg],d:['NH2C6H5',1,nu]},340);g.ch('−',370,22,lg);g.ch('+',300,205,nu);back(g,a.u,a.mu);leave(g,a.mr,a.r);},['','− CH3COO^−']),
  step('Pyridine removes the N–H','The N–H pair stays on nitrogen.',250,g=>{
   const n=g.at(345,142,'N','f',nu),h=g.at(345,52,'H'),b=g.at(500,52,'NC5H5','f',nu),c=g.at(228,142,'C');g.b(c,g.at(228,52,'O','f',lg),2);g.b(g.at(121,142,'H3C','l'),c);g.b(c,n);g.b(n,g.at(345,230,'H'));g.b(n,g.at(455,142,'C6H5'));g.ch('+',318,115,nu);
-  const m=g.b(n,h);g.ar(g.lp(b,180),[367,50],18);g.ar([m.x-8,m.y],[323,130],18);},['','']),
+  const m=g.b(n,h);g.ar(g.lp(b,180),[367,50],18);g.ar([m.x+8,m.y],[n.x+20,n.y-8],22);},['','']),
  answer('Products','CH3CONHC6H5  +  CH3COOH','Acetanilide. The acid ends up as pyridinium ethanoate.',29)
  ],'The lone pair on N acts as the nucleophile.','Acetylation lowers the activating power of the NH2 group, which helps to control later ring substitution.');

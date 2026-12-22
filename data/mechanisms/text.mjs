@@ -947,7 +947,7 @@ export const mechanismText = {
    ],
    [
     "The anion picks up H on carbon",
-    "The electrons move through the N=N system, and the carbon takes a proton from water. The two moves are drawn together."
+    "The electrons move through the N–N=C system, and the carbon takes a proton from water. The two moves are drawn together."
    ],
    [
     "Base takes the second N–H",
@@ -963,7 +963,7 @@ export const mechanismText = {
    ],
    [
     "Overall change",
-    "C=O becomes CH2. NH2NH2 supplies the two hydrogens through proton transfers."
+    "C=O becomes CH2. Both new C–H hydrogens arrive by proton transfer from the solvent."
    ]
   ],
   "key": "Base and heat turn a hydrazone into an alkane and N2.",
@@ -1038,7 +1038,7 @@ export const mechanismText = {
   ],
   "key": "A nitrile is hydrolysed through the amide to the acid.",
   "beyond": [
-   "This step follows nitrile formation from R–X to lengthen a chain by one carbon."
+   "This reaction often follows nitrile formation from R–X to lengthen a chain by one carbon."
   ]
  },
  "nitrile-base-hydrolysis": {
@@ -1153,7 +1153,7 @@ export const mechanismText = {
    ],
    [
     "A second hydride adds to ethanal",
-    "It happens straight away, so ethanal cannot be isolated."
+    "It happens straight away, so ethanal is not usually isolated."
    ],
    [
     "Acid work-up",
@@ -1250,7 +1250,7 @@ export const mechanismText = {
    ],
    [
     "The imine salt stays put",
-    "The C=N compound on aluminium does not accept a second hydride."
+    "The C=N compound on aluminium does not readily accept a second hydride."
    ],
    [
     "Water hydrolyses the imine",
@@ -1304,7 +1304,7 @@ export const mechanismText = {
  "alcohol-socl2": {
   "title": "Alcohol to chloride with SOCl2",
   "example": "Ethanol + SOCl2 (pyridine)",
-  "height": 2340,
+  "height": 2305,
   "steps": [
    [
     "The alcohol oxygen attacks sulfur",
@@ -1324,10 +1324,10 @@ export const mechanismText = {
    ],
    [
     "Products",
-    "HCl stays in solution as pyridinium chloride."
+    "The HCl stays in solution as pyridinium chloride."
    ]
   ],
-  "key": "The chlorosulfite is a good leaving group that falls apart into gases.",
+  "key": "The chlorosulfite leaves as SO2 gas and Cl⁻.",
   "beyond": [
    "With pyridine, a chiral carbon is inverted. Without a base the result can be retention, by an ion-pair path."
   ]
@@ -1335,7 +1335,7 @@ export const mechanismText = {
  "alcohol-pbr3": {
   "title": "Alcohol to bromide with PBr3",
   "example": "Ethanol + PBr3",
-  "height": 1868,
+  "height": 1835,
   "steps": [
    [
     "Oxygen attacks phosphorus",
@@ -1356,13 +1356,13 @@ export const mechanismText = {
   ],
   "key": "PBr3 activates OH, then Br⁻ substitutes in an SN​2 step.",
   "beyond": [
-   "Tertiary alcohols do not follow this well. NCERT also uses red P with Br2 to make PBr3 in the flask."
+   "Tertiary alcohols do not follow this well."
   ]
  },
  "lucas-secondary": {
   "title": "Lucas test on a secondary alcohol",
   "example": "Propan-2-ol + conc. HCl, ZnCl2",
-  "height": 2276,
+  "height": 2311,
   "steps": [
    [
     "Zinc chloride binds the oxygen",
@@ -1474,7 +1474,7 @@ export const mechanismText = {
     "Ethanoic acid is the other product."
    ]
   ],
-  "key": "Only the phenol OH is acetylated.",
+  "key": "Mainly the phenol OH is acetylated.",
   "beyond": [
    "Aspirin is an ester, so moisture slowly hydrolyses it back to salicylic acid and ethanoic acid."
   ]
@@ -1546,7 +1546,7 @@ export const mechanismText = {
   ],
   "key": "Gabriel synthesis gives a clean primary amine.",
   "beyond": [
-   "Aryl halides do not take part in step 2, so aniline cannot be made this way."
+   "Ordinary aryl halides do not take part in step 2, so aniline cannot be made this way."
   ]
  },
  "aniline-acetylation": {
