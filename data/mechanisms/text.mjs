@@ -1590,6 +1590,562 @@ export const mechanismText = {
    "Acetylation lowers the activating power of the NH2 group, which helps to control later ring substitution."
   ]
  },
+ "ozonolysis": {
+  "title": "Ozonolysis of an alkene",
+  "example": "But-2-ene: 1. O3  2. Zn / H2O",
+  "height": 2638,
+  "steps": [
+   [
+    "Ozone adds across C=C",
+    "Three electron pairs move in a ring. Both C–O bonds form in one step."
+   ],
+   [
+    "The first ozonide splits",
+    "The C–C pair becomes a C=O π bond on the right. An O lone pair makes C=O⁺ on the left as an O–O bond breaks."
+   ],
+   [
+    "The two pieces join again",
+    "The carbonyl oxide turns round and adds to the aldehyde. This closes the ozonide ring."
+   ],
+   [
+    "Zinc and water open the ozonide",
+    "Zn takes up the extra oxygen atom, so H2O2 is not left to oxidise the aldehyde. The bond changes here are summarised."
+   ],
+   [
+    "Products",
+    "Two molecules of ethanal. Each C=C carbon now carries a C=O."
+   ]
+  ],
+  "key": "Cut the C=C and put O on each end.",
+  "beyond": [
+   "This is the usual textbook path (the Criegee mechanism). An alkene carbon with two alkyl groups gives a ketone instead of an aldehyde."
+  ]
+ },
+ "hydroboration": {
+  "title": "Hydroboration–oxidation",
+  "example": "Propene: 1. BH3·THF  2. H2O2 / OH⁻",
+  "height": 2777,
+  "steps": [
+   [
+    "B and H add together",
+    "The π pair bonds to B at the CH2 end while H moves to the middle carbon. Both add to the same face."
+   ],
+   [
+    "Repeat with two more alkenes",
+    "Each B–H adds in the same way."
+   ],
+   [
+    "HOO⁻ bonds to boron",
+    "Boron has an empty orbital. R is CH3CH2CH2."
+   ],
+   [
+    "R moves from B to O",
+    "The B–C pair shifts to the next oxygen as the weak O–O bond breaks. The group keeps its shape as it moves."
+   ],
+   [
+    "Free the alcohol",
+    "The other two R groups move in the same way. Base and water then cut the B–O bonds. This is summarised."
+   ],
+   [
+    "Product",
+    "Propan-1-ol. OH is on the end carbon, where B was."
+   ]
+  ],
+  "key": "B goes to the less crowded carbon, and OH takes its place.",
+  "beyond": [
+   "In a ring alkene, H and OH end up on the same face (cis), because the addition is one step and the group moves with retention."
+  ]
+ },
+ "baeyer-dihydroxylation": {
+  "title": "Baeyer test: a cis diol forms",
+  "example": "Ethene + cold, dilute, alkaline KMnO4",
+  "height": 1947,
+  "steps": [
+   [
+    "Permanganate adds in one step",
+    "Both C–O bonds form on the same face. Mn gains two electrons."
+   ],
+   [
+    "A cyclic manganate ester",
+    "Mn has gone from +7 to +5. Both oxygens sit on the same side of the C–C bond."
+   ],
+   [
+    "Water breaks the Mn–O bonds",
+    "The C–O bonds stay, so the two OH groups are on the same face. Mn ends as brown MnO2. These steps are summarised."
+   ],
+   [
+    "Overall change",
+    "Ethane-1,2-diol (ethylene glycol) forms."
+   ]
+  ],
+  "key": "Two OH groups add to the same face of C=C.",
+  "beyond": [
+   "Hot or acidic KMnO4 goes further and cuts the carbon chain."
+  ]
+ },
+ "alkyne-hbr": {
+  "title": "Adding HBr twice to an alkyne",
+  "example": "Ethyne + 2 HBr",
+  "height": 2234,
+  "steps": [
+   [
+    "A π pair takes H from H–Br",
+    "The usual simple picture has a vinylic carbocation next. It is not very stable, so the real step may be more concerted."
+   ],
+   [
+    "Bromide joins the cation",
+    "This gives bromoethene."
+   ],
+   [
+    "A second H–Br is attacked",
+    "H goes to the CH2 end, so the + charge is on the carbon that has Br."
+   ],
+   [
+    "Bromide joins the same carbon",
+    "A Br lone pair helps to hold the + charge there."
+   ],
+   [
+    "Product",
+    "1,1-Dibromoethane, a gem-dihalide."
+   ]
+  ],
+  "key": "Both Br atoms end on the same carbon.",
+  "beyond": [
+   "With propyne, H goes to the end carbon both times and the product is 2,2-dibromopropane."
+  ]
+ },
+ "alkyne-br2": {
+  "title": "Adding Br2 twice to an alkyne",
+  "example": "Ethyne + excess Br2",
+  "height": 2315,
+  "steps": [
+   [
+    "A π pair attacks bromine",
+    "The Br–Br pair leaves with the far bromine."
+   ],
+   [
+    "Bromide attacks from the other side",
+    "It bonds to carbon as one C–Br bond of the ring opens."
+   ],
+   [
+    "trans-1,2-Dibromoethene",
+    "The two Br atoms are on opposite sides. This is usually the main product with one Br2."
+   ],
+   [
+    "A second Br2 adds",
+    "It follows the same path as bromine addition to an alkene."
+   ],
+   [
+    "Product",
+    "1,1,2,2-Tetrabromoethane. The orange bromine colour fades."
+   ]
+  ],
+  "key": "Each Br2 uses up one π bond.",
+  "beyond": [
+   "Alkynes usually react with Br2 more slowly than alkenes do."
+  ]
+ },
+ "dissolving-metal": {
+  "title": "Alkyne to trans alkene with sodium",
+  "example": "But-2-yne + Na in liquid NH3",
+  "height": 2669,
+  "steps": [
+   [
+    "Na gives one electron",
+    "Half-headed arrows move one electron each. One carbon ends with a pair and a − charge, the other with a single electron."
+   ],
+   [
+    "It takes H from NH3",
+    "The lone pair on carbon takes a proton, and the N–H pair stays on N."
+   ],
+   [
+    "A second Na gives an electron",
+    "The vinylic radical becomes a vinylic anion. The two CH3 groups sit on opposite sides, where they are less crowded."
+   ],
+   [
+    "A second proton comes from NH3",
+    "The new H joins on the side opposite to the first H."
+   ],
+   [
+    "Product: trans-but-2-ene",
+    "Overall: CH3C≡CCH3 + 2 Na + 2 NH3 → trans-but-2-ene + 2 NaNH2."
+   ]
+  ],
+  "key": "Two electrons from Na and two protons from NH3.",
+  "beyond": [
+   "H2 with Lindlar catalyst gives the cis alkene instead, because both H atoms come from the metal surface."
+  ]
+ },
+ "double-dehydrohalogenation": {
+  "title": "Dihalide to alkyne: HBr lost twice",
+  "example": "1,2-Dibromoethane: 1. alcoholic KOH  2. NaNH2",
+  "height": 2245,
+  "steps": [
+   [
+    "First loss of HBr",
+    "Base takes H as Br leaves from the next carbon. Both happen in one step (elimination)."
+   ],
+   [
+    "Second loss needs a stronger base",
+    "Bromoethene reacts slowly, so NaNH2 is used. The same kind of electron movement makes the second π bond."
+   ],
+   [
+    "Extra NaNH2 removes the alkyne H",
+    "The H on a terminal alkyne is weakly acidic, so more NaNH2 is needed."
+   ],
+   [
+    "Water puts the H back",
+    "Work-up turns the acetylide ion into ethyne."
+   ],
+   [
+    "Product",
+    "Ethyne. Two HBr units have been lost."
+   ]
+  ],
+  "key": "Each loss of HBr adds one π bond.",
+  "beyond": [
+   "A dihalide with both Br atoms on one carbon (gem) also gives an alkyne this way."
+  ]
+ },
+ "zinc-dehalogenation": {
+  "title": "Dihalide to alkene with zinc",
+  "example": "1,2-Dibromoethane + Zn, heat",
+  "height": 1124,
+  "steps": [
+   [
+    "Zinc pushes out both bromines",
+    "Zn gives two electrons to one Br. That C–Br pair becomes the π bond, and the other Br leaves with its pair."
+   ],
+   [
+    "Products",
+    "Ethene forms."
+   ]
+  ],
+  "key": "Zn is oxidised to Zn2+ and the two Br atoms leave.",
+  "beyond": [
+   "This drawing is a simplified summary. The reaction takes place on the zinc surface and may go through a C–Zn bond."
+  ]
+ },
+ "alkene-h2so4": {
+  "title": "Cold sulphuric acid and an alkene",
+  "example": "Propene + cold, conc. H2SO4",
+  "height": 1531,
+  "steps": [
+   [
+    "The alkene takes a proton",
+    "H goes to the CH2 end, which leaves the more stable secondary carbocation."
+   ],
+   [
+    "Hydrogensulphate joins the cation",
+    "An O lone pair makes the new C–O bond."
+   ],
+   [
+    "Product",
+    "Isopropyl hydrogen sulphate."
+   ]
+  ],
+  "key": "H and OSO3H add across C=C, following Markovnikov’s rule.",
+  "beyond": [
+   "Warming the product with water replaces OSO3H by OH and gives propan-2-ol. With ethene the free primary cation is very unstable, so the addition is probably more concerted."
+  ]
+ },
+ "cumene-alkylation": {
+  "title": "Making cumene from propene",
+  "example": "Benzene + propene, H3PO4 catalyst",
+  "height": 2113,
+  "steps": [
+   [
+    "Acid protonates propene",
+    "The more stable secondary carbocation forms."
+   ],
+   [
+    "The ring attacks the cation",
+    "A ring π pair makes the new C–C bond."
+   ],
+   [
+    "H⁺ is lost",
+    "One resonance form is drawn; the + charge is shared by three ring carbons. The C–H pair restores the ring."
+   ],
+   [
+    "Product: cumene",
+    "Cumene is 2-phenylpropane (isopropylbenzene)."
+   ]
+  ],
+  "key": "Propene plus acid is a source of the isopropyl cation.",
+  "beyond": [
+   "Cumene is made this way on a large scale because it is the starting material for phenol and propanone."
+  ]
+ },
+ "friedel-rearrangement": {
+  "title": "Friedel–Crafts with rearrangement",
+  "example": "Benzene + 1-chloropropane, anhydrous AlCl3",
+  "height": 2446,
+  "steps": [
+   [
+    "AlCl3 binds chlorine",
+    "This weakens the C–Cl bond."
+   ],
+   [
+    "H shifts as the C–Cl bond breaks",
+    "H moves with its bond pair to the end carbon. A free primary cation is not formed."
+   ],
+   [
+    "The ring attacks the secondary cation",
+    "A ring π pair makes the new C–C bond."
+   ],
+   [
+    "H⁺ is lost",
+    "One resonance form is drawn. The C–H pair restores the ring."
+   ],
+   [
+    "Main product: cumene",
+    "2-Phenylpropane. Some propylbenzene also forms."
+   ]
+  ],
+  "key": "The chain rearranges before it reaches the ring.",
+  "beyond": [
+   "Use acylation followed by reduction of C=O to attach a straight chain. The acylium ion does not rearrange."
+  ]
+ },
+ "sulphonation": {
+  "title": "Sulphonation of benzene",
+  "example": "Benzene + oleum (SO3 in H2SO4), heat",
+  "height": 2040,
+  "steps": [
+   [
+    "The ring attacks SO3",
+    "Sulphur is electron-poor because three oxygens pull on it. One S=O π pair moves to oxygen."
+   ],
+   [
+    "H⁺ is lost",
+    "One resonance form is drawn. HSO4⁻ takes H, and the C–H pair restores the ring."
+   ],
+   [
+    "The sulphonate takes a proton",
+    "Acid in the mixture gives the final product."
+   ],
+   [
+    "Product: benzenesulphonic acid",
+    "The ring H is replaced by SO3H."
+   ]
+  ],
+  "key": "SO3 is the electrophile, and S joins the ring.",
+  "beyond": [
+   "Sulphonation is reversible. Heating with dilute aqueous acid can remove the SO3H group. HSO3⁺ is also drawn as the electrophile in many books."
+  ]
+ },
+ "phenol-bromination": {
+  "title": "Bromination of phenol",
+  "example": "Phenol + Br2 in CS2, low temperature",
+  "height": 1826,
+  "steps": [
+   [
+    "The ring attacks bromine",
+    "The O lone pair feeds the ring, so the para position becomes electron-rich. The Br–Br bond breaks."
+   ],
+   [
+    "H⁺ is lost",
+    "The C–H pair and the ring π electrons move back. The lone pair returns to O, and the ring is aromatic again."
+   ],
+   [
+    "Product: 4-bromophenol",
+    "The ortho product, 2-bromophenol, also forms in smaller amount."
+   ]
+  ],
+  "key": "OH pushes electrons into the ring, so no Lewis acid is needed.",
+  "beyond": [
+   "Bromine water goes further: C6H5OH + 3 Br2 → 2,4,6-tribromophenol (white solid) + 3 HBr. In water some phenol is present as phenoxide, which is even more reactive."
+  ]
+ },
+ "anisole-bromination": {
+  "title": "Bromination of anisole",
+  "example": "Anisole + Br2 in ethanoic acid",
+  "height": 1758,
+  "steps": [
+   [
+    "The ring attacks bromine",
+    "The O lone pair feeds the ring, so the para position becomes electron-rich. The Br–Br bond breaks."
+   ],
+   [
+    "H⁺ is lost",
+    "The C–H pair and the ring π electrons move back. The lone pair returns to O, and the ring is aromatic again."
+   ],
+   [
+    "Product: 4-bromoanisole",
+    "The para product is the major one (about 90%). The ortho product also forms."
+   ]
+  ],
+  "key": "OCH3 activates the ring, so no FeBr3 is needed.",
+  "beyond": [
+   "The ether O lone pair is shared with the ring. This stabilises attack at the ortho and para positions, not meta."
+  ]
+ },
+ "acetanilide-bromination": {
+  "title": "Bromination of acetanilide",
+  "example": "Acetanilide + Br2 in ethanoic acid",
+  "height": 1764,
+  "steps": [
+   [
+    "The ring attacks bromine",
+    "The N lone pair feeds the ring, so the para position becomes electron-rich. The Br–Br bond breaks."
+   ],
+   [
+    "H⁺ is lost",
+    "The C–H pair and the ring π electrons move back. The lone pair returns to N, and the ring is aromatic again."
+   ],
+   [
+    "Product: 4-bromoacetanilide",
+    "Ac is CH3CO. Hydrolysis then gives 4-bromoaniline."
+   ]
+  ],
+  "key": "The NHCOCH3 group is large and only moderately activating, so one Br goes in, mainly para.",
+  "beyond": [
+   "Aniline itself reacts with bromine water to give 2,4,6-tribromoaniline. In the amide, C=O also pulls on the N lone pair, so the ring is less reactive."
+  ]
+ },
+ "azo-phenol": {
+  "title": "Azo coupling with phenol",
+  "example": "Benzenediazonium chloride + phenol, mild alkali",
+  "height": 2113,
+  "steps": [
+   [
+    "The ring attacks the end nitrogen",
+    "Mild alkali turns some phenol into phenoxide, which attacks fastest. The para carbon bonds to N, and one N≡N π pair moves to N⁺."
+   ],
+   [
+    "H⁺ is lost",
+    "A base takes the ring H. The ring becomes aromatic again."
+   ],
+   [
+    "The oxygen takes a proton",
+    "This depends on the pH. The neutral dye is shown below."
+   ],
+   [
+    "Product: an azo dye",
+    "p-Hydroxyazobenzene, an orange dye."
+   ]
+  ],
+  "key": "Phenoxide is the nucleophile, and the end N of the diazonium ion is attacked.",
+  "beyond": [
+   "Strong alkali must be avoided, because OH⁻ converts the diazonium ion into a form that does not couple."
+  ]
+ },
+ "azo-aniline": {
+  "title": "Azo coupling with aniline",
+  "example": "Benzenediazonium chloride + aniline, weak acid",
+  "height": 1759,
+  "steps": [
+   [
+    "The ring attacks the end nitrogen",
+    "The N lone pair of free aniline feeds the ring. The para carbon bonds to N, and one N≡N π pair moves to N⁺."
+   ],
+   [
+    "H⁺ is lost",
+    "A base takes the ring H. The ring becomes aromatic again."
+   ],
+   [
+    "Product: an azo dye",
+    "p-Aminoazobenzene, a yellow dye."
+   ]
+  ],
+  "key": "Free aniline is the nucleophile, so the solution must be only weakly acidic.",
+  "beyond": [
+   "In strong acid, aniline becomes C6H5NH3⁺. It has no free lone pair to feed the ring, so coupling is very slow."
+  ]
+ },
+ "sandmeyer": {
+  "title": "Sandmeyer reaction",
+  "example": "Benzenediazonium chloride + CuCl / HCl",
+  "height": 1848,
+  "steps": [
+   [
+    "Copper(I) gives one electron",
+    "Cu goes from +1 to +2. This one-electron path is the accepted outline, but some details are still discussed."
+   ],
+   [
+    "Nitrogen gas is lost",
+    "Half-headed arrows move one electron each. The C–N bond splits evenly, and a very stable N2 molecule forms."
+   ],
+   [
+    "The phenyl radical takes Cl",
+    "It takes a chlorine atom from CuCl2. This gives back copper(I), so CuCl is a catalyst."
+   ],
+   [
+    "Products",
+    "Chlorobenzene. CuBr with HBr gives bromobenzene in the same way."
+   ]
+  ],
+  "key": "Cu(I) starts it, N2 leaves, and Cu(II) hands over the halogen.",
+  "beyond": [
+   "CuCN gives benzonitrile. Copper powder with HCl or HBr (the Gattermann reaction) gives the same halides, usually in lower yield."
+  ]
+ },
+ "cumene-process": {
+  "title": "Cumene to phenol and propanone",
+  "example": "Cumene: 1. O2 (air)  2. dilute acid",
+  "height": 3176,
+  "steps": [
+   [
+    "Air oxidises the benzylic C–H",
+    "This is a radical chain reaction, summarised here."
+   ],
+   [
+    "Acid protonates the end OH",
+    "This prepares water as the leaving group."
+   ],
+   [
+    "Phenyl moves to O as water leaves",
+    "The C–C6H5 pair shifts to oxygen while the O–O bond breaks. An electron-poor oxygen is never set free."
+   ],
+   [
+    "Water adds to the cation",
+    "The + charge is shared with the neighbouring oxygen."
+   ],
+   [
+    "Phenol leaves",
+    "A proton first moves from the added water to the O next to the ring. Then an OH lone pair forms C=O."
+   ],
+   [
+    "Lose the last proton",
+    "Acid is made again, so only a little is needed."
+   ],
+   [
+    "Products",
+    "Phenol, with propanone as a useful co-product."
+   ]
+  ],
+  "key": "The phenyl group migrates from carbon to oxygen.",
+  "beyond": [
+   "Phenyl moves more readily than methyl here, because the ring helps to share the + charge as it shifts."
+  ]
+ },
+ "side-chain-chlorination": {
+  "title": "Side-chain chlorination of toluene",
+  "example": "Toluene + Cl2, light (no Lewis acid)",
+  "height": 1623,
+  "steps": [
+   [
+    "Light splits Cl–Cl",
+    "Half-headed arrows move one electron each."
+   ],
+   [
+    "Cl• takes a benzylic H",
+    "The CH3 hydrogen is lost, not a ring H, because the benzylic radical is stabilised by the ring."
+   ],
+   [
+    "The benzylic radical takes Cl",
+    "A new Cl• forms and the chain goes on."
+   ],
+   [
+    "Product",
+    "Benzyl chloride (chloromethylbenzene)."
+   ]
+  ],
+  "key": "Light: chlorine goes to the side chain. Lewis acid: chlorine goes to the ring.",
+  "beyond": [
+   "With more Cl2 the same steps repeat, giving C6H5CHCl2 (benzal chloride) and then C6H5CCl3."
+  ]
+ },
  "alkene-hx": {
   "title": "HBr + alkene: Markovnikov addition",
   "example": "Example: propene + HBr (no peroxide)",
