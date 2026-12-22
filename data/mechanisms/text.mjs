@@ -1079,7 +1079,7 @@ export const mechanismText = {
  "nitrile-lialh4": {
   "title": "Nitrile to primary amine",
   "example": "Ethanenitrile + LiAlH4, dry ether, then H2O",
-  "height": 1966,
+  "height": 2000,
   "steps": [
    [
     "First hydride adds",
@@ -1090,8 +1090,8 @@ export const mechanismText = {
     "The imine anion, held on aluminium, accepts another hydride. Aluminium counter-ions are left out of the picture."
    ],
    [
-    "Water work-up",
-    "The nitrogen is still bonded to aluminium. Water replaces those N–Al bonds with two N–H bonds."
+    "Water work-up (formal count)",
+    "This line only counts electrons and protons. No free N2− ion is present: N is bonded to aluminium until water replaces those bonds with N–H."
    ],
    [
     "Product",
@@ -1106,11 +1106,19 @@ export const mechanismText = {
  "amide-lialh4": {
   "title": "Amide to amine with LiAlH4",
   "example": "Ethanamide + LiAlH4, dry ether, then H2O",
-  "height": 2931,
+  "height": 3746,
   "steps": [
    [
     "Hydride first acts as a base",
     "An N–H is acidic enough to react. Hydrogen gas is given off."
+   ],
+   [
+    "The anion has two resonance forms",
+    "The N lone pair moves into C–N and the C=O π pair moves to O. These are two drawings of one ion, not a reaction."
+   ],
+   [
+    "Oxygen binds to aluminium",
+    "A simplified model of the aluminium coordination. [Al] stands for the aluminium group."
    ],
    [
     "A second hydride adds to C",
@@ -1141,7 +1149,7 @@ export const mechanismText = {
  "ester-lialh4": {
   "title": "Ester to alcohols with LiAlH4",
   "example": "Ethyl ethanoate + LiAlH4, dry ether, then H3O⁺",
-  "height": 2438,
+  "height": 2512,
   "steps": [
    [
     "Hydride adds to the carbonyl",
@@ -1166,7 +1174,8 @@ export const mechanismText = {
   ],
   "key": "An ester takes two hydrides and gives two alcohols.",
   "beyond": [
-   "With a different alkoxy group, the two alcohols are different."
+   "With a different alkoxy group, the two alcohols are different.",
+   "Ordinary esters generally resist NaBH4 under standard conditions but are reduced by LiAlH4."
   ]
  },
  "acid-lialh4": {
@@ -1207,7 +1216,7 @@ export const mechanismText = {
  "ester-dibal": {
   "title": "Ester to aldehyde with DIBAL-H",
   "example": "Ethyl ethanoate + DIBAL-H, −78 °C, then H3O⁺",
-  "height": 2353,
+  "height": 2388,
   "steps": [
    [
     "Oxygen binds to aluminium",
@@ -1230,7 +1239,7 @@ export const mechanismText = {
     "Ethanal, with ethanol from the alkoxy group."
    ]
   ],
-  "key": "Cold DIBAL-H delivers one hydride and stops at the aldehyde.",
+  "key": "At −78 °C, the tetrahedral aluminium-bound intermediate can persist. Aqueous work-up releases the aldehyde.",
   "beyond": [
    "Warming before work-up or using excess DIBAL-H lowers the aldehyde yield."
   ]
@@ -1238,7 +1247,7 @@ export const mechanismText = {
  "nitrile-dibal": {
   "title": "Nitrile to aldehyde with DIBAL-H",
   "example": "Ethanenitrile + DIBAL-H, then H2O",
-  "height": 2086,
+  "height": 2154,
   "steps": [
    [
     "Nitrogen binds to aluminium",
@@ -1258,7 +1267,7 @@ export const mechanismText = {
    ],
    [
     "Product",
-    "Ethanal. The nitrogen leaves as ammonia or its salt."
+    "Ethanal. NCERT also gives the Stephen reduction (SnCl2/HCl, then H2O). It reaches the same aldehyde by a different mechanism."
    ]
   ],
   "key": "One hydride stops at the imine stage, and water makes the aldehyde.",
@@ -1269,7 +1278,7 @@ export const mechanismText = {
  "acid-socl2": {
   "title": "Acid chloride formation with SOCl2",
   "example": "Ethanoic acid + SOCl2",
-  "height": 2845,
+  "height": 2913,
   "steps": [
    [
     "The OH oxygen attacks sulphur",
@@ -1280,20 +1289,20 @@ export const mechanismText = {
     "S=O reforms and one Cl leaves with its bond pair."
    ],
    [
-    "Remove the proton",
-    "Chloride takes it, giving HCl and an acyl chlorosulfite."
+    "The O–H proton is lost",
+    "An acyl chlorosulfite forms. The H⁺ and the Cl⁻ from step 2 stay in the mixture as HCl."
    ],
    [
     "Chloride attacks the carbonyl carbon",
-    "The C=O π pair moves to oxygen."
+    "This is the Cl⁻ set free in step 2. The C=O π pair moves to oxygen."
    ],
    [
     "SO2 and Cl⁻ leave",
-    "C=O reforms. The C–O pair moves to make S=O, and the S–Cl bond breaks."
+    "C=O reforms. The C–O pair moves to make S=O. A new Cl⁻ leaves S and pairs with the H⁺ from step 3 as HCl."
    ],
    [
     "Products",
-    "Both by-products are gases, so the acid chloride is easy to purify."
+    "One Cl of SOCl2 ends in the acid chloride and the other in HCl. Both by-products are gases."
    ]
   ],
   "key": "SOCl2 turns OH into a better leaving group, then Cl replaces it.",
@@ -1304,7 +1313,7 @@ export const mechanismText = {
  "alcohol-socl2": {
   "title": "Alcohol to chloride with SOCl2",
   "example": "Ethanol + SOCl2 (pyridine)",
-  "height": 2305,
+  "height": 2379,
   "steps": [
    [
     "The alcohol oxygen attacks sulphur",
@@ -1329,13 +1338,14 @@ export const mechanismText = {
   ],
   "key": "The chlorosulfite leaves as SO2 gas and Cl⁻.",
   "beyond": [
-   "With pyridine, a chiral carbon is inverted. Without a base the result can be retention, by an ion-pair path."
+   "With pyridine, SN​2 is common and inverts a chiral carbon. Without pyridine, SNi can give retention under suitable conditions.",
+   "The result depends on the alcohol and the solvent. Ethanol itself is not chiral."
   ]
  },
  "alcohol-pbr3": {
   "title": "Alcohol to bromide with PBr3",
   "example": "Ethanol + PBr3",
-  "height": 1835,
+  "height": 1942,
   "steps": [
    [
     "Oxygen attacks phosphorus",
@@ -1356,13 +1366,14 @@ export const mechanismText = {
   ],
   "key": "PBr3 activates OH, then Br⁻ substitutes in an SN​2 step.",
   "beyond": [
-   "Tertiary alcohols do not follow this well."
+   "Backside SN​2 attack inverts a chiral carbon. No free carbocation forms, so carbocation rearrangement is avoided.",
+   "Tertiary alcohols do not follow this path well."
   ]
  },
  "lucas-secondary": {
   "title": "Lucas test on a secondary alcohol",
   "example": "Propan-2-ol + conc. HCl, ZnCl2",
-  "height": 2311,
+  "height": 2486,
   "steps": [
    [
     "Zinc chloride binds the oxygen",
@@ -1385,8 +1396,9 @@ export const mechanismText = {
     "The chloride does not dissolve in the reagent, so the mixture turns cloudy, usually in about five minutes."
    ]
   ],
-  "key": "Secondary alcohols turn cloudy after a few minutes.",
+  "key": "Secondary alcohols usually turn cloudy within minutes.",
   "beyond": [
+   "For soluble alcohols at room temperature: tertiary usually turns cloudy at once, secondary within minutes, and primary usually stays clear. Benzylic and allylic alcohols can also react fast.",
    "For a secondary alcohol, the path can have some SN​2 character. The carbocation picture is the usual simplification."
   ]
  },
@@ -1420,23 +1432,23 @@ export const mechanismText = {
  "pcc-oxidation": {
   "title": "PCC oxidation to an aldehyde",
   "example": "Ethanol + PCC in CH2Cl2",
-  "height": 1907,
+  "height": 1975,
   "steps": [
    [
     "Oxygen attacks chromium",
     "PCC is pyridinium chlorochromate. A Cr=O π pair moves to O."
    ],
    [
-    "Chloride leaves and a proton is removed",
-    "Pyridine takes the O–H proton. A chromate ester is left."
+    "Chloride leaves and a proton moves",
+    "The O–H proton ends up on an oxygen of chromium. This is simplified. A chromate ester is left."
    ],
    [
     "A base removes the C–H",
-    "The C–H pair forms C=O and the O–Cr pair moves to chromium."
+    "B is any weak base in the mixture. It becomes BH⁺. The C–H pair forms C=O and the O–Cr pair moves to chromium."
    ],
    [
-    "Product",
-    "Pyridinium ion and a Cr(IV) species are also formed."
+    "Products",
+    "Ethanal. Cr goes from +6 to +4 in this step."
    ]
   ],
   "key": "With no water, oxidation stops at the aldehyde.",
@@ -1517,7 +1529,7 @@ export const mechanismText = {
  "gabriel": {
   "title": "Gabriel synthesis: salt and hydrolysis",
   "example": "Phthalimide + KOH, then R–X, then NaOH (R = ethyl)",
-  "height": 2880,
+  "height": 3028,
   "steps": [
    [
     "KOH removes the acidic N–H",
@@ -1546,13 +1558,15 @@ export const mechanismText = {
   ],
   "key": "Gabriel synthesis gives a clean primary amine.",
   "beyond": [
-   "Ordinary aryl halides do not take part in step 2, so aniline cannot be made this way."
+   "Use an unhindered primary alkyl halide. Tertiary halides block SN​2, and elimination may compete.",
+   "Ordinary aryl halides do not take part in step 2, so aniline cannot be made this way.",
+   "Hydrazine can be used instead of hydrolysis to release the amine."
   ]
  },
  "aniline-acetylation": {
   "title": "Acetylation of aniline",
   "example": "Aniline + ethanoic anhydride, pyridine",
-  "height": 2002,
+  "height": 2036,
   "steps": [
    [
     "The nitrogen attacks a C=O",
@@ -1567,8 +1581,8 @@ export const mechanismText = {
     "The N–H pair stays on nitrogen."
    ],
    [
-    "Products",
-    "Acetanilide. The acid ends up as pyridinium ethanoate."
+    "Net acetylation",
+    "Acetanilide forms. Pyridine can accept a proton from ethanoic acid, so pyridinium and ethanoate ions are also present."
    ]
   ],
   "key": "The lone pair on N acts as the nucleophile.",
