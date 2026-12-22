@@ -18,4 +18,28 @@ function formatStructure(value){
  return chemical(value).replace(/[–+]/g,bond=>bond+'<wbr>');
 }
 
-export {esc, chemical, norm, matches, formatStructure};
+const reagentNames = [
+ ['LiAlH4', 'lithium aluminium hydride', 'lithium aluminum hydride', 'LAH'],
+ ['NaBH4', 'sodium borohydride'],
+ ['DIBAL', 'DIBAL-H', 'diisobutylaluminium hydride', 'diisobutylaluminum hydride'],
+ ['PCC', 'pyridinium chlorochromate'],
+ ['Zn(Hg)', 'zinc amalgam'],
+ ['KCN', 'potassium cyanide'],
+ ['KMnO4', 'potassium permanganate'],
+].map(names => {
+ const normalized = names.map(norm);
+ const alternatives = [...normalized].sort((left, right) => right.length - left.length);
+ return {names, canonical: normalized[0], pattern: new RegExp(`\\b(?:${alternatives.join('|')})\\b`)};
+});
+
+function reagentAliases(value) {
+ const text = norm(value);
+ return reagentNames.filter(({pattern}) => pattern.test(text)).flatMap(({names}) => names).join(' ');
+}
+
+function reagentQuery(value) {
+ return reagentNames.reduce((text, {pattern, canonical}) =>
+  text.replace(new RegExp(pattern.source, 'g'), canonical), norm(value));
+}
+
+export {esc, chemical, norm, matches, formatStructure, reagentAliases, reagentQuery};

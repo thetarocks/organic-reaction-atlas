@@ -3,7 +3,7 @@ import {reactions} from '../data/reactions.mjs';
 import {chapters, chapterUrl, chapterLabel, class11ChapterIds, class12ChapterIds, coverageNotes, reactionCitation, reactionIsInChapter, routeExamples} from '../data/curriculum.mjs';
 import {skeletalArt} from '../data/skeletal-art.mjs';
 import {initializeMechanismLibrary, initializeMechanismViewer, mechanismMarkup} from './mechanisms.mjs';
-import {chemical, esc, formatStructure, matches, norm} from './format.mjs';
+import {chemical, esc, formatStructure, matches, norm, reagentAliases} from './format.mjs';
 import {nodeWidth, nodeHeight, lanes, branchPorts, commonLabels, pairKey, mainPath, spinePairs, coreIds, graphNodes} from './map-layout.mjs';
 import {findComparableRoutes, indexConversionReactions, routeStepLimit} from './conversions.mjs';
 import {initializeQuiz} from './quiz.mjs';
@@ -725,12 +725,14 @@ function restoreSharedView(){
  }
  if(view==='compounds'){
   const params=new URLSearchParams(search);
-  const compound=params.get('compound'), mode=params.get('mode');
-  study.compound=Object.hasOwn(byId,compound)?compound:'cn';
-  ui['study-search'].value='';
-  ui['study-reagent'].value=params.get('reagent')??'';
-  ui['study-filters'].open=Boolean(ui['study-reagent'].value);
-  setStudyMode(['making','reagent'].includes(mode)?mode:'starting');
+  const compound=params.get('compound'), requestedMode=params.get('mode');
+  const mode=['making','reagent'].includes(requestedMode)?requestedMode:'starting';
+  if(mode!=='reagent'){
+   study.compound=Object.hasOwn(byId,compound)?compound:'cn';
+   ui['study-search'].value='';
+  }
+  study[studyReagentKey(mode)]=params.get('reagent')??'';
+  setStudyMode(mode);
  }
  if(!view||ui['tab-'+view]) switchView(view||'map',false,false);
  if(view==='mechanisms'){
@@ -941,7 +943,8 @@ function showConnection(link,anchor){
  }).join('')+schemeKey;
  openReactionDetails();
 }
-const study={mode:'starting',compound:'cn'};
+const study={mode:'starting',compound:'cn',compoundReagent:'',reagentSearch:''};
+const studyReagentKey=mode=>mode==='reagent'?'reagentSearch':'compoundReagent';
 const reactionOrder = r => r.chapter*10000+r.id;
 // These links are for study lookup. Generic templates do not enter the exact conversion graph.
 const studyProfiles=[
@@ -1001,34 +1004,29 @@ function studyCompoundOptions(){
 }
 function setStudyMode(mode){
  study.mode=mode;
- if(mode==='reagent') ui['study-filters'].open=true;
- else studyCompoundOptions();
+ const reagentMode=mode==='reagent';
+ const reagent=study[studyReagentKey(mode)];
+ ui['study-reagent'].value=reagent;
+ ui['study-filters'].open=reagentMode||Boolean(reagent);
+ if(!reagentMode) studyCompoundOptions();
  for(const button of document.querySelectorAll('[data-study-mode]')){
   button.setAttribute('aria-pressed',String(button.dataset.studyMode===mode));
  }
  for(const key of ['study-compound','study-search']){
-  ui[key].disabled=mode==='reagent';
+  ui[key].disabled=reagentMode;
  }
  renderStudy();
 }
 function openStudy(mode,id){
  study.compound=id;
  ui['study-search'].value='';
- ui['study-reagent'].value='';
- ui['study-filters'].open=false;
+ study.compoundReagent='';
  setStudyMode(mode);
  switchView('compounds',true);
  ui['tab-compounds'].focus({preventScroll:true});
 }
 function reagentTerms(r){
- const aliases=(/LiAlH4/.test(r.reagent)?' lithium aluminium aluminum hydride LAH':'')
-  +(/NaBH4/.test(r.reagent)?' sodium borohydride':'')
-  +(/DIBAL/i.test(r.reagent)?' diisobutylaluminium hydride':'')
-  +(/\bPCC\b/.test(r.reagent)?' pyridinium chlorochromate':'')
-  +(/Zn\(Hg\)/.test(r.reagent)?' zinc amalgam':'')
-  +(/\bKCN\b/.test(r.reagent)?' potassium cyanide':'')
-  +(/KMnO4/.test(r.reagent)?' potassium permanganate':'');
- return [r.reagent, aliases, r.with ? terms(byId[r.with]) : ''].join(' ');
+ return [r.reagent, reagentAliases(r.reagent), r.with ? terms(byId[r.with]) : ''].join(' ');
 }
 function studyMolecule(group,formula,direction){
  return `<div class="study-molecule"><button type="button" class="study-compound" data-study="${direction}" data-compound="${group.id}">${esc(group.name)} ↗</button>${structureImage(group,formula,true,true)}<span class="formula">${formatStructure(formula)}</span></div>`;
@@ -1088,6 +1086,7 @@ function initializeStudy(){
   syncViewURL('compounds');
  });
  ui['study-reagent'].addEventListener('input',()=>{
+  study[studyReagentKey(study.mode)]=ui['study-reagent'].value;
   renderStudy();
   syncViewURL('compounds',{replace:true});
  });
@@ -1307,6 +1306,7 @@ function renderIdentification(){
  const contains=name=>name.split(/[()]/).some(alias=>alias.trim()&&phrase.includes(' '+norm(alias)+' '));
  const knownNameMatches=new Map(ordered.filter(({name,alias})=>contains(name)||alias&&contains(alias))
   .map(({name})=>[norm(name),name]));
+ let matchedPair=false;
  const cards=identificationPairs.flatMap(([left,right,...tests],index)=>{
   for(const name of [left,right]){
    if(contains(name)){
@@ -1315,12 +1315,15 @@ function renderIdentification(){
    }
   }
   if(picked!==''?Number(picked)!==index:!(contains(left)&&contains(right))) return [];
+  matchedPair=true;
   return tests.filter(([test])=>!group||identificationTests.find(entry=>entry[1]===test)[0]===group)
    .map(result=>renderTestPair(left,right,result));
  });
- const comparing=picked!==''||knownNameMatches.size>=2;
+ const comparing=matchedPair||knownNameMatches.size>=2;
  let fallback='';
- if(comparing&&!cards.length){
+ if(matchedPair&&!cards.length){
+  fallback='<p class="empty">No tests in this class for the selected pair. Choose All compound classes to see the comparison.</p>';
+ }else if(comparing&&!cards.length){
   const matchesByCompound=[...knownNameMatches.values()].map(name=>{
    const tests=matchingIdentificationTests(name,group);
    if(!tests.length) return '';
@@ -1354,13 +1357,15 @@ function initializeReferenceTabs(){
  ui['named-search'].addEventListener('input',renderNamedReactions);
  ui['named-chapter'].addEventListener('change',renderNamedReactions);
  ui['test-pair'].innerHTML='<option value="">All tests</option>'+identificationPairs.map(([left,right],index)=>`<option value="${index}">${esc(left)} and ${esc(right)}</option>`).join('');
- for(const [id,event] of [['tests-search','input'],['tests-group','change']]){
-  ui[id].addEventListener(event,()=>{
-   ui['test-pair'].value='';
-   renderIdentification();
-   syncViewURL('tests',{replace:true});
-  });
- }
+ ui['tests-search'].addEventListener('input',()=>{
+  ui['test-pair'].value='';
+  renderIdentification();
+  syncViewURL('tests',{replace:true});
+ });
+ ui['tests-group'].addEventListener('change',()=>{
+  renderIdentification();
+  syncViewURL('tests');
+ });
  ui['test-pair-result'].addEventListener('click',event=>{
   const compound=event.target.closest('[data-test-compound]');
   if(!compound) return;
