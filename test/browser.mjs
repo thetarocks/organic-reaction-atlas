@@ -244,13 +244,53 @@ try {
   await phone.navigate(base + '?reload=pair' + pairHash);
   assert(await phone.evaluate("document.querySelector('#test-comparison').open"));
   assert.match(await phone.text('#test-pair-result'), /Phenol.*Aniline.*does not distinguish/s);
+  await phone.set('#tests-group', 'Amines', 'change');
+  const filteredPairHash = pairHash + '&group=Amines';
+  assert.equal(await phone.evaluate('location.hash'), filteredPairHash);
+  await phone.navigate(base + '?reload=filtered-pair' + filteredPairHash);
+  assert.equal(await phone.evaluate("document.querySelector('#test-pair').value"), '8');
+  assert.equal(await phone.text('#test-pair-result h3'), 'Carbylamine test');
+  assert(await phone.evaluate("document.querySelectorAll('#test-pair-result h3').length === 1"));
+  await phone.set('#tests-group', 'Alcohols', 'change');
+  assert.equal(await phone.evaluate("document.querySelector('#test-pair').value"), '8');
+  assert.match(await phone.text('#test-pair-result'), /No tests in this class for the selected pair/);
+  assert(await phone.evaluate("document.querySelector('#tests-result').hidden"));
+  await phone.set('#tests-group', '', 'change');
   await phone.set('#tests-search', 'aniline and phenol');
   const typedPairHash = await phone.evaluate('location.hash');
   assert.equal(typedPairHash, '#tests?q=aniline+and+phenol');
   await phone.navigate(base + '?reload=typed-pair' + typedPairHash);
   assert.match(await phone.text('#test-pair-result'), /Phenol.*Aniline.*does not distinguish/s);
+  await phone.navigate(base + '#compounds?mode=reagent&reagent=PCC');
+  assert.match(await phone.text('#study-result'), /Uses of PCC/);
+  await phone.click('[data-study-mode=starting]');
+  assert.equal(await phone.evaluate("document.querySelector('#study-reagent').value"), '');
+  assert(!new URLSearchParams((await phone.evaluate('location.hash')).split('?')[1]).has('reagent'));
+  await phone.set('#study-search', 'acetone');
+  await phone.set('#study-reagent', 'NaBH4');
+  assert.match(await phone.text('#study-result'), /Propanone.*Ketone reduction/s);
+  await phone.click('[data-study-mode=reagent]');
+  assert.equal(await phone.evaluate("document.querySelector('#study-reagent').value"), 'PCC');
+  assert.match(await phone.text('#study-result'), /Uses of PCC/);
+  await phone.click('[data-study-mode=starting]');
+  assert.equal(await phone.evaluate("document.querySelector('#study-compound').value"), 'acetone');
+  assert.equal(await phone.evaluate("document.querySelector('#study-reagent').value"), 'NaBH4');
   await phone.navigate(base + '#mechanisms');
   assert.equal(await phone.evaluate("document.querySelector('#tab-mechanisms').getAttribute('aria-selected')"), 'true');
+  for (const [formula, ...names] of [
+    ['NaBH₄', 'sodium borohydride'],
+    ['LiAlH₄', 'lithium aluminium hydride', 'lithium aluminum hydride'],
+  ]) {
+    const visibleCards = () => phone.evaluate("[...document.querySelectorAll('#mechanism-list .mechanism-card:not([hidden])')].map(card => card.dataset.mechanism)");
+    await phone.set('#mechanism-search', formula);
+    const expected = await visibleCards();
+    assert(expected.length > 0);
+    for (const name of names) {
+      await phone.set('#mechanism-search', name);
+      assert.deepEqual(await visibleCards(), expected);
+    }
+  }
+  await phone.set('#mechanism-search', '');
   await phone.evaluate('window.scrollTo(0, 500)');
   assert(await phone.evaluate("document.querySelector('.toolbar').offsetHeight <= 60"));
   assert(await phone.evaluate("document.querySelector('.toolbar').getBoundingClientRect().top <= 1"));

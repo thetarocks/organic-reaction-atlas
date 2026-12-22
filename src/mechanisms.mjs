@@ -3,7 +3,7 @@ import {mechanismText} from '../data/mechanisms/text.mjs';
 import {compounds} from '../data/compounds.mjs';
 import {reactions} from '../data/reactions.mjs';
 import {chapterUrl, reactionIsInChapter} from '../data/curriculum.mjs';
-import {chemical, esc, matches} from './format.mjs';
+import {chemical, esc, matches, reagentAliases, reagentQuery} from './format.mjs';
 
 const preview = ['localhost', '127.0.0.1', '[::1]'].includes(globalThis.location?.hostname) &&
   new URLSearchParams(globalThis.location.search).get('mechanisms') === 'preview';
@@ -61,7 +61,8 @@ export function initializeMechanismLibrary(ui, onToggle) {
         return [name, alias, formula];
       }),
     ]);
-    return {element, mechanism, linked, terms: [title, example, mechanism.scope, ...terms].join(' ')};
+    const searchable = [title, example, mechanism.scope, ...terms].join(' ');
+    return {element, mechanism, linked, terms: searchable + ' ' + reagentAliases(searchable)};
   });
   const empty = document.createElement('p');
   empty.className = 'empty';
@@ -70,9 +71,10 @@ export function initializeMechanismLibrary(ui, onToggle) {
   chapter.innerHTML = ui.chapter.innerHTML;
   function filter() {
     const selected = Number(chapter.value);
+    const query = reagentQuery(search.value);
     let shown = 0;
     for (const {element, mechanism, linked, terms} of entries) {
-      element.hidden = !matches(search.value, terms) ||
+      element.hidden = !matches(query, terms) ||
         Boolean(selected && mechanism.ncert?.chapter !== selected && !linked.some(reaction => reactionIsInChapter(reaction, selected)));
       if (!element.hidden) shown++;
     }
