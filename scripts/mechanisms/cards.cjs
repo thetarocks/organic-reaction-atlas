@@ -149,6 +149,7 @@ require('./cards5.cjs');
 require('./cards6.cjs');
 require('./cards7.cjs');
 require('./cards8.cjs');
+require('./cards9.cjs');
 
 require('./cards2.cjs');
 require('./cards3.cjs');

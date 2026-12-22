@@ -3240,6 +3240,336 @@ export const mechanismText = {
    "Phenol is a weaker nucleophile than an alcohol, because its O lone pair is shared with the ring. Phenoxide reacts faster."
   ]
  },
+ "alkoxide-sodium": {
+  "title": "Alcohol to alkoxide with sodium",
+  "example": "Ethanol + Na",
+  "height": 1442,
+  "steps": [
+   [
+    "Sodium gives an electron",
+    "Na becomes Na⁺. The O–H pair stays on oxygen and H takes the electron from sodium. This happens at the metal surface and is simplified."
+   ],
+   [
+    "Two H atoms join",
+    "Each gives one electron to the new H–H bond, and H2 bubbles off."
+   ],
+   [
+    "Net change",
+    "Sodium ethoxide. Potassium reacts in the same way."
+   ]
+  ],
+  "key": "The O–H bond breaks, not the C–O bond, so the alcohol acts as an acid.",
+  "beyond": [
+   "Reactivity falls from primary to secondary to tertiary alcohols, because alkyl groups make the alkoxide less stable in solution."
+  ]
+ },
+ "grignard-formation": {
+  "title": "Making a Grignard reagent",
+  "example": "Bromoethane + Mg, dry ether",
+  "height": 1513,
+  "steps": [
+   [
+    "Magnesium breaks the C–Br bond",
+    "Half-headed arrows move one electron each. This happens at the metal surface, so the drawing is a simplified model."
+   ],
+   [
+    "The two radicals join",
+    "Each gives one electron to the new C–Mg bond."
+   ],
+   [
+    "Net change",
+    "Ethylmagnesium bromide. Aryl bromides react in the same way."
+   ]
+  ],
+  "key": "Carbon was δ+ next to Br. Next to Mg it is δ−, so it can now attack C=O groups.",
+  "beyond": [
+   "Ether molecules hold the reagent in solution by bonding to Mg through oxygen.",
+   "The ether must be dry, because water turns the reagent into an alkane.",
+   "A few radicals meet each other instead, which gives some butane."
+  ]
+ },
+ "stephen-reduction": {
+  "title": "Stephen reduction",
+  "example": "Ethanenitrile: 1. SnCl2 / HCl  2. H2O",
+  "height": 2903,
+  "steps": [
+   [
+    "Nitrogen takes up H⁺",
+    "This makes the C≡N carbon easier to reduce."
+   ],
+   [
+    "SnCl2 gives two electrons",
+    "Sn(II) becomes Sn(IV). This line is a net count of electrons, not a picture of each step."
+   ],
+   [
+    "Water attacks the iminium ion",
+    "The C=N π pair moves to nitrogen."
+   ],
+   [
+    "A proton moves from O to N",
+    "Water carries it across."
+   ],
+   [
+    "Ammonia leaves",
+    "An OH lone pair makes C=O."
+   ],
+   [
+    "The last proton is lost",
+    "Ammonia takes it."
+   ],
+   [
+    "Net change",
+    "Ethanal. Benzonitrile gives benzaldehyde in the same way."
+   ]
+  ],
+  "key": "Reduction stops at the iminium salt, and water then turns C=N into C=O.",
+  "beyond": [
+   "The iminium salt separates as a solid tin chloride complex, which protects it from more reduction."
+  ]
+ },
+ "organocadmium": {
+  "title": "Ketone from an acyl chloride",
+  "example": "Ethanoyl chloride + (CH3)2Cd",
+  "height": 2052,
+  "steps": [
+   [
+    "Making the reagent",
+    "A Grignard reagent swaps its alkyl groups with cadmium chloride."
+   ],
+   [
+    "The methyl group attacks C=O",
+    "The C–Cd pair makes the new C–C bond, and the C=O π pair moves to oxygen."
+   ],
+   [
+    "Chloride leaves",
+    "C=O reforms. Cadmium takes up the chloride."
+   ],
+   [
+    "Net change",
+    "Propanone. Both methyl groups on cadmium can be used."
+   ]
+  ],
+  "key": "The C–Cd bond is less polar than C–Mg, so the reagent is too weak to attack the ketone and the reaction stops there.",
+  "beyond": [
+   "Compare: a Grignard reagent attacks the ketone again and gives a tertiary alcohol.",
+   "The attack is drawn in a simple form. Cadmium may also bond to the oxygen of C=O."
+  ]
+ },
+ "acid-borane": {
+  "title": "Carboxylic acid to alcohol with BH3",
+  "example": "ArCOOH + BH3 in THF, then H2O (Ar = 4-nitrophenyl)",
+  "height": 2661,
+  "steps": [
+   [
+    "The O–H hydrogen leaves as H2",
+    "One H comes from the acid and one from boron."
+   ],
+   [
+    "The C=O oxygen bonds to boron",
+    "Boron has an empty orbital and accepts the lone pair. A second BH3 is drawn."
+   ],
+   [
+    "Hydride moves from B to C",
+    "The B–H pair makes the new C–H bond, and the C=O π pair moves to oxygen."
+   ],
+   [
+    "An aldehyde forms and is reduced",
+    "An O–B group leaves carbon and gives ArCHO. BH3 reduces it at once in the same way."
+   ],
+   [
+    "Water frees the alcohol",
+    "The O–B bond is broken in the work-up."
+   ],
+   [
+    "Net change",
+    "4-Nitrobenzyl alcohol. The NO2 group is not changed. [H] stands for hydrogen from BH3."
+   ]
+  ],
+  "key": "BH3 looks for electrons, so it reacts quickly with COOH and leaves NO2 alone.",
+  "beyond": [
+   "Compare: LiAlH4 also reduces COOH but can attack the NO2 group. NaBH4 does not reduce COOH.",
+   "The exact order of the first steps is still discussed."
+  ]
+ },
+ "nitro-reduction": {
+  "title": "Nitrobenzene to aniline",
+  "example": "Nitrobenzene: 1. Sn / HCl  2. NaOH",
+  "height": 2836,
+  "steps": [
+   [
+    "Tin supplies the electrons",
+    "The acid supplies H⁺. The lines with e⁻ below are net counts, since the transfer is at the metal surface."
+   ],
+   [
+    "Two electrons and two H⁺ add",
+    "Both oxygen atoms now carry H."
+   ],
+   [
+    "Water leaves",
+    "Acid has put H⁺ on one OH, so it can leave as water. A lone pair on nitrogen makes the N=O bond."
+   ],
+   [
+    "Nitrosobenzene is reduced",
+    "Two more electrons and two H⁺ add across N=O."
+   ],
+   [
+    "The N–O bond breaks",
+    "The last two electrons remove oxygen as water."
+   ],
+   [
+    "Base frees the amine",
+    "In acid the product is present as its salt."
+   ],
+   [
+    "Net change of the acid step",
+    "Aniline is freed by NaOH. Iron scrap and HCl is the usual choice in industry."
+   ]
+  ],
+  "key": "Six electrons are needed for each NO2 group: NO2 → NO → NHOH → NH2.",
+  "beyond": [
+   "Nitrosobenzene and N-phenylhydroxylamine are intermediates that do not build up in acid. In neutral solution the reaction can be stopped at the hydroxylamine."
+  ]
+ },
+ "chloroform-oxidation": {
+  "title": "Chloroform to phosgene",
+  "example": "CHCl3 + O2, light",
+  "height": 2309,
+  "steps": [
+   [
+    "Initiation: light makes radicals",
+    "Light splits a few C–Cl bonds evenly."
+   ],
+   [
+    "A chlorine atom takes H",
+    "Half-headed arrows move one electron each."
+   ],
+   [
+    "Propagation: O2 joins",
+    "The new radical bonds to one end of O2."
+   ],
+   [
+    "Propagation: H is taken",
+    "A new •CCl3 radical forms, so the chain goes on."
+   ],
+   [
+    "The peroxide breaks down",
+    "Cl3C–O–O–H is unstable. The other products include HCl and Cl2."
+   ],
+   [
+    "Net change",
+    "Phosgene, a very poisonous gas. This is the textbook equation and leaves out side products."
+   ]
+  ],
+  "key": "The chain needs O2 and is started by light, so chloroform is kept in full, closed, dark bottles.",
+  "beyond": [
+   "A little ethanol is often added. It slows the decomposition and removes phosgene."
+  ]
+ },
+ "phosphodiester-link": {
+  "title": "Joining two nucleotides",
+  "example": "3′-OH of the chain + a nucleoside triphosphate",
+  "height": 1721,
+  "steps": [
+   [
+    "The 3′ oxygen attacks phosphorus",
+    "R is the growing chain and R′ is the new nucleoside. Diphosphate leaves. This is drawn as one step for simplicity."
+   ],
+   [
+    "The proton is lost",
+    "B is a base in the enzyme."
+   ],
+   [
+    "Net change",
+    "One phosphate now joins the 3′ carbon of one sugar to the 5′ carbon of the next."
+   ]
+  ],
+  "key": "The link is a phosphodiester: one phosphorus atom with two ester C–O–P bonds.",
+  "beyond": [
+   "DNA and RNA chains both grow in this way, from the 5′ end to the 3′ end.",
+   "In cells an enzyme and Mg2+ ions hold the groups in place, and later hydrolysis of the diphosphate to two phosphate ions drives the reaction."
+  ]
+ },
+ "rna-hydrolysis": {
+  "title": "Breaking an RNA chain with alkali",
+  "example": "RNA + OH⁻",
+  "height": 1905,
+  "steps": [
+   [
+    "Base removes H⁺ from the 2′-OH",
+    "Only a small amount of the alkoxide is present."
+   ],
+   [
+    "The 2′ oxygen attacks phosphorus",
+    "It closes a five-membered ring, and the 5′ oxygen of the next sugar leaves. This is drawn as one step for simplicity."
+   ],
+   [
+    "The cyclic phosphate opens",
+    "OH⁻ attacks the same phosphorus, and either ring oxygen can leave."
+   ],
+   [
+    "Net change",
+    "The chain is cut at one link. Acid is needed as well to free the bases from the sugar."
+   ]
+  ],
+  "key": "RNA has a 2′-OH that attacks its own chain. DNA has only H at 2′, so alkali does not cut it in this way.",
+  "beyond": [
+   "This is one reason why DNA is the more stable store of genetic information."
+  ]
+ },
+ "ziegler-natta": {
+  "title": "Propene to polypropene",
+  "example": "Propene + a Ziegler–Natta catalyst",
+  "height": 1897,
+  "steps": [
+   [
+    "Propene joins the chain at titanium",
+    "Ti is titanium in the catalyst and R is the growing chain. The π pair bonds CH2 to Ti, and the Ti–R pair bonds R to the other carbon."
+   ],
+   [
+    "The chain is longer by one unit",
+    "Ti is again bonded to a CH2 group and has an empty place for the next propene."
+   ],
+   [
+    "This repeats many times",
+    "Each new unit goes in next to titanium."
+   ],
+   [
+    "Net change",
+    "Polypropene. There is one CH3 on every second carbon."
+   ]
+  ],
+  "key": "The chain grows from the metal end. The catalyst can place all CH3 groups on the same side, which gives a strong solid.",
+  "beyond": [
+   "Radical initiators work badly with propene, because the radical takes an allylic H instead of adding to C=C."
+  ]
+ },
+ "butane-isomerisation": {
+  "title": "Butane to 2-methylpropane",
+  "example": "Butane + AlCl3 / HCl, heat",
+  "height": 1863,
+  "steps": [
+   [
+    "A little cation starts the chain",
+    "A trace of alkene, present as an impurity, takes up H⁺. Only a small amount of cation is needed."
+   ],
+   [
+    "The carbon chain rearranges",
+    "The change goes through a cation with a three-membered ring, not drawn here. This step is slow for butane."
+   ],
+   [
+    "Hydride moves from butane",
+    "H leaves butane with its electron pair and bonds to the tertiary cation."
+   ],
+   [
+    "Net change",
+    "2-Methylpropane. The chain carrier forms again, so AlCl3 is a catalyst."
+   ]
+  ],
+  "key": "The chain goes on because each hydride transfer makes a new secondary cation, which can rearrange.",
+  "beyond": [
+   "The reaction reaches an equilibrium. A lower temperature favours the branched alkane."
+  ]
+ },
  "alkene-hx": {
   "title": "HBr + alkene: Markovnikov addition",
   "example": "Example: propene + HBr (no peroxide)",
