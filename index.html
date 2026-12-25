@@ -119,7 +119,7 @@
   <div id="quiz-round" hidden></div>
  </section>
  <section id="quiz-missed" aria-labelledby="quiz-missed-heading" hidden>
-  <h3 id="quiz-missed-heading">Missed questions</h3>
+  <h3 id="quiz-missed-heading" tabindex="-1">Missed questions</h3>
   <p id="quiz-history-summary" class="quiz-meta" role="status"></p>
   <p id="quiz-storage-note" class="quiz-meta" role="status">Progress is saved in this browser. Sign in to sync across devices.</p>
   <button id="quiz-sync-retry" class="more" type="button" hidden>Retry sync</button>
@@ -162,6 +162,7 @@
 <div class="study-panel">
 <details class="test-comparison" id="test-comparison"><summary>Compare two compounds<span id="test-selected-pair"></span></summary><label class="search">Choose a pair<select id="test-pair"></select></label></details>
 <div class="reference-filters" id="test-filters"><label class="search" id="test-search-field">Search tests<input type="search" id="tests-search" placeholder="e.g. Tollens, benzaldehyde" autocomplete="off"></label><label class="search">Compound class<select id="tests-group"></select></label></div>
+<button type="button" class="more" id="test-clear-comparison" hidden>Clear comparison</button>
 <div id="test-pair-result" aria-live="polite"></div>
 <p class="reference-count" id="tests-count" aria-live="polite"></p><div class="test-grid" id="tests-result"></div>
 </div></section>

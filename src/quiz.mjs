@@ -401,7 +401,9 @@ export function initializeQuiz({ui, byId, atlasToolbar, structureImage, syncView
     }
     form.querySelector('.quiz-actions').hidden = true;
     const solution = question.options.length ? question.options[question.answer] : String(question.answer);
-    feedback.innerHTML = `<h4 class="quiz-prompt" tabindex="-1">${question.written ? 'Model answer' : correct ? 'Correct' : 'Answer'}</h4><p class="quiz-solution">${chemical(solution)}</p>
+    feedback.innerHTML = `<div class="quiz-feedback-heading"><h4 class="quiz-prompt" tabindex="-1">${question.written ? 'Model answer' : correct ? 'Correct' : 'Answer'}</h4>
+      <button type="button" class="more" data-open-quiz-missed${correct === false ? '' : ' hidden'}>Missed questions</button></div>
+      <p class="quiz-solution">${chemical(solution)}</p>
       <p>${chemical(question.explanation)}</p>${question.edge ? `<p class="quiz-exception"><strong>Watch for</strong> ${chemical(question.edge)}</p>` : ''}${referenceLinks(question)}${question.reaction === undefined ? '' : `<div class="quiz-actions"><button type="button" class="more" data-reaction="${question.reaction}">Open reaction in Atlas</button></div>`}`;
     feedback.hidden = false;
     next.hidden = correct === undefined;
@@ -411,10 +413,13 @@ export function initializeQuiz({ui, byId, atlasToolbar, structureImage, syncView
       selfCheck.addEventListener('click', event => {
         const button = event.target.closest('button');
         if (!button || results[position]) return;
-        grade(question, answer, button.value === 'yes');
+        const understood = button.value === 'yes';
+        grade(question, answer, understood);
         selfCheck.hidden = true;
         next.hidden = false;
-        next.focus();
+        const missedButton = feedback.querySelector('[data-open-quiz-missed]');
+        missedButton.hidden = understood;
+        (understood ? next : missedButton).focus();
       });
     }
     if (moveFocus) feedback.querySelector('h4').focus();
@@ -636,6 +641,12 @@ export function initializeQuiz({ui, byId, atlasToolbar, structureImage, syncView
     }
     const toggle = event.target.closest('[data-quiz-mode]');
     if (toggle) showMode(toggle.dataset.quizMode, true);
+    if (event.target.closest('[data-open-quiz-missed]')) {
+      showMode('missed', true);
+      const heading = ui['quiz-missed-heading'];
+      heading.scrollIntoView({block: 'start', behavior: 'instant'});
+      heading.focus({preventScroll: true});
+    }
     const retry = event.target.closest('[data-quiz-retry]');
     if (retry) requestRound([questionById.get(retry.dataset.quizRetry)], true);
     const example = event.target.closest('[data-quiz-question]');

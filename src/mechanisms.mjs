@@ -3,10 +3,11 @@ import {mechanismText} from '../data/mechanisms/text.mjs';
 import {compounds} from '../data/compounds.mjs';
 import {reactions} from '../data/reactions.mjs';
 import {chapterUrl, reactionIsInChapter} from '../data/curriculum.mjs';
-import {chemical, esc, matches, reagentAliases, reagentQuery} from './format.mjs';
+import {chemical, esc, matches, norm, reagentAliases, reagentQuery} from './format.mjs';
 
 const preview = ['localhost', '127.0.0.1', '[::1]'].includes(globalThis.location?.hostname) &&
   new URLSearchParams(globalThis.location.search).get('mechanisms') === 'preview';
+const mechanismNotation = text => text.replace(/\bs\s*n\s*([12])\b/g, 'sn$1').replace(/\be\s*([12])\b/g, 'e$1');
 
 function card({id, approved, ncert, reference, additionalReferences = [], scope}, label = '') {
   const {title, example, height, steps, key, beyond} = mechanismText[id];
@@ -62,7 +63,7 @@ export function initializeMechanismLibrary(ui, onToggle) {
       }),
     ]);
     const searchable = [title, example, mechanism.scope, ...terms].join(' ');
-    return {element, mechanism, linked, terms: searchable + ' ' + reagentAliases(searchable)};
+    return {element, mechanism, linked, terms: mechanismNotation(norm(searchable + ' ' + reagentAliases(searchable)))};
   });
   const empty = document.createElement('p');
   empty.className = 'empty';
@@ -71,7 +72,7 @@ export function initializeMechanismLibrary(ui, onToggle) {
   chapter.innerHTML = ui.chapter.innerHTML;
   function filter() {
     const selected = Number(chapter.value);
-    const query = reagentQuery(search.value);
+    const query = mechanismNotation(reagentQuery(search.value));
     let shown = 0;
     for (const {element, mechanism, linked, terms} of entries) {
       element.hidden = !matches(query, terms) ||
