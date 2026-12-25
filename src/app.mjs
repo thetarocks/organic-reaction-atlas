@@ -753,7 +753,7 @@ function initializeRoutePicker(){
  let entries=[];
  let field;
  function categoryOf({id,formula,structure}){
-  if(formula.includes(' + ')) return 'products';
+  if(formula.includes(' + ')||/^\([omp](?:\/[omp])+\)-/.test(structure)) return 'products';
   if(biologicalClasses.has(id)||/[RXYZ](?![a-z])|Ar|[)\]]n|ₙ/.test(formula+' '+structure)) return 'classes';
   return 'compounds';
  }

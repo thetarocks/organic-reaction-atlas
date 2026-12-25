@@ -338,7 +338,10 @@ try {
   await phone.set('#route-picker-search', 'Cannizzaro');
   assert.deepEqual(await phone.evaluate("[...document.querySelectorAll('#route-picker-options button strong')].map(button => button.textContent)"),
     ['Benzaldehyde Cannizzaro products', 'Methanal Cannizzaro products']);
+  await phone.set('#route-picker-search', 'bromophenol');
+  assert(await phone.evaluate("document.querySelector('#route-picker-options [data-pick-compound=bromophenol]') !== null"));
   await phone.click('[data-route-category=compounds]');
+  assert(await phone.evaluate("!document.querySelector('#route-picker-options [data-pick-compound=bromophenol]')"));
   await phone.set('#route-picker-search', 'acetone oxime');
   await phone.click('#route-picker-options [data-pick-compound=propanone_oxime]');
   assert.match(await phone.text('#route-result'), /1 step.*Propanone oxime/s);
