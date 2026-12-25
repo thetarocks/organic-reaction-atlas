@@ -93,25 +93,29 @@
 <p class="route-help">The finder searches up to <span id="route-step-limit"></span> steps and shows the shortest routes first. It labels additional reactants and flags textbook steps that can give mixtures. When available, compare routes that are at most one step longer.</p>
 </div></section>
 <section class="panel" role="tabpanel" id="view-quiz" aria-labelledby="tab-quiz" data-exam="jee" hidden>
-<div class="section-head"><div><h2>Conversions quiz</h2><p id="quiz-intro"></p></div></div>
+<div class="section-head"><div><h2>Conversions quiz</h2><p id="quiz-intro"></p></div><button type="button" class="more" id="quiz-setup-toggle" aria-expanded="true" aria-controls="quiz-navigation quiz-setup-fields" hidden>Hide setup</button></div>
 <div class="study-panel quiz-body">
- <div class="quiz-exams" role="group" aria-label="Choose exam">
-  <button type="button" data-quiz-exam="jee" aria-pressed="true">JEE Main</button>
-  <button type="button" data-quiz-exam="cbse" aria-pressed="false">CBSE</button>
-  <button type="button" data-quiz-exam="bitsat" aria-pressed="false">BITSAT</button>
- </div>
- <div class="study-segment quiz-modes" role="group" aria-label="Quiz view">
-  <button type="button" data-quiz-mode="practice" aria-controls="quiz-practice" aria-pressed="true">Practice</button>
-  <button type="button" id="quiz-missed-tab" data-quiz-mode="missed" aria-controls="quiz-missed" aria-pressed="false">Missed questions</button>
-  <button type="button" data-quiz-mode="guide" aria-controls="quiz-guide" aria-pressed="false">Edge-case guide</button>
+ <div class="quiz-navigation" id="quiz-navigation">
+  <div class="quiz-exams" role="group" aria-label="Choose exam">
+   <button type="button" data-quiz-exam="jee" aria-pressed="true">JEE Main</button>
+   <button type="button" data-quiz-exam="cbse" aria-pressed="false">CBSE</button>
+   <button type="button" data-quiz-exam="bitsat" aria-pressed="false">BITSAT</button>
+  </div>
+  <div class="study-segment quiz-modes" role="group" aria-label="Quiz view">
+   <button type="button" data-quiz-mode="practice" aria-controls="quiz-practice" aria-pressed="true">Practice</button>
+   <button type="button" id="quiz-missed-tab" data-quiz-mode="missed" aria-controls="quiz-missed" aria-pressed="false">Missed questions</button>
+   <button type="button" data-quiz-mode="guide" aria-controls="quiz-guide" aria-pressed="false">Edge-case guide</button>
+  </div>
  </div>
  <section id="quiz-practice" aria-label="Practice rounds">
-  <form id="quiz-settings" class="quiz-settings">
-   <label class="search">Topic<select id="quiz-topic"></select></label>
-   <label class="search">Questions<select id="quiz-mode"><option value="all">All questions</option><option value="edge">Edge cases only</option><option value="multi">Multi-step conversions</option><option value="multi-pyq">Multi-step JEE Main PYQs</option><option value="extension">JEE extensions only</option></select></label>
-   <div class="quiz-settings-actions"><button type="submit" class="primary" id="quiz-start">Start quiz</button><button type="button" class="more" id="quiz-new-round" hidden>Start new round</button><button type="button" class="more" id="quiz-resume-round" hidden>Resume saved round</button></div>
-  </form>
-  <p id="quiz-pool" class="quiz-meta" role="status"></p>
+  <div id="quiz-setup-fields">
+   <form id="quiz-settings" class="quiz-settings">
+    <label class="search">Topic<select id="quiz-topic"></select></label>
+    <label class="search">Questions<select id="quiz-mode"><option value="all">All questions</option><option value="edge">Edge cases only</option><option value="multi">Multi-step conversions</option><option value="multi-pyq">Multi-step JEE Main PYQs</option><option value="extension">JEE extensions only</option></select></label>
+    <div class="quiz-settings-actions"><button type="submit" class="primary" id="quiz-start">Start quiz</button><button type="button" class="more" id="quiz-new-round" hidden>Start new round</button><button type="button" class="more" id="quiz-resume-round" hidden>Resume saved round</button></div>
+   </form>
+   <p id="quiz-pool" class="quiz-meta" role="status"></p>
+  </div>
   <div id="quiz-round" hidden></div>
  </section>
  <section id="quiz-missed" aria-labelledby="quiz-missed-heading" hidden>
@@ -244,7 +248,16 @@
 </dialog>
 <dialog id="route-picker" aria-labelledby="route-picker-title">
  <div class="dialog-head"><h2 id="route-picker-title">Choose a compound</h2><button type="button" class="close" id="route-picker-close" aria-label="Close compound picker">×</button></div>
- <div class="route-picker-tools"><label class="search">Search by name or formula<input type="search" id="route-picker-search" placeholder="e.g. acetone, CH₃COCH₃" autocomplete="off" autofocus></label><p id="route-picker-count" class="reference-count" role="status"></p></div>
+ <div class="route-picker-tools">
+  <label class="search">Search by name or formula<input type="search" id="route-picker-search" placeholder="e.g. acetone, CH₃COCH₃" autocomplete="off"></label>
+  <div class="study-segment route-picker-categories" id="route-picker-categories" role="group" aria-label="Filter by compound category">
+   <button type="button" data-route-category="all" aria-pressed="true" aria-controls="route-picker-options" autofocus>All</button>
+   <button type="button" data-route-category="compounds" aria-label="Specific compounds" aria-pressed="false" aria-controls="route-picker-options">Specific</button>
+   <button type="button" data-route-category="classes" aria-label="Compound classes" aria-pressed="false" aria-controls="route-picker-options">Classes</button>
+   <button type="button" data-route-category="products" aria-pressed="false" aria-controls="route-picker-options">Product sets</button>
+  </div>
+  <p id="route-picker-count" class="reference-count" role="status"></p>
+ </div>
  <div id="route-picker-options" class="route-picker-options" role="group" aria-label="Matching compounds"></div>
 </dialog>
 <dialog id="quiz-restart" aria-labelledby="quiz-restart-title" aria-describedby="quiz-restart-description">

@@ -7,6 +7,7 @@ export function initializeQuiz({ui, byId, atlasToolbar, structureImage, syncView
   const topic = ui['quiz-topic'];
   const mode = ui['quiz-mode'];
   const pool = ui['quiz-pool'];
+  const setupToggle = ui['quiz-setup-toggle'];
   const startButton = ui['quiz-start'];
   const newRoundButton = ui['quiz-new-round'];
   const resumeButton = ui['quiz-resume-round'];
@@ -33,6 +34,7 @@ export function initializeQuiz({ui, byId, atlasToolbar, structureImage, syncView
   let storageUnavailable = false;
   let exam;
   let view = 'practice';
+  let setupOpen = true;
   let questions = [];
   let roundFilters;
   let position = 0;
@@ -270,6 +272,7 @@ export function initializeQuiz({ui, byId, atlasToolbar, structureImage, syncView
     results = [];
     review = isReview;
     pending = null;
+    setupOpen = false;
     round.hidden = false;
     saveRound();
     updatePool();
@@ -283,6 +286,12 @@ export function initializeQuiz({ui, byId, atlasToolbar, structureImage, syncView
       heading.scrollIntoView({block: 'start', behavior: 'instant'});
     }
     heading.focus({preventScroll: true});
+  }
+
+  function resumeRound() {
+    setupOpen = false;
+    renderSetup();
+    focusQuestion();
   }
 
   function molecule(id) {
@@ -448,6 +457,17 @@ export function initializeQuiz({ui, byId, atlasToolbar, structureImage, syncView
       && questions.every(matchesFilters);
   }
 
+  function renderSetup() {
+    const canCollapse = view === 'practice' && hasActiveRound();
+    const expanded = !canCollapse || setupOpen;
+    setupToggle.hidden = !canCollapse;
+    setupToggle.setAttribute('aria-expanded', String(expanded));
+    setupToggle.textContent = expanded ? 'Hide setup' : 'Quiz setup';
+    ui['quiz-intro'].hidden = !expanded;
+    ui['quiz-navigation'].hidden = !expanded;
+    ui['quiz-setup-fields'].hidden = !expanded;
+  }
+
   function updatePool() {
     const total = available().length;
     const active = hasActiveRound();
@@ -461,6 +481,7 @@ export function initializeQuiz({ui, byId, atlasToolbar, structureImage, syncView
     newRoundButton.hidden = !resume;
     newRoundButton.disabled = !total;
     resumeButton.hidden = !differentRound;
+    renderSetup();
   }
 
   function examAttempts() {
@@ -510,6 +531,7 @@ export function initializeQuiz({ui, byId, atlasToolbar, structureImage, syncView
       button.setAttribute('aria-pressed', String(name === view));
       ui['quiz-' + name].hidden = name !== view;
     }
+    renderSetup();
     if (updateURL) syncViewURL('quiz');
   }
 
@@ -556,6 +578,7 @@ export function initializeQuiz({ui, byId, atlasToolbar, structureImage, syncView
     questions = saved?.questions ?? [];
     roundFilters = saved?.roundFilters;
     position = saved?.position ?? 0;
+    setupOpen = !hasActiveRound();
     results = saved?.results ?? [];
     review = saved?.review ?? false;
     pending = typeof saved?.pending === 'string' && questions[position]?.written
@@ -571,13 +594,17 @@ export function initializeQuiz({ui, byId, atlasToolbar, structureImage, syncView
     updatePool();
   }
 
+  setupToggle.addEventListener('click', () => {
+    setupOpen = !setupOpen;
+    renderSetup();
+  });
   ui['quiz-settings'].addEventListener('submit', event => {
     event.preventDefault();
-    if (canResumeSelectedRound()) focusQuestion();
+    if (canResumeSelectedRound()) resumeRound();
     else requestRound(shuffle(available()).slice(0, 10));
   });
   newRoundButton.addEventListener('click', () => requestRound(shuffle(available()).slice(0, 10)));
-  resumeButton.addEventListener('click', focusQuestion);
+  resumeButton.addEventListener('click', resumeRound);
   restartDialog.addEventListener('cancel', () => { pendingReplacement = undefined; });
   restartDialog.querySelector('form').addEventListener('submit', event => {
     event.preventDefault();
@@ -643,6 +670,7 @@ export function initializeQuiz({ui, byId, atlasToolbar, structureImage, syncView
       if (topic.selectedIndex < 0) topic.value = '';
       mode.value = selectedMode ?? 'all';
       if (mode.selectedIndex < 0 || mode.selectedOptions[0].hidden) mode.value = 'all';
+      if ((selectedTopic || selectedMode) && hasActiveRound() && !canResumeSelectedRound()) setupOpen = true;
       updatePool();
     }
     showMode(selectedView === 'guide' || selectedView === 'missed' ? selectedView : 'practice');

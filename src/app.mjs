@@ -745,25 +745,41 @@ function initializeRoutePicker(){
  const picker=ui['route-picker'];
  const options=ui['route-picker-options'];
  const search=ui['route-picker-search'];
+ const categories=ui['route-picker-categories'];
+ const buttons=[...categories.querySelectorAll('button')];
+ const labels=new Map(buttons.map(button=>[button.dataset.routeCategory,button.getAttribute('aria-label')||button.textContent]));
+ const biologicalClasses=new Set(['nucleotide','nucleoside','dna','rna','denatured']);
+ let activeCategory='all';
+ let entries=[];
  let field;
+ function categoryOf({id,formula,structure}){
+  if(formula.includes(' + ')||/^\([omp](?:\/[omp])+\)-/.test(structure)) return 'products';
+  if(biologicalClasses.has(id)||/[RXYZ](?![a-z])|Ar|[)\]]n|ₙ/.test(formula+' '+structure)) return 'classes';
+  return 'compounds';
+ }
+ function selectCategory(category){
+  activeCategory=category;
+  for(const button of buttons) button.setAttribute('aria-pressed',String(button.dataset.routeCategory===category));
+  drawOptions();
+ }
  function drawOptions(){
   const query=norm(search.value);
-  const candidates=Array.from(field.options,option=>byId[option.value]).filter(group=>matches(query,terms(group)));
+  const candidates=entries.filter(({compound,category})=>(activeCategory==='all'||category===activeCategory)
+   &&matches(query,terms(compound)));
   if(query){
    const rank=group=>{
     const names=[group.name,group.alias,group.formula,group.structure].filter(Boolean).map(norm);
     if(names.includes(query)) return 0;
     return names.some(name=>name.startsWith(query))?1:2;
    };
-   candidates.sort((a,b)=>rank(a)-rank(b));
+   candidates.sort((a,b)=>rank(a.compound)-rank(b.compound));
   }
   ui['route-picker-count'].textContent=candidates.length
-   ? `${candidates.length} ${candidates.length===1?'compound':'compounds'}`
-   : 'No compounds match. Try a different name or formula.';
+   ? `${candidates.length} ${candidates.length===1?'result':'results'}`
+   : activeCategory==='all'?'No matches. Try a different name or formula.':'No matches here. Change the search or choose All.';
   const groups=new Map();
-  for(const compound of candidates){
-   const label=compound.name.includes('Cannizzaro products')?'Product sets':
-    /R|Ar|[XYZ](?![a-z])|[CH]n|\bn\b/.test(compound.formula)?'Compound classes':'Specific compounds';
+  for(const {compound,category} of candidates){
+   const label=labels.get(category);
    if(!groups.has(label)) groups.set(label,[]);
    groups.get(label).push(compound);
   }
@@ -778,7 +794,13 @@ function initializeRoutePicker(){
    field=ui[key];
    ui['route-picker-title'].textContent=title;
    search.value='';
-   drawOptions();
+   entries=Array.from(field.options,option=>{
+    const compound=byId[option.value];
+    return {compound,category:categoryOf(compound)};
+   });
+   const availableCategories=new Set(['all',...entries.map(entry=>entry.category)]);
+   for(const button of buttons) button.hidden=!availableCategories.has(button.dataset.routeCategory);
+   selectCategory('all');
    opener.focus({preventScroll:true});
    picker.showModal();
   });
@@ -786,6 +808,10 @@ function initializeRoutePicker(){
   ui[key].hidden=true;
   opener.hidden=false;
  }
+ categories.addEventListener('click',event=>{
+  const button=event.target.closest('[data-route-category]');
+  if(button) selectCategory(button.dataset.routeCategory);
+ });
  search.addEventListener('input',drawOptions);
  search.addEventListener('keydown',event=>{
   if(event.key!=='ArrowDown'&&event.key!=='Enter') return;
