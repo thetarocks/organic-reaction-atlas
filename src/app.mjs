@@ -572,6 +572,7 @@ new ResizeObserver(([entry])=>{
 const atlasToolbar=document.querySelector('.toolbar');
 const mobileStudy=ui['mobile-study-toggle'];
 const mobileStudyPanel=ui['study-tabs-panel'];
+let mobileMenuScroll;
 
 function revealSelectedTab(tab){
  const strip=tab.closest('[role=tablist]');
@@ -582,6 +583,10 @@ function closeMobileStudy(){
  if(mobileStudy.getAttribute('aria-expanded')==='false') return;
  mobileStudy.setAttribute('aria-expanded','false');
  if(mobileStudyPanel.contains(document.activeElement)) mobileStudy.focus({preventScroll:true});
+ if(mobileMenuScroll&&Math.abs(window.scrollY-mobileMenuScroll.menu)<1){
+  window.scrollTo({top:mobileMenuScroll.page,behavior:'instant'});
+ }
+ mobileMenuScroll=null;
 }
 mobileStudy.addEventListener('click',()=>{
  if(mobileStudy.getAttribute('aria-expanded')==='true'){
@@ -590,8 +595,10 @@ mobileStudy.addEventListener('click',()=>{
  }
  mobileStudy.setAttribute('aria-expanded','true');
  revealSelectedTab(mobileStudyPanel.querySelector('[aria-selected=true]'));
- if(mobileStudyPanel.getBoundingClientRect().bottom>window.innerHeight){
+ if(mobileStudyPanel.getBoundingClientRect().bottom>window.innerHeight&&atlasToolbar.getBoundingClientRect().top>0){
+  const page=window.scrollY;
   atlasToolbar.scrollIntoView({block:'start',behavior:'instant'});
+  mobileMenuScroll={page,menu:window.scrollY};
  }
 });
 compactMap.addEventListener('change',closeMobileStudy);
