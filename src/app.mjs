@@ -124,7 +124,7 @@ function arrowLabel(link){
  return byId[link.labelFrom].name+' → '+byId[target].name+' · '+link.shortLabel;
 }
 const graph={
- showFinalProducts:false,
+ showFinalProducts:false, focusedReaction:null,
  mode:'core', commonOnly:true, selected:null, hover:null, active:null, zoom:1, x:0, y:0,
  width:0,height:0, visible:[], edges:[], cameraReady:false
 };
@@ -215,11 +215,13 @@ function syncArrowLabels(visibleEdges){
  const expandedLabels=!graph.commonOnly&&graph.zoom>=.75;
  const prominent=visibleEdges.filter(link=>expandedLabels||link.key||link.id===graph.active||
   (graph.selected&&(link.from===graph.selected||link.to===graph.selected)));
- const key=`${graph.mode}:${graph.commonOnly}:${graph.selected}:${graph.active}:${graph.zoom>=.42}:${expandedLabels}`;
+ const focused=graph.focusedReaction;
+ const key=`${graph.mode}:${graph.commonOnly}:${graph.selected}:${graph.active}:${focused?.id}:${graph.zoom>=.42}:${expandedLabels}`;
  if(labelLayoutKey===key) return;
  labelLayoutKey=key;
  const showAllShortLabels=graph.mode==='core'||graph.zoom>=.42;
- const list=prominent.filter(link=>showAllShortLabels||link.id===graph.active||graph.selected);
+ const list=focused?prominent.filter(link=>link.id===graph.active):
+  prominent.filter(link=>showAllShortLabels||link.id===graph.active||graph.selected);
  const placed=[];
  const taken=([x,y],w,h)=>graph.visible.some(id=>{
   const [nx,ny]=graphNodes[id];
@@ -229,7 +231,7 @@ function syncArrowLabels(visibleEdges){
  ctx.save();
  ctx.font='650 12px Arial';
  for(const link of [...list].sort((a,b)=>Number(b.trunk)-Number(a.trunk)||Number(b.key)-Number(a.key))){
-  const raw=link.shortLabel;
+  const raw=focused?.name??link.shortLabel;
   const text=chemical(raw);
   const {sx,sy,ex,ey}=link.shape;
   const fastHorizontal=Math.abs(sy-ey)<4&&Math.abs(ex-sx)>60;
@@ -246,7 +248,7 @@ function syncArrowLabels(visibleEdges){
    const dx=10*(ey-sy)/length, dy=10*(sx-ex)/length;
    positions.push(...positions.slice(0,5).flatMap(([x,y])=>[[x+dx,y+dy],[x-dx,y-dy]]));
   }
-  const center=positions.find(pos=>!taken(pos,width,height));
+  const center=positions.find(pos=>!taken(pos,width,height))??(focused?positions[0]:null);
   if(!center) continue;
   const [x,y]=center;
   placed.push({x,y,w:width,h:height});
@@ -255,19 +257,28 @@ function syncArrowLabels(visibleEdges){
   if(!button){
    button=document.createElement('button');
    button.type='button'; button.className='network-edge-label';
-   button.dataset.connection=String(link.id);
    button.dataset.trunk=String(link.trunk);
-   button.setAttribute('aria-label',arrowLabel(link));
-   button.innerHTML=text;
    labelButtons.set(link.id,button);
    edgeLabels.append(button);
   }
+  if(focused){
+   delete button.dataset.connection;
+   button.dataset.reaction=String(focused.id);
+  }else{
+   delete button.dataset.reaction;
+   button.dataset.connection=String(link.id);
+  }
+  button.setAttribute('aria-label',focused?reactionMapLabel(focused):arrowLabel(link));
+  button.innerHTML=text;
   button.style.left=x+'px'; button.style.top=y+'px'; button.style.width=width+'px';
-  button.classList.toggle('muted',!link.key);
+  button.classList.toggle('muted',!link.key&&!focused);
   button.setAttribute('aria-pressed',String(link.id===graph.active));
  }
  ctx.restore();
- for(const [id,button] of labelButtons) button.hidden=!available.has(id);
+ for(const [id,button] of labelButtons){
+  button.hidden=!available.has(id);
+  if(button.hidden) button.setAttribute('aria-pressed','false');
+ }
 }
 function drawGraph(){
  if(!graph.width||!graph.height) return;
@@ -319,7 +330,8 @@ function drawLink(link,faded){
  ctx.lineWidth=(active ? 3.5 : faded ? 1 : link.trunk ? 2.7 : strong ? 2.1 : 1.25)/graph.zoom;
  ctx.stroke(path);
  const size=(active?10.5:strong?8:6.2)/graph.zoom;
- if(link.labelFrom===link.from) arrow(ex,ey,Math.atan2(ey-my,ex-mx),color,size);
+ const direction=(link.id===graph.active?graph.focusedReaction?.from:null)??link.labelFrom;
+ if(direction===link.from) arrow(ex,ey,Math.atan2(ey-my,ex-mx),color,size);
  else arrow(sx,sy,Math.atan2(sy-my,sx-mx),color,size);
 }
 function setZoom(value, x=graph.width/2, y=graph.height/2){
@@ -349,7 +361,7 @@ function fitMap(initial=false){
 function setFinalProducts(visible){
  graph.showFinalProducts=visible;
  if(!visible&&graph.selected&&!hasOnward(graph.selected)) graph.selected=null;
- if(!visible) graph.active=graph.hover=null;
+ if(!visible) selectMapConnection();
  document.querySelector('[data-map-action="terminals"]').setAttribute('aria-pressed',String(visible));
 }
 function renderMap(fit=false){
@@ -370,7 +382,7 @@ function renderMap(fit=false){
  else drawGraph();
 }
 function renderSelection(){
- const item=byId[graph.selected];
+ const item=graph.focusedReaction?null:byId[graph.selected];
  const panel=ui['network-selection'];
  panel.hidden=!item;
  if(!item){
@@ -388,7 +400,9 @@ function renderSelection(){
  <div class="study-tools">${productIds.has(item.id)?`<button type="button" data-study="making" data-compound="${item.id}">Ways to make it</button>`:''}${outgoing.length?`<button type="button" data-study="starting" data-compound="${item.id}">Open in compound lookup</button>`:''}</div>`;
 }
 function focusCompound(id, origin){
- graph.selected=id; graph.hover=graph.active=null;
+ setPathOverview(false);
+ graph.selected=id;
+ selectMapConnection();
  if(!coreIds.has(id)){
   graph.mode='all';
   graph.commonOnly=false;
@@ -403,11 +417,53 @@ function focusCompound(id, origin){
   graph.y=graph.height/2-y*graph.zoom;
   drawGraph();
  }
- if(origin==='directory') ui['compound-list'].querySelector('[aria-current=true]')?.focus({preventScroll:true});
- if(origin==='map'){
-  ui['network-selection'].querySelector('[data-reaction], [data-study], [data-map-action]').focus({preventScroll:true});
+ const panel=ui['network-selection'];
+ if(origin==='directory'&&!compactMap.matches){
+  ui['compound-list'].querySelector('[aria-current=true]')?.focus({preventScroll:true});
+ }else{
+  if(origin!=='map') panel.scrollIntoView({block:'center',behavior:'instant'});
+  const action=panel.querySelector('[data-reaction], [data-study]')||panel.querySelector('[data-map-action]');
+  action.focus({preventScroll:true});
  }
- if(origin==='other') ui['tab-map'].scrollIntoView({block:'start'});
+}
+function reactionMapLabel(reaction){
+ return byId[reaction.from].name+' → '+byId[reaction.to].name+' · '+reaction.name;
+}
+function selectMapConnection(link=null,reaction=null){
+ graph.active=link?.id??null;
+ graph.hover=null;
+ if(graph.focusedReaction===reaction) return;
+ graph.focusedReaction=reaction;
+ const panel=ui['map-reaction-focus'];
+ panel.hidden=!reaction;
+ panel.innerHTML=reaction?`<button type="button" class="map-focus-reaction" data-reaction="${reaction.id}" aria-label="${esc(reactionMapLabel(reaction))}"><strong>${esc(reaction.name)} ↗</strong><span>${esc(byId[reaction.from].name)} → ${esc(byId[reaction.to].name)}</span></button><button type="button" class="close" data-map-action="clear" aria-label="Clear highlighted reaction">×</button>`:'';
+}
+function showReactionOnMap(reaction){
+ const {from,to}=reaction;
+ const link=linksByPair.get(pairKey(from,to));
+ detail.close();
+ dialogAnchor=viewport;
+ switchView('map');
+ setPathOverview(false);
+ if(!hasOnward(from)||!hasOnward(to)) setFinalProducts(true);
+ if(!coreIds.has(from)||!coreIds.has(to)) graph.mode='all';
+ graph.selected=from;
+ selectMapConnection(link,reaction);
+ renderDirectory();
+ renderMap();
+
+ const [sx,sy]=graphNodes[from], [ex,ey]=graphNodes[to];
+ const {mx,my}=link.shape;
+ const left=Math.min(sx,ex,mx)-nodeWidth/2, right=Math.max(sx,ex,mx)+nodeWidth/2;
+ const top=Math.min(sy,ey,my)-nodeHeight/2, bottom=Math.max(sy,ey,my)+nodeHeight/2;
+ graph.zoom=Math.min(1,graph.width/(right-left+40),graph.height/(bottom-top+52));
+ graph.x=(graph.width-(left+right)*graph.zoom)/2;
+ graph.y=(graph.height-(top+bottom)*graph.zoom)/2;
+ drawGraph();
+ const panel=ui['map-reaction-focus'];
+ dialogAnchor=panel.querySelector('.map-focus-reaction');
+ panel.scrollIntoView({block:'start',behavior:'instant'});
+ dialogAnchor.focus({preventScroll:true});
 }
 function hitLine(x,y){
  const wx=(x-graph.x)/graph.zoom,wy=(y-graph.y)/graph.zoom;
@@ -534,8 +590,12 @@ mobileStudy.addEventListener('click',()=>{
  }
  mobileStudy.setAttribute('aria-expanded','true');
  revealSelectedTab(mobileStudyPanel.querySelector('[aria-selected=true]'));
+ if(mobileStudyPanel.getBoundingClientRect().bottom>window.innerHeight){
+  atlasToolbar.scrollIntoView({block:'start',behavior:'instant'});
+ }
 });
 compactMap.addEventListener('change',closeMobileStudy);
+compactMap.addEventListener('change',updateChapterScroll);
 document.addEventListener('click',event=>{
  if(!atlasToolbar.contains(event.target)) closeMobileStudy();
 });
@@ -631,7 +691,13 @@ function setPathOverview(active){
  }
  panel.hidden=!active;
  viewport.hidden=active;
- if(active) setMapPanning(false);
+ if(active){
+  setMapPanning(false);
+  if(graph.focusedReaction){
+   selectMapConnection();
+   renderSelection();
+  }
+ }
  else if(!graph.cameraReady) resizeReactionMap(viewport.clientWidth,viewport.clientHeight);
  const toggle=document.querySelector('[data-map-action="path"]');
  toggle.setAttribute('aria-pressed',String(active));
@@ -967,8 +1033,9 @@ function showReaction(r, anchor, selectedChapter, fromComparison=false){
  openReactionDetails();
 }
 function showConnection(link,anchor){
- graph.active=link.id;
- graph.hover=null;
+ const wasFocused=Boolean(graph.focusedReaction);
+ selectMapConnection(link);
+ if(wasFocused) renderSelection();
  drawGraph();
  dialogAnchor=anchor;
  ui['dialog-title'].textContent=connectionLabel(link);
@@ -1157,6 +1224,11 @@ function matchesCoverage(query,note){
 function updateChapterScroll(){
  const strip=ui['chapter-tabs'];
  const controls=ui['chapter-scroll'];
+ strip.setAttribute('aria-orientation',compactMap.matches?'vertical':'horizontal');
+ if(compactMap.matches){
+  controls.hidden=true;
+  return;
+ }
  const extra=controls.hidden?0:controls.offsetWidth+parseFloat(getComputedStyle(controls.parentElement).columnGap);
  controls.hidden=strip.scrollWidth-strip.clientWidth-extra<=1;
  const max=strip.scrollWidth-strip.clientWidth;
@@ -1452,7 +1524,6 @@ document.addEventListener('click',event=>{
   openStudy('making',d.group);
  }else if(d.group){
   const overview=button.closest('#path-overview');
-  if(overview) setPathOverview(false);
   const origin=button.closest('.directory')?'directory':button.closest('#view-map')&&!overview?'map':'other';
   switchView('map'); focusCompound(d.group,origin);
  }
@@ -1484,32 +1555,10 @@ document.addEventListener('click',event=>{
   graph.mode=d.mapMode;
   graph.commonOnly=d.mapMode==='core';
   document.querySelector('[data-map-action="common"]').setAttribute('aria-pressed',String(graph.commonOnly));
-  graph.active=graph.hover=null;
+  selectMapConnection();
   renderDirectory(); renderMap(true);
  }
- if(d.showReaction){
-  const r=reactions[Number(d.showReaction)];
-  const link=linksByPair.get([r.from,r.to].sort().join('/'));
-  detail.close();
-  dialogAnchor=viewport;
-  switchView('map');
-  setPathOverview(false);
-  if(!hasOnward(r.to)) setFinalProducts(true);
-  focusCompound(r.from,'other');
-  if(!coreIds.has(r.to)){
-   graph.mode='all';
-   graph.commonOnly=false;
-   document.querySelector('[data-map-action="common"]').setAttribute('aria-pressed','false');
-  }
-  graph.active=link.id;
-  renderMap();
-  const [sx,sy]=graphNodes[r.from],[ex,ey]=graphNodes[r.to];
-  graph.zoom=Math.min(1,graph.width/(Math.abs(ex-sx)+nodeWidth+46),graph.height/(Math.abs(ey-sy)+nodeHeight+64));
-  graph.x=graph.width/2-(sx+ex)/2*graph.zoom;
-  graph.y=graph.height/2-(sy+ey)/2*graph.zoom;
-  drawGraph();
-  viewport.focus({preventScroll:true});
- }
+ if(d.showReaction) showReactionOnMap(reactions[Number(d.showReaction)]);
  if(d.connection) showConnection(connections[Number(d.connection)],button);
  if(d.mapAction==='path') setPathOverview(ui['path-overview'].hidden);
  if(d.mapAction==='in') setZoom(graph.zoom*1.25);
@@ -1539,13 +1588,14 @@ document.addEventListener('click',event=>{
  if(d.mapAction==='common'){
   setPathOverview(false);
   graph.commonOnly=!graph.commonOnly;
-  graph.active=graph.hover=null;
+  selectMapConnection();
   button.setAttribute('aria-pressed',String(graph.commonOnly));
-  drawGraph();
+  renderSelection(); drawGraph();
  }
  if(d.mapAction==='clear'){
   const previousSelection=graph.selected;
-  graph.selected=graph.active=graph.hover=null;
+  graph.selected=null;
+  selectMapConnection();
   renderDirectory(); renderMap();
   (nodesLayer.querySelector(`[data-group="${previousSelection}"]`)||viewport).focus({preventScroll:true});
  }
@@ -1584,7 +1634,9 @@ for(const tablist of document.querySelectorAll('[role=tablist]')){
  tablist.addEventListener('keydown',event=>{
  const order=[...event.currentTarget.querySelectorAll('[data-view]')].map(tab=>tab.dataset.view), here=order.indexOf(event.target.dataset.view);
  if(here<0) return;
- const next={ArrowLeft:(here+order.length-1)%order.length,ArrowRight:(here+1)%order.length,Home:0,End:order.length-1}[event.key];
+ const previous=(here+order.length-1)%order.length, following=(here+1)%order.length;
+ const vertical=tablist.getAttribute('aria-orientation')==='vertical';
+ const next={ArrowLeft:previous,ArrowRight:following,...(vertical?{ArrowUp:previous,ArrowDown:following}:{}),Home:0,End:order.length-1}[event.key];
  if(next===undefined) return;
  event.preventDefault(); selectStudyTab(order[next]); ui['tab-'+order[next]].focus({preventScroll:true});
  });
