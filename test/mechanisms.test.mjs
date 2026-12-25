@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import {existsSync} from 'node:fs';
+import {chemical} from '../src/format.mjs';
 import test from 'node:test';
 import {mechanisms} from '../data/mechanisms.mjs';
 import {mechanismText} from '../data/mechanisms/text.mjs';
@@ -43,5 +44,24 @@ test('the public site displays approved cards under their mapped reactions', asy
     assert(nitration.includes('https://ncert.nic.in/textbook/pdf/lech204.pdf#page=15'));
   } finally {
     delete globalThis.location;
+  }
+});
+
+test('mechanism text preserves charge magnitudes and formula subscripts', () => {
+  const text = id => chemical(JSON.stringify(mechanismText[id]));
+  assert.match(text('calcium-carbide'), /CaC₂ contains Ca²⁺/);
+  assert.match(text('phosphodiester-link'), /Mg²⁺/);
+  assert.match(text('nitrile-lialh4'), /N²⁻/);
+  assert.equal(chemical('NH4⁺'), 'NH₄⁺');
+});
+
+test('comparisons with different reagents or scope are related links only', () => {
+  for (const [id, number] of [
+    ['friedel-methylation', 407], ['glycoside-hydrolysis', 200], ['rna-hydrolysis', 327],
+    ['sandmeyer', 185], ['aldehyde-oxidation', 298]
+  ]) {
+    const card = mechanisms.find(item => item.id === id);
+    assert(!card.reactions.includes(number), id);
+    assert(card.relatedReactions.includes(number), id);
   }
 });
