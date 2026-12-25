@@ -342,15 +342,49 @@ try {
   await phone.click('#mechanism-viewer-fit');
   assert(await phone.evaluate("document.querySelector('#mechanism-viewer-scroll').scrollWidth <= document.querySelector('#mechanism-viewer-scroll').clientWidth"));
   await phone.click('#mechanism-viewer-close');
-  await phone.navigate(base + '#map');
+  await phone.navigate(base + '?reload=finder#map');
   await phone.click('#map-directory > summary');
   const hiddenProduct = '#compound-list [data-study=making][data-compound=propanone_oxime]';
   assert(await phone.evaluate("!document.querySelector('" + hiddenProduct + "')"));
+  await phone.set('#compound-search', 'acetone');
+  await phone.click('#compound-list [data-group=acetone]');
+  assert.match(await phone.text('#network-selection .selection-title'), /Propanone reactions/);
+  assert(await phone.evaluate(`(() => {
+    const selection = document.querySelector('#network-selection').getBoundingClientRect();
+    return document.querySelector('#path-overview').hidden &&
+      selection.top >= document.querySelector('.toolbar').getBoundingClientRect().bottom &&
+      selection.bottom <= innerHeight;
+  })()`), 'The compound selection must land within the phone viewport');
   await phone.set('#compound-search', 'Propanone oxime');
   assert.match(await phone.text(hiddenProduct), /Propanone oxime.*Ways to make it/s);
   await phone.click(hiddenProduct);
   assert.equal(await phone.evaluate('location.hash'), '#compounds?compound=propanone_oxime&mode=making');
   assert.match(await phone.text('#study-result'), /Oxime formation/);
+  await phone.navigate(base + '?reload=route-recovery#route?from=acetone&to=phenol');
+  await phone.click('#route-result .diagram-empty [data-group=acetone]');
+  assert.match(await phone.text('#network-selection .selection-title'), /Propanone reactions/);
+  assert(await phone.evaluate("document.querySelector('#network-selection').getClientRects().length > 0"));
+
+  for (const [id, name] of [[9, 'Finkelstein reaction'], [104, 'Wolff–Kishner reduction']]) {
+    await phone.navigate(base + '#index');
+    await phone.set('#reaction-search', name);
+    await phone.click(`#reagent-list [data-reaction="${id}"]`);
+    await phone.click('[data-show-reaction]');
+    await phone.waitFor(`document.querySelector('#network-edge-labels [aria-pressed=true][data-reaction="${id}"]:not([hidden])')`);
+    assert.equal(await phone.text('#map-reaction-focus .map-focus-reaction strong'), name + ' ↗');
+    const bounds = await phone.evaluate(`(() => {
+      const highlight = document.querySelector('#map-reaction-focus').getBoundingClientRect();
+      const arrow = document.querySelector('#network-edge-labels [aria-pressed=true]:not([hidden])').getBoundingClientRect();
+      const toolbar = document.querySelector('.toolbar').getBoundingClientRect();
+      return {highlightTop:highlight.top, highlightBottom:highlight.bottom, arrowTop:arrow.top,
+        arrowBottom:arrow.bottom, toolbarBottom:toolbar.bottom, height:innerHeight};
+    })()`);
+    assert(bounds.highlightTop >= bounds.toolbarBottom && bounds.arrowTop >= bounds.highlightBottom &&
+      bounds.arrowBottom <= bounds.height, `Map highlight for reaction ${id} is out of view: ${JSON.stringify(bounds)}`);
+    await phone.click('#map-reaction-focus .map-focus-reaction');
+    assert.equal(await phone.text('#dialog-title'), name);
+    await phone.click('#reaction-detail [data-close]');
+  }
   await phone.navigate(base + '#route?from=halo&to=alkene');
   await phone.click('#route-from-picker');
   await phone.set('#route-picker-search', 'acetone');
@@ -535,6 +569,16 @@ try {
   assert(await phone.evaluate('document.documentElement.scrollWidth <= innerWidth'));
 
   await phone.click('#mobile-study-toggle');
+  assert(await phone.evaluate(`(() => {
+    const list = document.querySelector('#chapter-tabs');
+    const tabs = [...list.querySelectorAll('button')];
+    return list.getAttribute('aria-orientation') === 'vertical' && tabs.length === 5 &&
+      tabs.every(tab => {
+        const {left, right, top, bottom, height} = tab.getBoundingClientRect();
+        const visible = document.elementFromPoint((left + right) / 2, (top + bottom) / 2);
+        return height >= 44 && visible?.closest('button') === tab;
+      });
+  })()`), 'All five Class 12 chapter buttons must be tappable when opening the phone menu');
   await phone.click('#tab-chapter-12');
   assert.equal(await phone.evaluate("location.hash"), '#chapter-12');
   assert.match(await phone.text('#view-chapter-12 .chapter-number'), /Class 11 · Chapter 8/);
