@@ -1033,6 +1033,7 @@ function setStudyMode(mode){
  const reagentMode=mode==='reagent';
  const reagent=study[studyReagentKey(mode)];
  ui['study-reagent'].value=reagent;
+ ui['study-inputs'].hidden=reagentMode;
  ui['study-filters'].open=reagentMode||Boolean(reagent);
  if(!reagentMode) studyCompoundOptions();
  for(const button of document.querySelectorAll('[data-study-mode]')){
@@ -1328,6 +1329,8 @@ function renderIdentification(){
  const query=ui['tests-search'].value;
  const group=ui['tests-group'].value;
  const picked=ui['test-pair'].value;
+ ui['test-search-field'].hidden=picked!=='';
+ ui['test-selected-pair'].textContent=picked===''?'':ui['test-pair'].selectedOptions[0].textContent;
  const phrase=' '+norm(query)+' ';
  const contains=name=>name.split(/[()]/).some(alias=>alias.trim()&&phrase.includes(' '+norm(alias)+' '));
  const knownNameMatches=new Map(ordered.filter(({name,alias})=>contains(name)||alias&&contains(alias))

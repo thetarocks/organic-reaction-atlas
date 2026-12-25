@@ -150,18 +150,18 @@
 <p class="reference-count" id="named-count" aria-live="polite"></p><div class="named-list" id="named-result"></div>
 </div></section>
 <section class="panel" role="tabpanel" id="view-mechanisms" aria-labelledby="tab-mechanisms" hidden>
-<div class="section-head"><div><h2>Reaction mechanisms</h2><p>Open a mechanism to see its diagram, written steps, and sources.</p></div><a class="chapter-link" href="./mechanisms/">Open the mechanism guide ↗</a></div>
+<div class="section-head"><div><h2>Reaction mechanisms</h2><p>Open a reaction to see how it works.</p></div></div>
 <div class="study-panel">
 <div class="reference-filters mechanism-filters" id="mechanism-filters" hidden><label class="search">Search mechanisms<input type="search" id="mechanism-search" placeholder="e.g. Williamson, NaBH₄, ethyne" autocomplete="off"></label><label class="search">NCERT chapter<select id="mechanism-chapter"></select></label></div>
-<p class="reference-count mechanism-filters" id="mechanism-count" aria-live="polite" hidden></p>
+<div class="mechanism-list-header"><p class="reference-count mechanism-filters" id="mechanism-count" aria-live="polite" hidden></p><a class="chapter-link" href="./mechanisms/">Mechanism guide ↗</a></div>
 <div id="mechanism-list"><!-- build:mechanism-cards --></div>
 </div>
 </section>
 <section class="panel" role="tabpanel" id="view-tests" aria-labelledby="tab-tests" hidden>
-<div class="section-head"><div><h2>Identification tests</h2><p>Compare reagents, positive observations, and what distinguishes similar compounds.</p></div></div>
+<div class="section-head"><div><h2>Identification tests</h2><p>Look up a test or compare two compounds.</p></div></div>
 <div class="study-panel">
-<details class="test-comparison" id="test-comparison"><summary>Compare two compounds</summary><label class="search">Choose a pair<select id="test-pair"></select></label></details>
-<div class="reference-filters"><label class="search">Search by compound, test or observation<input type="search" id="tests-search" placeholder="e.g. benzaldehyde, Tollens, silver mirror" autocomplete="off"></label><label class="search">Compound class<select id="tests-group"></select></label></div>
+<details class="test-comparison" id="test-comparison"><summary>Compare two compounds<span id="test-selected-pair"></span></summary><label class="search">Choose a pair<select id="test-pair"></select></label></details>
+<div class="reference-filters" id="test-filters"><label class="search" id="test-search-field">Search tests<input type="search" id="tests-search" placeholder="e.g. Tollens, benzaldehyde" autocomplete="off"></label><label class="search">Compound class<select id="tests-group"></select></label></div>
 <div id="test-pair-result" aria-live="polite"></div>
 <p class="reference-count" id="tests-count" aria-live="polite"></p><div class="test-grid" id="tests-result"></div>
 </div></section>
@@ -173,10 +173,11 @@
 <div class="page-nav" id="page-nav"></div>
 </div></section>
 <section class="panel" role="tabpanel" id="view-compounds" aria-labelledby="tab-compounds" hidden>
-<div class="section-head"><div><h2>Compound lookup</h2><p>See what a compound can make, or which reactions produce it.</p></div></div>
+<div class="section-head"><div><h2>Compound lookup</h2><p>Find reactions by compound or reagent.</p></div></div>
 <div class="study-panel">
-<div class="study-inputs"><label class="search">Compound<select id="study-compound"></select></label><label class="search">Find a compound<input type="search" id="study-search" placeholder="e.g. nitrile, phenol, acetone" autocomplete="off"></label></div><details class="study-filters" id="study-filters"><summary>Filter by reagent</summary><label class="search">Reagent<input type="search" id="study-reagent" placeholder="e.g. DIBAL-H, HCl" autocomplete="off"></label></details>
-<div class="compound-direction"><div class="study-segment" role="group" aria-label="Reaction direction"><button type="button" data-study-mode="starting" aria-pressed="true">Starts with it</button><button type="button" data-study-mode="making" aria-pressed="false">Produces it</button></div><button type="button" class="study-extra" data-study-mode="reagent" aria-pressed="false">Search all uses of a reagent</button></div>
+<div class="study-segment compound-direction" role="group" aria-label="Search mode"><button type="button" data-study-mode="starting" aria-pressed="true">Starts with it</button><button type="button" data-study-mode="making" aria-pressed="false">Produces it</button><button type="button" data-study-mode="reagent" aria-pressed="false">Reagent uses</button></div>
+<div class="study-inputs" id="study-inputs"><label class="search">Find a compound<input type="search" id="study-search" placeholder="e.g. nitrile, phenol, acetone" autocomplete="off"></label><label class="search">Compound<select id="study-compound"></select></label></div>
+<details class="study-filters" id="study-filters"><summary>Filter by reagent</summary><label class="search">Reagent<input type="search" id="study-reagent" placeholder="e.g. PCC, DIBAL-H, HCl" autocomplete="off"></label></details>
 <div id="study-result" aria-live="polite"></div>
 </div></section>
 <section class="panel" role="tabpanel" id="view-coverage" aria-labelledby="tab-coverage" hidden>
