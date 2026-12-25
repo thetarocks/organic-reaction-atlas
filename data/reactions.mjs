@@ -2603,6 +2603,7 @@ export const reactions = [
     "reagent": "NaNO2 + dilute HCl",
     "note": "Ethanamine gives ethanol as shown in NCERT. The unstable aliphatic diazonium intermediate releases N2.",
     "exclude": false,
+    "routeCautionLabel": "Can give a mixture",
     "routeCaution": "NCERT shows ethanol. Aliphatic diazonium intermediates are unstable and can give mixtures, so treat this as a textbook conversion rather than a selective preparation."
   },
   {
@@ -3622,6 +3623,7 @@ export const reactions = [
     "reagent": "NaNO2 + dilute HCl",
     "note": "Even though it contains a benzene ring, the amine nitrogen is attached to CH2, so this behaves as an aliphatic amine.",
     "exclude": false,
+    "routeCautionLabel": "Can give a mixture",
     "routeCaution": "Aliphatic deamination can give mixtures, so this is a textbook transformation rather than a selective preparation."
   },
   {

@@ -574,6 +574,14 @@ function switchView(view, scroll=false, updateURL=true){
  if(scroll) ui['view-'+view].scrollIntoView({block:'start',behavior:'instant'});
  document.dispatchEvent(new CustomEvent('atlas-view-change',{detail:view}));
 }
+function selectStudyTab(view){
+ const panel=ui['view-'+view];
+ const wasHidden=panel.hidden;
+ switchView(view);
+ if(wasHidden&&panel.getBoundingClientRect().top<atlasToolbar.getBoundingClientRect().bottom){
+  panel.scrollIntoView({block:'start',behavior:'instant'});
+ }
+}
 function reactionStructures(reaction){
  const [left,right]=reaction.scheme || [];
  return [left||byId[reaction.from].structure,right||byId[reaction.to].structure];
@@ -608,7 +616,9 @@ function flowEdge(r){
  const delta=r.carbonChange;
  const carbon=delta==='var'?'Adds carbon':delta?`${delta>0?'+':'−'}${Math.abs(delta)} ${Math.abs(delta)===1?'carbon':'carbons'}`:'';
  const partner=r.with?'+ '+byId[r.with].name:'';
- return `<button type="button" data-reaction="${r.id}" data-reaction-from="${esc(r.from)}" class="flow-edge" aria-label="${esc([r.name,partner,r.partnerConditions||r.reagent,carbon].filter(Boolean).join(', '))}"><span class="reag">${partner?`<strong class="route-partner">${esc(partner)}</strong>`:''}${reagentLines(r.partnerConditions||r.reagent)}${carbon?`<span class="route-carbon">${carbon}</span>`:''}</span></button>`;
+ const caution=r.routeCaution?(r.routeCautionLabel||'Check this step'):'';
+ const label=[r.name,partner,r.partnerConditions||r.reagent,carbon,caution].filter(Boolean).join(', ');
+ return `<button type="button" data-reaction="${r.id}" data-reaction-from="${esc(r.from)}" class="flow-edge" aria-label="${esc(label)}"><span class="reag">${partner?`<strong class="route-partner">${esc(partner)}</strong>`:''}${reagentLines(r.partnerConditions||r.reagent)}${carbon?`<span class="route-carbon">${carbon}</span>`:''}${caution?`<span class="route-caution-label">${esc(caution)}</span>`:''}</span></button>`;
 }
 function setPathOverview(active){
  const panel=ui['path-overview'];
@@ -1349,6 +1359,7 @@ function renderIdentification(){
    .map(result=>renderTestPair(left,right,result));
  });
  const comparing=matchedPair||knownNameMatches.size>=2;
+ ui['test-clear-comparison'].hidden=!comparing;
  let fallback='';
  if(matchedPair&&!cards.length){
   fallback='<p class="empty">No tests in this class for the selected pair. Choose All compound classes to see the comparison.</p>';
@@ -1410,6 +1421,15 @@ function initializeReferenceTabs(){
   renderIdentification();
   syncViewURL('tests');
  });
+ ui['test-clear-comparison'].addEventListener('click',()=>{
+  ui['test-pair'].value='';
+  ui['tests-search'].value='';
+  const comparison=ui['test-comparison'];
+  comparison.open=false;
+  renderIdentification();
+  syncViewURL('tests');
+  comparison.querySelector('summary').focus({preventScroll:true});
+ });
  renderNamedReactions();
  renderIdentification();
 }
@@ -1419,8 +1439,8 @@ document.addEventListener('click',event=>{
  if(!button) return;
  const d=button.dataset;
  if(d.view){
-  switchView(d.view);
   closeMobileStudy();
+  selectStudyTab(d.view);
  }
  if(d.familyFilter){
   state.family=d.familyFilter; renderDirectory();
@@ -1566,7 +1586,7 @@ for(const tablist of document.querySelectorAll('[role=tablist]')){
  if(here<0) return;
  const next={ArrowLeft:(here+order.length-1)%order.length,ArrowRight:(here+1)%order.length,Home:0,End:order.length-1}[event.key];
  if(next===undefined) return;
- event.preventDefault(); switchView(order[next]); ui['tab-'+order[next]].focus({preventScroll:true});
+ event.preventDefault(); selectStudyTab(order[next]); ui['tab-'+order[next]].focus({preventScroll:true});
  });
 }
 ui['route-result'].addEventListener('toggle',event=>{

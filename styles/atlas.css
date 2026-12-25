@@ -1218,6 +1218,10 @@ dialog::backdrop { background:#0c152acf; }
 .compound .compound-finder-action { color:var(--accent); font-weight:700; }
 .route-partner { display:block; font-weight:750; color:var(--accent); }
 .route-caution { margin-block:.3rem; padding-inline-start:.55rem; border-inline-start:2px solid var(--accent); }
+.route-caution-label {
+ display:block; width:fit-content; margin:.25rem auto 0; padding:.05rem .3rem;
+ border-radius:4px; background:var(--sun-soft); color:var(--on-gold); font-size:.75rem; font-weight:750;
+}
 .route-options > summary { cursor:pointer; min-height:44px; align-content:center; font-size:.88rem; font-weight:750; color:var(--accent); }
 .route-options:not([open]) .route-diagram-label,
 .route-options[open] .route-compare-label,
@@ -1250,6 +1254,7 @@ dialog::backdrop { background:#0c152acf; }
 #test-selected-pair { display:block; color:var(--accent); padding-inline-start:1em; font-size:.82rem; }
 #test-comparison[open] #test-selected-pair, #test-selected-pair:empty { display:none; }
 #test-filters:has(#test-search-field[hidden]) { grid-template-columns:minmax(0,22rem); }
+#test-clear-comparison { min-height:44px; margin-block:.5rem 0; }
 .compound-direction {
  display:inline-grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:3px;
  margin-bottom:12px; border-radius:9px;

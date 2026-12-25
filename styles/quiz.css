@@ -39,6 +39,9 @@
 .quiz-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem; margin-top: .85rem; }
 .quiz-actions .more, .quiz-sources .more { margin: 0; }
 .quiz-feedback { margin-top: 1rem; padding: .85rem 1rem; border: 1px solid var(--line); border-inline-start: 4px solid var(--accent); border-radius: 9px; background: var(--sky); overflow-wrap: anywhere; }
+.quiz-feedback-heading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .35rem .6rem; }
+.quiz-feedback-heading .quiz-prompt, .quiz-feedback-heading .more { margin: 0; }
+.quiz-feedback-heading .more { min-height: 44px; }
 .quiz-feedback p, .quiz-guide-card p, #quiz-source-body p { margin-top: .35rem; }
 .quiz-solution { font-weight: 750; }
 .quiz-exception { margin-top: .65rem; padding: .6rem .75rem; background: var(--sun-soft); color: var(--ink); border-radius: 7px; }
@@ -55,7 +58,7 @@
 .quiz-coverage-table :is(th, td) { padding: .3rem .4rem; border-bottom: 1px solid var(--line); text-align: start; }
 .quiz-missed { margin: .7rem 0 0; padding-left: 1.25rem; }
 .quiz-missed li { margin-block: .25rem; }
-#quiz-missed h3 { margin-bottom: .3rem; }
+#quiz-missed h3 { margin-bottom: .3rem; scroll-margin-top: calc(var(--atlas-nav-height, 0px) + 12px); }
 #quiz-missed-list:empty, #quiz-missed .quiz-actions:not(:has(button:not([hidden]))) { display: none; }
 .quiz-history-list { display: grid; gap: .45rem; list-style: none; padding: 0; margin: .7rem 0; }
 .quiz-history-list li { display: flex; gap: .6rem; align-items: center; justify-content: space-between; background: var(--sky); border: 1px solid var(--line); border-radius: 8px; padding: .5rem .7rem; overflow-wrap: anywhere; }

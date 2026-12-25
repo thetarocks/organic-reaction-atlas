@@ -259,14 +259,19 @@ try {
   assert.equal(await phone.evaluate("document.querySelector('#test-pair').value"), '8');
   assert.match(await phone.text('#test-pair-result'), /No tests in this class for the selected pair/);
   assert(await phone.evaluate("document.querySelector('#tests-result').hidden"));
+  await phone.click('#test-clear-comparison');
+  assert.equal(await phone.evaluate('location.hash'), '#tests?group=Alcohols');
+  assert(await phone.evaluate("!document.querySelector('#test-search-field').hidden && !document.querySelector('#tests-result').hidden"));
+  assert(await phone.evaluate("document.querySelector('#test-clear-comparison').hidden"));
   await phone.set('#tests-group', '', 'change');
-  await phone.set('#test-pair', '', 'change');
-  assert(await phone.evaluate("!document.querySelector('#test-search-field').hidden"));
   await phone.set('#tests-search', 'aniline and phenol');
   const typedPairHash = await phone.evaluate('location.hash');
   assert.equal(typedPairHash, '#tests?q=aniline+and+phenol');
   await phone.navigate(base + '?reload=typed-pair' + typedPairHash);
   assert.match(await phone.text('#test-pair-result'), /Phenol.*Aniline.*does not distinguish/s);
+  await phone.click('#test-clear-comparison');
+  assert.equal(await phone.evaluate('location.hash'), '#tests');
+  assert.equal(await phone.evaluate("document.querySelector('#tests-search').value"), '');
   await phone.navigate(base + '#compounds?mode=reagent&reagent=PCC');
   assert.match(await phone.text('#study-result'), /Uses of PCC/);
   assert(await phone.evaluate("document.querySelector('#study-inputs').hidden && document.querySelector('#study-reagent').getClientRects().length > 0"));
@@ -287,6 +292,8 @@ try {
   await phone.navigate(base + '#mechanisms');
   assert.equal(await phone.evaluate("document.querySelector('#tab-mechanisms').getAttribute('aria-selected')"), 'true');
   for (const [formula, ...names] of [
+    ['SN2', 'SN 2', 'S N₂'],
+    ['E2', 'E 2', 'E₂'],
     ['NaBH₄', 'sodium borohydride'],
     ['LiAlH₄', 'lithium aluminium hydride', 'lithium aluminum hydride'],
   ]) {
@@ -309,6 +316,20 @@ try {
   await phone.click('#tab-tests');
   assert.equal(await phone.evaluate("document.querySelector('#mobile-study-toggle').getAttribute('aria-expanded')"), 'false');
   assert.match(await phone.text('#mobile-study-current'), /Identification tests/);
+  await phone.navigate(base + '#mechanisms');
+  await phone.evaluate("window.scrollTo({top:1500,behavior:'instant'})");
+  assert(await phone.evaluate('scrollY > 1100'));
+  await phone.click('#mobile-study-toggle');
+  await phone.click('#tab-named');
+  assert(await phone.evaluate(`(() => {
+    const heading = document.querySelector('#view-named .section-head').getBoundingClientRect();
+    const toolbar = document.querySelector('.toolbar').getBoundingClientRect();
+    return heading.top >= toolbar.bottom && heading.bottom < innerHeight;
+  })()`));
+  await phone.evaluate("window.scrollTo({top:0,behavior:'instant'})");
+  await phone.click('#mobile-study-toggle');
+  await phone.click('#tab-quiz');
+  assert.equal(await phone.evaluate('scrollY'), 0);
   await phone.navigate(base + '#mechanisms');
   await phone.evaluate("document.querySelector('#mechanism-list [data-mechanism=e2] > summary').scrollIntoView({block:'center'})");
   await phone.click('#mechanism-list [data-mechanism="e2"] > summary');
@@ -380,6 +401,11 @@ try {
   await phone.click('#mechanism-viewer-close');
   assert(await phone.evaluate("document.querySelector('#reaction-detail').open"));
   await phone.click('#reaction-detail [data-close]');
+  await phone.navigate(base + '#route?from=ethanamine&to=etoh');
+  assert.equal(await phone.text('#route-result .flow-edge .route-caution-label'), 'Can give a mixture');
+  await phone.click('#route-result .flow-edge');
+  assert.match(await phone.text('#dialog-body .route-caution'), /can give mixtures/);
+  await phone.click('#reaction-detail [data-close]');
   await phone.navigate(base + '#quiz');
   await phone.click('[data-quiz-mode="guide"]');
   await phone.set('#quiz-guide-search', 'intramolecular');
@@ -401,9 +427,10 @@ try {
   await phone.click(`#quiz-answer input[value="${wrongChoice}"]`);
   await phone.click('#quiz-answer button[type="submit"]');
   await phone.waitFor("!document.querySelector('#quiz-feedback').hidden");
-  await phone.click('#quiz-setup-toggle');
-  assert(await phone.evaluate(`!(${setupHidden})`));
-  await phone.click('[data-quiz-mode="missed"]');
+  assert(await phone.evaluate(setupHidden));
+  await phone.click('#quiz-feedback [data-open-quiz-missed]:not([hidden])');
+  assert.equal(await phone.evaluate('location.hash'), '#quiz?view=missed');
+  assert(await phone.evaluate("document.activeElement.id === 'quiz-missed-heading'"));
   assert.match(await phone.text('#quiz-history-summary'), /1 attempted · 1 to retry/);
   await phone.navigate(base + '?reload=quiz#quiz?view=missed');
   assert.equal(await phone.evaluate('document.documentElement.dataset.theme'), 'dark');
